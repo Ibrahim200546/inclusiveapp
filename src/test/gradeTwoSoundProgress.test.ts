@@ -41,12 +41,31 @@ it('keeps completed Grade 2 junior-copy progress on partial replay without chang
     const next = actions.children[1] as HTMLButtonElement;
     const restart = actions.children[2] as HTMLButtonElement;
     expect(screen.querySelectorAll('[data-answer]')).toHaveLength(2);
-    expect(screen.querySelector<HTMLElement>('.learning-stages')!.hidden).toBe(true);
+    expect(screen.querySelector<HTMLElement>('.learning-stages')!.hidden).toBe(false);
+    expect(screen.querySelector('.learning-stages [aria-pressed="true"]')?.textContent).toBe('Дыбыстар');
     for (let i = 0; i < 2; i++) { await answer(); next.click(); }
     expect(progress()[copied]).toMatchObject({ completed: 2, grade: 2, sourceGrade: 0, table: 5, progressScope: 'junior-copy' });
     restart.click();
     await answer();
     expect(progress()[copied].completed).toBe(2);
+    expect(progress()).toMatchObject(original);
+    const additional = 'grade:2:table:5:recognition:instruments:additional:junior-copy';
+    const juniorExtra = 'grade:0:table:5:recognition:instruments:additional';
+    const copiedBefore = progress()[copied];
+    const selectAdditional = () => screen.querySelectorAll<HTMLButtonElement>('.learning-stages button')[1].click();
+    selectAdditional();
+    for (let i = 0; i < 4; i++) { await answer(); next.click(); }
+    expect(progress()[additional]).toMatchObject({ completed: 4, stage: 'additional' });
+    expect(progress()[additional].results.map(({ id }: { id: string }) => id).sort()).toEqual(['asatayak', 'dombra', 'guitar', 'violin']);
+    expect(progress()[copied]).toEqual(copiedBefore);
+    restart.click();
+    await answer();
+    expect(progress()[additional].completed).toBe(4);
+    w.eval("CorexGrades.select(0); showScreen('g0Task3')");
+    selectAdditional();
+    await answer();
+    expect(progress()[juniorExtra]).toMatchObject({ grade: 0, stage: 'additional', completed: 1 });
+    expect(progress()[additional].completed).toBe(4);
     expect(progress()).toMatchObject(original);
     w.eval("CorexGrades.select(3); showScreen('g0Task3')");
     await answer();

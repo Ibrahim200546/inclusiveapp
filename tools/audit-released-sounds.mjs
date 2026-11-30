@@ -20,7 +20,7 @@ for (const row of inventory) {
 for (const grade of [0, 1, 2, 3, 4]) {
   const sourceGrade = sounds.releasedGrade(grade);
   for (const category of Object.keys(sounds.categories)) {
-    for (const stage of sounds.stages(sourceGrade, category)) {
+    for (const stage of sounds.practiceStages(sourceGrade, category)) {
       const profile = sounds.profile(sourceGrade, category, stage);
       assert.ok(profile.items.length > 1, `Empty or insufficient bank for ${grade}/${category}/${stage}`);
       const targets = new Set(profile.items.map(item => item.audio));
@@ -32,13 +32,13 @@ for (const grade of [0, 1, 2, 3, 4]) {
           teacherApproved: row.gradeSound.teacherApproved, rights: row.rights };
       });
       bank.push({ grade, sourceGrade, sourceTable: profile.table, category, stage,
-        sourceObjectiveCodes: profile.objectiveCodes, choiceCount: sourceGrade < 2 ? assets.length : Math.min(3, assets.length), assets });
+        sourceObjectiveCodes: profile.objectiveCodes, choiceCount: sounds.choiceCount(profile), assets });
     }
   }
 }
 const signature = grade => bank.filter(p => p.grade === grade).map(({ grade: _grade, ...definition }) => definition);
 assert.deepEqual(signature(0), signature(2), 'Grade 2 must match the released entry-level banks');
-assert.deepEqual(bank.filter(p => p.grade === 2 && p.category === 'instruments').map(p => p.assets.length), [2]);
+assert.deepEqual(bank.filter(p => p.grade === 2 && p.category === 'instruments').map(p => p.assets.length), [2, 4]);
 assert.deepEqual(sounds.stages(2, 'instruments'), ['start', 'extended'], 'Historical stages are still available for rollback');
 
 const present = new Set(bank.flatMap(p => p.assets.map(a => a.path)));

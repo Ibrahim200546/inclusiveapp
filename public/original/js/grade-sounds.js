@@ -127,6 +127,25 @@
     },
   };
 
+  // Card 39: opt-in listening practice from recordings already used in the app.
+  // Keep the starter banks, curriculum mappings and historical stages unchanged.
+  const supplements = {
+    instruments: [['instruments', 'asatayak'], ['instruments', 'violin']],
+    animals: [['animals', 'rooster'], ['animals', 'duck']],
+    wild: [['wild', 'eagle'], ['wild', 'cuckoo']],
+    nature: [['nature', 'fire'], ['nature', 'leaves']],
+    transport: [['transport', 'helicopter'], ['transport', 'ship']],
+    household: [['household', 'bike'], ['household', 'washer']],
+    technical: [['household', 'drill'], ['household', 'sewing']],
+    emotion: [['additional', 'snore'], ['additional', 'sigh']],
+  };
+  const supplementalRecordings = [
+    [null, 'snore', 'Қорыл', 'Храп', '😴', 'sounds/human/snore.mp3'],
+    [null, 'sigh', 'Күрсіну', 'Вздох', '😮‍💨', 'sounds/human/sigh.mp3'],
+  ];
+  const practiceStages = (grade, category) => grade < 2 && Object.hasOwn(supplements, category)
+    ? [...stages(grade, category), 'additional'] : stages(grade, category);
+
   const objectives = {
     instruments: [['0.1.1.6'], ['1.1.1.1', '1.1.1.7'], ['2.1.1.18'], ['3.1.1.18'], ['4.1.1.18']],
     animals: [['0.1.1.5']], wild: [[], ['1.1.1.9']],
@@ -140,9 +159,14 @@
     return ['standard'];
   }
   function profile(grade, category, stage = stages(grade, category)[0]) {
-    if (!Number.isInteger(grade) || grade < 0 || grade > 4 || !Object.hasOwn(categories, category) || !stages(grade, category).includes(stage)) throw new Error('Unknown sound profile');
+    if (!Number.isInteger(grade) || grade < 0 || grade > 4 || !Object.hasOwn(categories, category) || !practiceStages(grade, category).includes(stage)) throw new Error('Unknown sound profile');
     let rows = categories[category].sounds.filter(([firstGrade]) => firstGrade <= grade);
     let codes = objectives[category]?.[grade] || [];
+    if (stage === 'additional') {
+      const extra = supplements[category].map(([source, id]) => (source === 'additional' ? supplementalRecordings : categories[source].sounds).find(([, key]) => key === id));
+      rows = [...rows, ...extra];
+      codes = []; // Supplemental practice does not certify a program objective.
+    }
     if (stage === 'start') { rows = rows.slice(0, 4); codes = ['2.1.1.1']; }
     if (stage === 'vehicles') {
       rows = categories.transport.sounds.filter(([, id]) => ['car', 'truck', 'tractor'].includes(id));
@@ -159,5 +183,8 @@
   // The current grade-2 curriculum follows the shared junior program.
   // Preserve the canonical grade-2 banks for archived content and rollback.
   const releasedGrade = grade => grade === 2 ? 0 : grade;
-  window.CorexGradeSounds = { categories, stages, profile, options, releasedGrade };
+  // Three choices maximum in a supplemental round, even with a larger bank.
+  const choiceCount = profile => profile.stage === 'additional' || profile.grade >= 2
+    ? Math.min(3, profile.items.length) : profile.items.length;
+  window.CorexGradeSounds = { categories, stages, practiceStages, supplementalRecordings, profile, options, releasedGrade, choiceCount };
 })();

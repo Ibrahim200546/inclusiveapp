@@ -71,7 +71,8 @@ for (const grade of [0, 1, 2, 3, 4]) test('instrument recognition from the grade
   await expect(answers.first()).toBeDisabled();
   if (await page.locator('#rewardModal.active').count()) await page.locator('#rewardModal button').first().click();
   if (grade === 2) {
-    await expect(lesson.locator('.learning-stages')).toBeHidden();
+    await expect(lesson.locator('.learning-stages')).toContainText('+2');
+    await expect(lesson.locator('.learning-stages [aria-pressed="true"]')).toHaveText('Звуки');
     expect(saved[key]).toMatchObject({ grade: 2, sourceGrade: 0, progressScope: 'junior-copy' });
     expect(Object.keys(saved)).toEqual([key]);
   }

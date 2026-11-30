@@ -188,10 +188,10 @@
     const title = profile ? text(...sounds.categories[profile.category].labels)
       : mode === 'dance' ? text('Вальс пе, марш па?', 'Вальс или марш?') : text(...labels[mode]);
     ui.title.textContent = title;
-    ui.stage.hidden = !profile || sounds.stages(soundProgramGrade(), profile.category).length === 1;
+    ui.stage.hidden = !profile || sounds.practiceStages(soundProgramGrade(), profile.category).length === 1;
     if (!ui.stage.hidden) {
-      const stageLabels = { start: ['Бастапқы · 4', 'Начальный · 4'], extended: ['Кеңейтілген · 6', 'Расширенный · 6'], standard: ['Дыбыстар', 'Звуки'], vehicles: ['Көлік техникасы', 'Транспортная техника'] };
-      ui.stage.replaceChildren(...sounds.stages(soundProgramGrade(), profile.category).map(value => {
+      const stageLabels = { start: ['Бастапқы · 4', 'Начальный · 4'], extended: ['Кеңейтілген · 6', 'Расширенный · 6'], standard: ['Дыбыстар', 'Звуки'], additional: ['Қосымша +2 дыбыс', 'Дополнительно +2 звука'], vehicles: ['Көлік техникасы', 'Транспортная техника'] };
+      ui.stage.replaceChildren(...sounds.practiceStages(soundProgramGrade(), profile.category).map(value => {
         const control = button(text(...stageLabels[value]), () => startRecognition(profile.category, value));
         control.setAttribute('aria-pressed', String(value === profile.stage)); return control;
       }));
@@ -212,7 +212,7 @@
       if (firstCompletion && !profile) window.showReward?.(); return;
     }
     ui.listen.textContent = text('🔊 Қайта тыңдау', '🔊 Слушать ещё раз');
-    const available = profile ? (roundOptions ||= sounds.options(profile.items, session.current, soundProgramGrade() < 2 ? profile.items.length : 3)).map(item => ({ value: item.id, label: text(item.kk, item.ru), icon: item.icon }))
+    const available = profile ? (roundOptions ||= sounds.options(profile.items, session.current, sounds.choiceCount(profile))).map(item => ({ value: item.id, label: text(item.kk, item.ru), icon: item.icon }))
       : mode === 'dance' ? data.soundItems('dance').map(item => ({ value: item.answer, label: item.label, icon: item.icon }))
       : mode === 'numbers' ? data.numbers.map(item => ({ value: item.answer, label: String(item.answer) }))
       : mode === 'count' ? [1, 2, 3].map(value => ({ value, label: String(value) }))

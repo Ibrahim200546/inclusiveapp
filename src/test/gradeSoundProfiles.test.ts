@@ -9,6 +9,9 @@ const { CorexGradeSounds: sounds, CorexLearning: engine } = windowScope as {
   CorexGradeSounds: {
     categories: Record<string, { sounds: unknown[] }>;
     stages(g: number, c: string): string[];
+    practiceStages(g: number, c: string): string[];
+    choiceCount(profile: { items: Item[]; grade: number }): number;
+    releasedGrade(g: number): number;
     profile(g: number, c: string, stage?: string): { items: Item[]; grade: number; table: number; objectiveCodes: string[] };
     options(items: Item[], target: Item, count?: number): Item[];
   };
@@ -71,4 +74,28 @@ describe('Table 9 targeted grade-2 banks', () => {
       expect(() => sounds.profile(grade, category, draft)).toThrow('Unknown sound profile');
     }
   });
+});
+
+it('adds exactly two different released recordings per supported junior category, without altering the starter', () => {
+  const added = {
+    instruments: ['asatayak', 'violin'], animals: ['rooster', 'duck'], wild: ['eagle', 'cuckoo'],
+    nature: ['fire', 'leaves'], transport: ['helicopter', 'ship'], household: ['bike', 'washer'],
+    technical: ['drill', 'sewing'], emotion: ['snore', 'sigh'],
+  } as const;
+  for (const [category, extra] of Object.entries(added)) {
+    for (const grade of [0, 1, 2]) {
+      const source = sounds.releasedGrade(grade);
+      const original = sounds.profile(source, category);
+      const stage = sounds.profile(source, category, 'additional');
+      expect(sounds.practiceStages(source, category)).toEqual(['standard', 'additional']);
+      expect(stage.items.slice(0, original.items.length)).toEqual(original.items);
+      expect(stage.items.slice(-2).map(x => x.id)).toEqual(extra);
+      expect(new Set(stage.items.map(x => x.audio)).size).toBe(stage.items.length);
+      expect(stage.objectiveCodes).toEqual([]);
+      expect(sounds.choiceCount(stage)).toBe(3);
+      expect(sounds.choiceCount(original)).toBe(original.items.length);
+      for (const item of stage.items.slice(-2)) expect(existsSync('public/original/' + item.audio)).toBe(true);
+    }
+    for (const grade of [2, 3, 4]) expect(sounds.practiceStages(grade, category)).toEqual(sounds.stages(grade, category));
+  }
 });

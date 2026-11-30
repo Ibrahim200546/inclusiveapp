@@ -7608,6 +7608,78 @@
     "verification": "file present; identity and pedagogical listening not yet approved"
   },
   {
+    "id": "1e12b4ce045e",
+    "path": "sounds/human/sigh.mp3",
+    "category": "human",
+    "bytes": 42675,
+    "sha256": "a80bb27d7eccc36687de5107a9252c02ffeb31402fe882e85a04757804e9dac2",
+    "programMapping": [
+      "grade=0; table=5; strand=listening; category=emotion; stage=additional; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=emotion; stage=additional; codes=mapping pending"
+    ],
+    "rights": "CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/",
+    "verification": "Complete audio stream decoded; educator listening approval pending",
+    "gradeSound": {
+      "id": "sigh",
+      "category": "emotion",
+      "screen": "g0TaskEmotion",
+      "kk": "Күрсіну",
+      "ru": "Вздох",
+      "pictogram": "😮‍💨",
+      "firstGrade": null,
+      "simplifiedGrades": [],
+      "teacherApproved": false
+    },
+    "decodedAudio": {
+      "format": "pcm_s16le, mono, 16000 Hz",
+      "samples": 56000,
+      "sha256": "56c7b2b510a6075625625a280124b14057a5e3d9b960e1cb43818942bdb0d50d"
+    },
+    "source": "https://freesound.org/people/elle-trudgett/sounds/146769/",
+    "licensedOriginal": {
+      "author": "elle-trudgett",
+      "download": "https://cdn.freesound.org/previews/146/146769_197046-hq.mp3",
+      "sha256": "d8eb52c2be31404bed2e44b2534827409a10c35a3b4d5ad0be6d493e7595df11",
+      "edits": "0.55–4.05 s; −3 dB; edge fades; mono MP3 at 44.1 kHz, 96 kbps"
+    }
+  },
+  {
+    "id": "6746a0ec419e",
+    "path": "sounds/human/snore.mp3",
+    "category": "human",
+    "bytes": 56782,
+    "sha256": "66441c596e669533af522c3e6d0de4f2da1817c2ae24950b2280923616deb1c4",
+    "programMapping": [
+      "grade=0; table=5; strand=listening; category=emotion; stage=additional; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=emotion; stage=additional; codes=mapping pending"
+    ],
+    "rights": "CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/",
+    "verification": "Complete audio stream decoded; educator listening approval pending",
+    "gradeSound": {
+      "id": "snore",
+      "category": "emotion",
+      "screen": "g0TaskEmotion",
+      "kk": "Қорыл",
+      "ru": "Храп",
+      "pictogram": "😴",
+      "firstGrade": null,
+      "simplifiedGrades": [],
+      "teacherApproved": false
+    },
+    "decodedAudio": {
+      "format": "pcm_s16le, mono, 16000 Hz",
+      "samples": 74414,
+      "sha256": "9df3cb11c6a66bc2fdb647657fdbab2c593d8db4c44dd91970b269a8f1c367ce"
+    },
+    "source": "https://commons.wikimedia.org/wiki/File:Snoring_of_old_man.ogg",
+    "licensedOriginal": {
+      "author": "Saaabaaato",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Snoring_of_old_man.ogg",
+      "sha256": "ada2d54da6c2c3ec1c4d1080fb604ee795555fcd7787cca09eeeb1b4e21db48f",
+      "edits": "25.45–30.10 s; +12 dB; edge fades; mono MP3 at 44.1 kHz, 96 kbps"
+    }
+  },
+  {
     "id": "9c23b8f78ec0",
     "path": "sounds/human/sneeze.mp3",
     "category": "human",

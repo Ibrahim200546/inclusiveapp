@@ -92,6 +92,22 @@ for (const [category, group] of Object.entries(sounds.categories)) {
     }
   }
 }
+for (const [firstGrade, id, kk, ru, pictogram, audio] of sounds.supplementalRecordings) {
+  const row = byPath.get(audio);
+  assert.equal(firstGrade, null, 'Supplemental recordings must not appear in core grade banks');
+  assert.ok(row?.decodedAudio.samples > 0, audio);
+  assert.deepEqual(row.gradeSound, {
+    id, category: 'emotion', screen: sounds.categories.emotion.screen, kk, ru, pictogram,
+    firstGrade, simplifiedGrades: [], teacherApproved: row.gradeSound.teacherApproved,
+  }, audio);
+  assert.equal(typeof row.gradeSound.teacherApproved, 'boolean', audio);
+  assert.ok(row.source && row.rights, audio);
+  const profiles = [0, 1].map(grade => sounds.profile(grade, 'emotion', 'additional'));
+  for (const profile of profiles) assert.ok(profile.items.some(item => item.audio === audio), audio);
+  const mappings = profiles.map(({ grade, table }) => `grade=${grade}; table=${table}; strand=listening; category=emotion; stage=additional; codes=mapping pending`);
+  assert.deepEqual(row.programMapping, mappings, audio);
+  assignments.set(audio, mappings);
+}
 const active = inventory.filter(row => row.gradeSound);
 assert.deepEqual(new Set(active.map(row => row.path)), new Set(assignments.keys()), 'Stale grade sound assignment');
 assert.equal(new Set(active.map(row => row.decodedAudio.sha256)).size, active.length, 'Grade sounds share audio');

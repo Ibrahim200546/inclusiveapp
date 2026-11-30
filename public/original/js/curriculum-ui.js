@@ -350,7 +350,7 @@
     if (/Tynys/.test(id) || item.sourceScreen === 'grade0TynysByMenu') return juniorProgram(item.grade) && !/g0TynysByOneBreath/.test(id) ? null : 'breathing';
     if (/Articulation|ArticulationMap|QSound|syllable-reading|g0TaskSyllables|g2Task3/.test(id)) return 'phonetics';
     if (/Autumn|g2Task6|g4Task[123]/.test(id)) return 'comprehension';
-    if (item.sourceScreen === 'grade0SoundsMenu' || item.sourceScreen === 'learningHubScreen' || ['g3Task1', 'g4Task5'].includes(id)) return 'listening';
+    if (item.sourceScreen === 'grade0SoundsMenu' || item.sourceScreen === 'learningHubScreen' || ['g3Task1', 'g4Task5', 'g3SingerVoices'].includes(id)) return 'listening';
     return 'speech';
   }
   function lessonsForGrade(value) {
@@ -367,7 +367,7 @@
   function topicPath(item) {
     const id = item.id, title = item.title.split(' · ')[0];
     if (category === 'listening') {
-      if (/g0Task3|g0Task5|g3Task1|g4Task5|learningHub|RepeatRhythm/.test(id)) return [['music','Музыка','Музыка','🎵']];
+      if (/g0Task3|g0Task5|g3Task1|g4Task5|g3SingerVoices|learningHub|RepeatRhythm/.test(id)) return [['music','Музыка','Музыка','🎵']];
       if (/g0Task4|g0Task6|Wild/.test(id)) return [['nature','Табиғат','Природа','🌳']];
       return [['everyday','Күнделікті дыбыстар','Звуки вокруг','🏠']];
     }
@@ -424,7 +424,7 @@
   }
   function renderCatalog() {
 
-    const activities = activityIndex().map(item => ({ ...item, title: item.id === 'g0Task2' ? tr('Пойыз', 'Поезд') : isJuniorVoiceReading(item)
+    const activities = activityIndex().map(item => ({ ...item, title: item.id === 'g0Task2' ? tr('Пойыз', 'Поезд') : item.id === 'g3SingerVoices' ? tr('Әншілердің дауысы', 'Голоса певцов') : isJuniorVoiceReading(item)
       ? tr('Буындап оқу (Дауыс)', 'Чтение по слогам (Голос)')
       : window.translateProfileText?.(item.title, language) || item.title }));
     const available = [...lessonsForGrade(grade), ...activities];
