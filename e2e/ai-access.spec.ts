@@ -32,10 +32,9 @@ test('legacy practice does not use old cloud credentials and works with all back
   await page.goto('/original/index2.html', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('[data-mobile-nav="ai"], [data-mobile-nav="reports"], #profileLoginBtn, #profileLogoutBtn, #aiChatToggle, #leaderboardModal')).toHaveCount(0);
   await expect(page.locator('#coinCount, #profileModal, [data-mobile-nav="profile"]')).toHaveCount(0);
-  await page.locator('[data-mobile-nav="progress"]').click();
-  await expect(page.locator('#localProgressModal')).toBeVisible();
-  await expect(page.locator('#localProgressList')).toContainText('1 класс: 1');
-  await page.locator('#localProgressClose').click();
+  await expect(page.locator('[data-mobile-nav="progress"]')).toHaveCount(0);
+  const guestProgress = () => page.evaluate(() => JSON.parse(localStorage.getItem('eduCorex.learning.v1:guest') || '{}'));
+  await expect.poll(guestProgress).toMatchObject({ 'grade:1:table:7:listening:weak-strong': { grade: 1, completed: 3 } });
 
   await openGrade(page, 0);
   await openModule(page, 'grade0Menu', 'math');
@@ -55,20 +54,24 @@ test('legacy practice does not use old cloud credentials and works with all back
     }).toBeGreaterThan(0);
     await expect(numberButtons.first()).toBeEnabled({ timeout: 15000 });
     await practice.locator(`button[data-number="${correct}"]`).click();
+    const reward = page.locator('#rewardModal');
+    await expect(reward).toBeVisible();
+    await reward.locator('button').click();
     await practice.getByRole('button', { name: 'Далее', exact: true }).click();
   }
   await expect(practice.locator('.learning-summary')).toContainText('Выполнено: 10');
-  await expect(page.locator('#rewardModal')).toBeVisible();
+  await expect(page.locator('#rewardModal')).toBeHidden();
   expect(await page.evaluate(() => {
     const saved = JSON.parse(localStorage.getItem('eduCorex.learning.v1:guest') || '{}');
     return Object.values(saved).filter((v): v is { objective: string; grade: number; completed: number } =>
       !!v && (v as { objective?: string }).objective === 'numbers');
   })).toEqual([expect.objectContaining({ grade: 0, completed: 10 })]);
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.locator('[data-mobile-nav="progress"]').click();
-  await expect(page.locator('#localProgressList')).toContainText('0 класс: 1');
-  await expect(page.locator('#localProgressList')).toContainText('1 класс: 1');
-  await expect(page.locator('#localProgressSummary')).toContainText('Записи прогресса: 2');
+  await expect(page.locator('[data-mobile-nav="progress"]')).toHaveCount(0);
+  await expect.poll(guestProgress).toMatchObject({
+    'grade:0:table:5:listening:numbers': { grade: 0, completed: 10 },
+    'grade:1:table:7:listening:weak-strong': { grade: 1, completed: 3 },
+  });
   expect(await page.evaluate(() => localStorage.getItem('sb-mmugalgqdapidqqxekqt-auth-token'))).toContain('unused-mock-token');
   const localTts = await page.evaluate(async () => {
     const app = window as unknown as { appTts: { speakText(s: string): Promise<{ reason: string }> } };

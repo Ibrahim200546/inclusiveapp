@@ -50,4 +50,4 @@
 .practice-language-choice button[aria-pressed=true] { background: #006752; color: #fff; }
 .theme-dark #settingsToggle, .theme-dark .practice-settings-panel { color: #f2f7ff; background: #203049; border-color: #7185a0; }
 .theme-dark #settingsToggle:focus-visible, .theme-dark .practice-settings-panel :focus-visible { outline-color: #8bddff; }
-.mobile-bottom-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mobile-bottom-nav { grid-template-columns: minmax(0, 1fr); max-width: 132px; }

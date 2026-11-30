@@ -1,4 +1,5 @@
 import { test, expect } from './fixtures';
+import { openGrade } from './radial-navigation';
 
 for (const [width, height] of [[320, 568], [1021, 697]] as const) {
   test(`one gear opens only language and theme, with no account or coins at ${width}×${height}`, async ({ page }) => {
@@ -35,3 +36,24 @@ for (const [width, height] of [[320, 568], [1021, 697]] as const) {
     await expect(panel).toBeHidden();
   });
 }
+
+test('mobile practice navigation keeps only Home and returns to the level menu', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.addInitScript(() => {
+    localStorage.setItem('locale', 'ru');
+    localStorage.setItem('profileLang', 'ru');
+  });
+  await page.goto('/practice', { waitUntil: 'domcontentloaded' });
+  const bar = page.locator('.mobile-bottom-nav');
+  const home = bar.getByRole('button', { name: 'Главная', exact: true });
+  await expect(bar.getByRole('button')).toHaveCount(1);
+  await expect(home).toBeVisible();
+  await expect(bar.locator('[data-mobile-nav="progress"]')).toHaveCount(0);
+  const rect = await bar.boundingBox();
+  expect(rect!.x).toBeGreaterThan(0);
+  expect(Math.abs(rect!.x + rect!.width / 2 - 160)).toBeLessThan(1);
+  const grade = await openGrade(page, 0);
+  await expect(page.locator('#' + grade + '.active')).toBeVisible();
+  await home.click();
+  await expect(page.locator('#levelsScreen.active')).toBeVisible();
+});

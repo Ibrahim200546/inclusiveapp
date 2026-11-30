@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>🎧 Сиқырлы Дыбыстар Әлемі</title>
   <link rel="stylesheet" href="index2.css?v=2030">
-  <link rel="stylesheet" href="practice-settings.css?v=1">
+  <link rel="stylesheet" href="practice-settings.css?v=2">
   <link rel="stylesheet" href="singer-voices.css?v=1">
   <link rel="stylesheet" href="alippe.css?v=2030">
   <link rel="stylesheet" href="train-model-preload.css?v=2">
@@ -849,10 +849,6 @@
     <button type="button" class="active" data-mobile-nav="home" onclick="showScreen('levelsScreen')">
       <span aria-hidden="true">🏠</span>
       <span data-mobile-nav-label="home">Басты</span>
-    </button>
-    <button type="button" data-mobile-nav="progress" onclick="openLocalProgress()">
-      <span aria-hidden="true">📊</span>
-      <span data-mobile-nav-label="progress">Прогресс</span>
     </button>
   </nav>
 
@@ -6236,14 +6232,8 @@
     // --- Mobile Alippe Panel Interaction ---
     document.addEventListener('DOMContentLoaded', () => {
       const mobileNavLabels = {
-        kk: {
-          home: 'Басты',
-          progress: 'Прогресс'
-        },
-        ru: {
-          home: 'Главная',
-          progress: 'Прогресс'
-        }
+        kk: { home: 'Басты' },
+        ru: { home: 'Главная' }
       };
 
       function setMobileBottomActive(key) {
@@ -6272,7 +6262,7 @@
         const originalShowScreen = window.showScreen;
         window.showScreen = function showScreenWithMobileNav(screenId) {
           originalShowScreen(screenId);
-          setMobileBottomActive(screenId === 'levelsScreen' ? 'home' : 'progress');
+          setMobileBottomActive(screenId === 'levelsScreen' ? 'home' : null);
         };
         window.__mobileBottomNavWrapped = true;
       }
