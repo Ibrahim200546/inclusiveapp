@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures';
 import { findRadialEntry, openGrade, openModule } from './radial-navigation';
 
-test('navigation, listening and wrong answers play their existing effects at /practice', async ({ page }) => {
+test('navigation, listening and both answer outcomes play their existing effects at /practice', async ({ page }) => {
   test.setTimeout(90_000);
   await page.addInitScript(() => {
     localStorage.setItem('locale', 'kk');
@@ -9,7 +9,7 @@ test('navigation, listening and wrong answers play their existing effects at /pr
     window.addEventListener('playing', event => {
       const audio = event.target as HTMLAudioElement;
       const effects = (window as any).recordedEffects as string[];
-      if (audio.id === 'clickSound' || audio.id === 'errorSound') effects.push(new URL(audio.currentSrc).pathname);
+      if (audio.id === 'clickSound' || audio.id === 'errorSound' || audio.id === 'successSound') effects.push(new URL(audio.currentSrc).pathname);
     }, true);
     (window as any).recordedEffects = [];
     const original = HTMLMediaElement.prototype.play;
@@ -44,7 +44,16 @@ test('navigation, listening and wrong answers play their existing effects at /pr
   await wrong.click();
   await expect(lesson.locator('.learning-feedback')).toHaveText('Қате');
   await expect.poll(async () => (await effects()).sort()).toEqual([click, error].sort());
-  await expect(page.locator('#rewardModal')).toBeHidden();
+  const reward = page.locator('#rewardModal');
+  await expect(reward).toBeHidden();
+  await lesson.locator('.learning-orbit-listen').click();
+  await expect(wrong).toBeEnabled({ timeout: 20_000 });
+  await reset();
+  await lesson.locator(`[data-answer="${correct}"]`).click();
+  await expect(reward).toBeVisible();
+  await expect.poll(effects).toContain('/original/sounds/success.mp3');
+  await reward.locator('button').click();
+  await expect(reward).toBeHidden();
 });
 
 test('click effect uses the same asset inside an embedded rhythm page', async ({ page }) => {

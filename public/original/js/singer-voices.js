@@ -21,7 +21,7 @@
   };
   let player, timer, paths = [], bank = [], order = [], round = 0, heard = false, correct = false;
   let previewMode = false, active = false, selectedPack = false, revision = 0;
-  let ui, displayedLanguage, pending = false, rewardShown = false;
+  let ui, displayedLanguage, pending = false;
 
   function add(parent, tag, text = '') {
     const node = document.createElement(tag);
@@ -200,7 +200,6 @@
     button(ui.panel, tr('Тапсырманы бастау', 'Начать задание'), () => {
       order = shuffle(bank);
       round = 0;
-      rewardShown = false;
       question();
       ui.listen.focus();
     });
@@ -217,17 +216,7 @@
     if (round === order.length) {
       add(ui.panel, 'h2', tr('Аяқталды: 3 / 3', 'Завершено: 3 / 3'));
       announce('Барлық дауысты таптыңыз!', 'Вы узнали все голоса!');
-      const restart = button(ui.panel, tr('Қайта бастау', 'Начать заново'), preview);
-      if (!rewardShown) {
-        rewardShown = true;
-        restart.focus();
-        window.showReward?.();
-        const continueButton = document.querySelector('#rewardModal.active button');
-        continueButton?.focus();
-        continueButton?.addEventListener('click', () => {
-          if (restart.isConnected) restart.focus();
-        }, { once: true });
-      }
+      button(ui.panel, tr('Қайта бастау', 'Начать заново'), preview).focus();
       return;
     }
     const target = order[round];
@@ -246,10 +235,20 @@
         } else {
           correct = true;
           answer.classList.add('singer-voices-correct');
-          announce('Дұрыс!', 'Правильно!');
+          ui.feedback.textContent = '';
         }
         update();
-        (correct ? ui.next : ui.listen).focus();
+        if (correct) {
+          window.showReward?.();
+          const next = ui.next;
+          const continueButton = document.querySelector('#rewardModal.active button');
+          if (continueButton) {
+            continueButton.focus();
+            continueButton.addEventListener('click', () => {
+              if (next.isConnected && root.classList.contains('active')) next.focus();
+            }, { once: true });
+          } else next.focus();
+        } else ui.listen.focus();
       }, 'singer-voices-choice');
       answer.setAttribute('data-no-ru-voiceover', '');
       answer.dataset.position = String(index);

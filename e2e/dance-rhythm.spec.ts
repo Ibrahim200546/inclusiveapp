@@ -49,7 +49,11 @@ for (const grade of [0, 1]) test('waltz and march retain targets, attempts and g
     const correct = lesson.locator('[data-answer="' + target + '"]');
     await correct.focus(); await page.keyboard.press('Enter');
     await expect(choices.first()).toBeDisabled();
+    const reward = page.locator('#rewardModal');
+    await expect(reward).toBeVisible();
+    await reward.locator('button').click();
     await lesson.getByRole('button', { name: 'Далее', exact: true }).click();
+    await expect(reward).toBeHidden();
   }
   expect(new Set(sources).size).toBe(2);
   await expect(lesson.locator('.learning-summary')).toContainText('Выполнено: 2. Попыток: 3.');

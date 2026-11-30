@@ -81,7 +81,9 @@ for (const grade of [0, 1, 2, 3, 4]) test('instrument recognition from the grade
   await lesson.locator('.learning-orbit-listen').click();
   await expect(answers.first()).toBeEnabled({ timeout: 25_000 }); expect(audio.at(-1)).toBe(source);
   await lesson.locator('[data-answer="' + target + '"]').click();
-  await expect(lesson.locator('.learning-feedback')).toContainText('✓');
+  const reward = page.locator('#rewardModal');
+  await expect(reward).toBeVisible();
+  await reward.locator('button').click();
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('eduCorex.learning.v1:guest') || '{}'));
   const key = 'grade:' + grade + ':table:' + (grade === 2 ? 5 : 5 + 2 * grade) + ':recognition:instruments:standard' + (grade === 2 ? ':junior-copy' : '');
   expect(saved[key].results[0]).toEqual({ id: target, attempts: 2 });

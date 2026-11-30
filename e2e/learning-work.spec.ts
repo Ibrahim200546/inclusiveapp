@@ -18,7 +18,7 @@ async function openLearningMode(page: import('@playwright/test').Page, index: nu
 }
 
 for (const grade of [0, 1]) for (const locale of ['kk', 'ru']) test(
-  `ten numbers play real bundled audio, replay the same target and finish once in grade ${grade} ${locale}`,
+  `ten numbers play real bundled audio, replay the same target and reward each correct answer in grade ${grade} ${locale}`,
   async ({ page }) => {
     test.setTimeout(120_000);
     await enter(page, locale);
@@ -64,11 +64,14 @@ for (const grade of [0, 1]) for (const locale of ['kk', 'ru']) test(
         await expect(reward).toBeHidden();
       }
       await choose(answer).click();
+      await expect(reward).toBeVisible();
+      await reward.locator('button').click();
+      await expect(next).toBeFocused();
       await next.click();
     }
     expect([...heard].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     await expect(practice.locator('.learning-summary')).toContainText(locale === 'kk' ? 'Орындалды: 10. Әрекет саны: 11.' : 'Выполнено: 10. Попыток: 11.');
-    await expect(reward).toBeVisible();
+    await expect(reward).toBeHidden();
     const saved = await page.evaluate(() => Object.values(
       JSON.parse(localStorage.getItem('eduCorex.learning.v1:guest') || '{}') as Record<string, { objective: string }>
     ).filter(value => value.objective === 'numbers'));
@@ -280,7 +283,10 @@ for (const locale of ['kk', 'ru']) for (const mode of ['count', 'rhythm', 'tempo
       await expect(page.locator('.learning-rhythm-samples button')).toHaveCount(2);
       await page.locator('.learning-rhythm-samples button').first().click(); await expect(correct).toBeEnabled(); await expect(counter).toHaveText(before!);
     }
-    await correct.click(); await expect(page.locator('#learningPracticeScreen .learning-feedback')).toContainText(locale === 'kk' ? 'Дұрыс' : 'Правильно');
+    await correct.click();
+    const reward = page.locator('#rewardModal');
+    await expect(reward).toBeVisible();
+    await reward.locator('button').click();
     await page.locator('#learningPracticeScreen').getByRole('button', { name: locale === 'kk' ? 'Келесі' : 'Далее', exact: true }).click();
     await expect(counter).not.toHaveText(before!);
     await page.locator('#learningPracticeScreen').getByRole('button', { name: locale === 'kk' ? 'Артқа' : 'Назад' }).click();

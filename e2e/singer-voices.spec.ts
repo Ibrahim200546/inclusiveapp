@@ -100,17 +100,20 @@ test('grade 3 singer voices: local approved files, sound failure, replay, choice
   await expect(feedback).toHaveText('Қате');
   await expect(page.locator('body')).toHaveAttribute('data-test-errors', '1');
   await expect(first).toBeDisabled();
+  await expect(reward).toBeHidden();
   for (const name of names) {
     const answer = exercise.getByRole('button', { name, exact: true });
     await listen.click();
     await expect(answer).toBeEnabled();
     await answer.click();
-    await expect(feedback).toHaveText('Дұрыс!');
-    await exercise.getByRole('button', { name: 'Келесі', exact: true }).click();
+    const next = exercise.getByRole('button', { name: 'Келесі', exact: true });
+    await expect(reward).toBeVisible();
+    await expect(reward.getByRole('button')).toBeFocused();
+    await reward.getByRole('button', { name: 'Жалғастыру' }).click();
+    await expect(reward).toBeHidden();
+    await expect(next).toBeFocused();
+    await next.click();
   }
-  await expect(reward).toBeVisible();
-  await expect(reward.getByRole('button')).toBeFocused();
-  await reward.getByRole('button', { name: 'Жалғастыру' }).click();
   await expect(reward).toBeHidden();
   await expect(exercise.getByRole('button', { name: 'Қайта бастау' })).toBeFocused();
   await expect(exercise.getByRole('heading', { name: 'Аяқталды: 3 / 3' })).toBeVisible();
@@ -143,6 +146,7 @@ test('built-in singer voices play from the same origin and complete all three qu
   await expect(exercise.locator('input[type=file]').first()).toBeHidden();
   await exercise.getByRole('button', { name: 'Начать задание', exact: true }).click();
   await expectOrbit(exercise);
+  const reward = page.locator('#rewardModal');
   for (const [index, name] of ['Кайрат Нуртас', 'Димаш Кудайберген', 'Роза Рымбаева'].entries()) {
     const choice = exercise.getByRole('button', { name, exact: true });
     await expect(choice).toBeDisabled();
@@ -161,11 +165,10 @@ test('built-in singer voices play from the same origin and complete all three qu
       await expect(choice).toBeEnabled();
     }
     await choice.click();
+    await expect(reward).toBeVisible();
+    await reward.getByRole('button', { name: 'Продолжить' }).click();
     await exercise.getByRole('button', { name: 'Далее', exact: true }).click();
   }
-  const reward = page.locator('#rewardModal');
-  await expect(reward).toBeVisible();
-  await reward.getByRole('button', { name: 'Продолжить' }).click();
   await expect(reward).toBeHidden();
   await expect(exercise.getByRole('heading', { name: 'Завершено: 3 / 3' })).toBeVisible();
 });

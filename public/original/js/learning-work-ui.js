@@ -148,7 +148,7 @@
       else await playEvents(item.events);
       if (generation !== token) return;
       ready = true; playing = false; session.markHeard(); ui.listen.disabled = false; setChoicesDisabled(session.state.answered);
-      ui.feedback.textContent = text('Жауапты таңдаңыз.', 'Выберите ответ.');
+      ui.feedback.textContent = session.state.answered ? '' : text('Жауапты таңдаңыз.', 'Выберите ответ.');
     } catch {
       if (generation !== token) return;
       playing = false; ui.listen.disabled = false; setChoicesDisabled(true);
@@ -162,12 +162,26 @@
     if (playing || !ready) return;
     const verdict = session.answer(value);
     if (!verdict.accepted) return;
-    ui.feedback.textContent = verdict.correct ? text('✓ Дұрыс!', '✓ Правильно!') : text('Қате', 'Ошибка');
-    if (!verdict.correct) window.playError?.();
-    if (profile && verdict.correct) {
+    if (!verdict.correct) {
+      ui.feedback.textContent = text('Қате', 'Ошибка');
+      window.playError?.();
+      return;
+    }
+    ui.feedback.textContent = '';
+    if (profile) {
       record(profile.category + ':' + profile.stage, { stage: profile.stage, completed: session.state.results.length, results: session.state.results, attempts: session.state.attempts });
     }
-    if (verdict.correct) { node.setAttribute('aria-pressed', 'true'); setChoicesDisabled(true); ui.next.disabled = false; }
+    node.setAttribute('aria-pressed', 'true');
+    setChoicesDisabled(true);
+    ui.next.disabled = false;
+    window.showReward?.();
+    const continueButton = document.querySelector('#rewardModal.active button');
+    if (continueButton) {
+      continueButton.focus();
+      continueButton.addEventListener('click', () => {
+        if (node.closest('.screen.active')) ui.next.focus();
+      }, { once: true });
+    }
   }
   async function compareRhythm(item) {
     stop(); const token = generation; playing = true; setChoicesDisabled(true);
@@ -205,11 +219,10 @@
     ui.answers.hidden = state.complete; ui.next.hidden = state.complete;
     ui.samples.hidden = mode !== 'rhythm' || state.complete;
     if (state.complete) {
-      const firstCompletion = !saved;
       const persisted = saved || record(profile ? profile.category + ':' + profile.stage : mode, { ...(profile && { stage: profile.stage }), completed: state.total, attempts: state.attempts, results: state.results }); saved = true;
       ui.summary.hidden = false; ui.summary.textContent = text(`Орындалды: ${state.total}. Әрекет саны: ${state.attempts}.`, `Выполнено: ${state.total}. Попыток: ${state.attempts}.`);
       if (!persisted) ui.summary.textContent += text(' Нәтиже осы экранда ғана көрсетіледі.', 'Результат доступен только на этом экране.');
-      if (firstCompletion) window.showReward?.(); return;
+      return;
     }
     ui.listen.setAttribute('aria-label', text('🔊 Қайта тыңдау', '🔊 Слушать ещё раз'));
     const available = profile ? (roundOptions ||= sounds.options(profile.items, session.current, sounds.choiceCount(profile))).map(item => ({ value: item.id, label: text(item.kk, item.ru), icon: item.icon }))
@@ -245,7 +258,7 @@
       }
     }
     window.CorexExerciseOrbit.layout(ui.answers, title, { scattered: mode === 'numbers', centerControl: ui.listen });
-    ui.feedback.textContent = state.answered ? text('✓ Дұрыс!', '✓ Правильно!') : text('Тыңда да, таңда.', 'Послушайте и выберите.');
+    ui.feedback.textContent = state.answered ? '' : text('Тыңда да, таңда.', 'Послушайте и выберите.');
   }
   function startRecognition(category, stage) {
     profile = sounds.profile(soundProgramGrade(), category, stage);
