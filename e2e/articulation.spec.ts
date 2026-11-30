@@ -110,10 +110,11 @@ test('missing Қ adventure rejects wrong answer and completes only after three r
   await page.addInitScript(() => localStorage.setItem('eduCorexGuestLoginNoticeShown', 'true'));
   await enterVoiceMenu(page);
   await page.evaluate(() => {
-    const app = window as unknown as { appTts: { speakText: () => Promise<void>; stop: () => void }; showReward: () => void; __artRewards: number };
+    const app = window as unknown as { appTts: { speakText: () => Promise<void>; stop: () => void }; showReward: (advance?: () => void) => void; __artRewards: number };
     app.appTts = { speakText: async () => {}, stop: () => {} };
     app.__artRewards = 0;
-    app.showReward = () => { app.__artRewards++; };
+    const reward = app.showReward;
+    app.showReward = (advance) => { app.__artRewards++; reward(advance); };
   });
   await openActivity(page, 'g0QSoundAdventure');
   const game = page.locator('#artQGame');
@@ -124,11 +125,11 @@ test('missing Қ adventure rejects wrong answer and completes only after three r
     await expect(game.locator('[data-action="next"]')).toHaveCount(0);
     await accessibleClick(game.locator('[data-letter="Қ"]'));
     expect((await readState(page)).game!.solved).toBe(true);
-    await accessibleClick(game.locator('[data-action="next"]'));
+    await accessibleClick(page.locator('#rewardModal button'));
   }
   expect((await readState(page)).game!.completed).toBe(true);
   await accessibleClick(game.locator('[data-action="result"]'));
-  expect(await page.evaluate(() => (window as unknown as { __artRewards: number }).__artRewards)).toBe(1);
+  expect(await page.evaluate(() => (window as unknown as { __artRewards: number }).__artRewards)).toBe(3);
   await accessibleClick(page.locator('#g0QSoundAdventure .art-module-back'));
   expect((await readState(page)).game).toBeUndefined();
   await expect(game.locator('.qsa-root')).toHaveCount(0);
@@ -146,12 +147,13 @@ for (const [viewport, locale] of [[sizes[0], 'kk'], [sizes[2], 'ru']] as const) 
     await page.evaluate(() => {
       const app = window as unknown as {
         appTts: { speakText: (text: string) => Promise<boolean>; stop: () => void };
-        showReward: () => void; __artRewards: number; __artSpeech: string[];
+        showReward: (advance?: () => void) => void; __artRewards: number; __artSpeech: string[];
       };
       app.__artSpeech = [];
       app.appTts = { speakText: async text => { app.__artSpeech.push(text); return true; }, stop: () => {} };
       app.__artRewards = 0;
-      app.showReward = () => { app.__artRewards++; };
+      const reward = app.showReward;
+    app.showReward = (advance) => { app.__artRewards++; reward(advance); };
     });
     await openActivity(page, 'g0AutumnStory');
     const game = page.locator('#artAutumnGame');
@@ -165,11 +167,11 @@ for (const [viewport, locale] of [[sizes[0], 'kk'], [sizes[2], 'ru']] as const) 
       await expect(game.locator('[data-action="next"]')).toHaveCount(0);
       await accessibleClick(game.locator(`[data-choice="${state.correctChoice}"]`));
       expect((await readState(page)).autumn!.solved).toBe(true);
-      await accessibleClick(game.locator('[data-action="next"]'));
+      await accessibleClick(page.locator('#rewardModal button'));
     }
     expect((await readState(page)).autumn!.completed).toBe(true);
     await accessibleClick(game.locator('[data-action="result"]'));
-    expect(await page.evaluate(() => (window as unknown as { __artRewards: number }).__artRewards)).toBe(1);
+    expect(await page.evaluate(() => (window as unknown as { __artRewards: number }).__artRewards)).toBe(3);
     expect(await page.evaluate(() => (window as unknown as { __artSpeech: string[] }).__artSpeech)).toHaveLength(3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await accessibleClick(page.locator('#g0AutumnStory .art-module-back'));

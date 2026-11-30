@@ -110,13 +110,10 @@ test('grade 3 singer voices: local approved files, sound failure, replay, choice
     await listen.click();
     await expect(answer).toBeEnabled();
     await answer.click();
-    const next = exercise.getByRole('button', { name: 'Келесі', exact: true });
     await expect(reward).toBeVisible();
     await expect(reward.getByRole('button')).toBeFocused();
     await reward.getByRole('button', { name: 'Жалғастыру' }).click();
     await expect(reward).toBeHidden();
-    await expect(next).toBeFocused();
-    await next.click();
   }
   await expect(reward).toBeHidden();
   await expect(exercise.getByRole('button', { name: 'Қайта бастау' })).toBeFocused();
@@ -174,7 +171,6 @@ test('built-in singer voices play from the same origin and complete all three qu
     await choice.click();
     await expect(reward).toBeVisible();
     await reward.getByRole('button', { name: 'Продолжить' }).click();
-    await exercise.getByRole('button', { name: 'Далее', exact: true }).click();
   }
   await expect(reward).toBeHidden();
   await expect(exercise.getByRole('heading', { name: 'Завершено: 3 / 3' })).toBeVisible();

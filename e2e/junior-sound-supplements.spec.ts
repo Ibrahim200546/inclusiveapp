@@ -38,12 +38,18 @@ test('junior additional recordings play locally and keep separate progress', asy
     const reward = page.locator('#rewardModal');
     await expect(reward).toBeVisible();
     await reward.locator('button').click();
-    await lesson.getByRole('button', { name: 'Келесі', exact: true }).click();
     await expect(reward).toBeHidden();
   }
   expect(targets.sort()).toEqual(['asatayak', 'dombra', 'guitar', 'violin']);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('eduCorex.learning.v1:guest') || '{}')))
     .toMatchObject({ 'grade:0:table:5:recognition:instruments:additional': { completed: 4 } });
+  const center = lesson.locator('.learning-orbit-listen');
+  await expect(lesson.locator('.learning-actions button')).toHaveCount(1);
+  await expect(lesson.locator('.learning-actions button')).toContainText('Артқа');
+  await expect(center).toHaveAccessibleName('Қайта бастау');
+  await center.click();
+  await expect(center).toHaveAccessibleName('🔊 Қайта тыңдау');
+  await expect(lesson.locator('.learning-wrap > p').first()).toContainText('1 / 4');
   await lesson.getByRole('button', { name: 'Дыбыстар', exact: true }).click();
   await expect(answers).toHaveCount(2);
   expect(await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('eduCorex.learning.v1:guest') || '{}'))))

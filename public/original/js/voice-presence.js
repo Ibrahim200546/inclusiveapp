@@ -256,10 +256,18 @@
       attempts[index]++;
       if (choice !== questions[index]) { window.playError?.(); watched = false; message = 'wrong'; render(); return; }
       answered = true;
-      if (index === 0) { message = 'right'; render(); return; }
+      message = 'right';
+      render();
+      if (typeof window.showReward === 'function') window.showReward(nextQuestion);
+      else if (index === 1) nextQuestion();
+    }
+    function nextQuestion() {
+      if (phase !== 'question' || !answered || !requireRunOwner()) return;
+      if (index === 0) { advance('question', 1); buttons.play.focus(); return; }
       const results = questions.map((voiced, i) => ({ id: voiced ? 'voiced' : 'silent', attempts: attempts[i] }));
       window.CorexGrades?.recordListening?.('voice-presence', { completed: 2, attempts: attempts[0] + attempts[1], results });
       advance('complete');
+      buttons.next.focus();
     }
     buttons.play.addEventListener('click', play);
     buttons.next.addEventListener('click', () => {
@@ -269,7 +277,7 @@
       if (phase === 'preview') advance('example');
       else if (phase === 'example' && index === 0) advance('example', 1);
       else if (phase === 'example') beginQuestions();
-      else if (phase === 'question' && answered) advance('question', 1);
+      else if (phase === 'question' && answered) nextQuestion();
     });
     buttons.yes.addEventListener('click', () => answer(true));
     buttons.no.addEventListener('click', () => answer(false));

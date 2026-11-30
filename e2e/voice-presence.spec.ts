@@ -85,7 +85,7 @@ test('teacher previews local video, learner compares identical frames with and w
     modes.push(muted);
     if (round === 0) {
       await (muted ? yes : no).click();
-      await expect(lesson.getByRole('status')).toContainText('ещё раз');
+      await expect(lesson.getByRole('status')).toHaveText('Ошибка');
       await expect(yes).toBeDisabled();
       await play.click(); await expect(yes).toBeEnabled();
       expect(await video.evaluate(node => (node as HTMLVideoElement).muted)).toBe(muted);
@@ -93,7 +93,9 @@ test('teacher previews local video, learner compares identical frames with and w
       await lesson.screenshot({ path: info.outputPath('voice-question-320.png') });
     }
     await (muted ? no : yes).focus(); await page.keyboard.press('Enter');
-    if (round === 0) { await expect(lesson.getByRole('status')).toContainText('Верно'); await next.click(); }
+    const reward = page.locator('#rewardModal');
+    await expect(reward).toBeVisible();
+    await reward.locator('button').click();
   }
   expect(modes[0]).not.toBe(modes[1]);
   await expect(lesson.locator('[data-part="step"]')).toContainText('2 / 2');

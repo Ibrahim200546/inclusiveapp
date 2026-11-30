@@ -249,12 +249,7 @@
       if (action === 'listen') { void listen(); return; }
       if (action === 'reset') { reset(); return; }
       if (action === 'result') { announceCompletion(); return; }
-      if (action === 'next' && solved) {
-        invalidateSpeech();
-        if (round === ROUNDS.length - 1) { completed = true; render('finale'); announceCompletion(); }
-        else { round++; solved = false; feedback = ''; choices = shuffle(ROUNDS[round].choices); render('listen'); }
-        return;
-      }
+      if (action === 'next') { advanceRound(); return; }
       if (!button.dataset.choice || solved || completed) return;
       if (button.dataset.choice !== ROUNDS[round].key) {
         window.playError?.();
@@ -263,6 +258,23 @@
         return;
       }
       solved = true; feedback = 'correct'; render('next');
+      settings?.onCorrect?.(advanceRound);
+    }
+
+    function advanceRound() {
+      if (!solved || completed || destroyed) return;
+      invalidateSpeech();
+      if (round === ROUNDS.length - 1) {
+        completed = true;
+        render('finale');
+        announceCompletion();
+      } else {
+        round++;
+        solved = false;
+        feedback = '';
+        choices = shuffle(ROUNDS[round].choices);
+        render('listen');
+      }
     }
 
     function reset() {

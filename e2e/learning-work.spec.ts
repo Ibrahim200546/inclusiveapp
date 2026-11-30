@@ -27,7 +27,6 @@ for (const grade of [0, 1]) for (const locale of ['kk', 'ru']) test(
     const practice = page.locator('#learningPracticeScreen');
     const choices = practice.locator('.learning-number-grid button[data-number]');
     const counter = practice.locator('.learning-wrap > p').first();
-    const next = practice.getByRole('button', { name: locale === 'kk' ? 'Келесі' : 'Далее', exact: true });
     const replay = practice.getByRole('button', { name: locale === 'kk' ? '🔊 Қайта тыңдау' : '🔊 Слушать ещё раз', exact: true });
     const reward = page.locator('#rewardModal');
     const audioSource = () => page.evaluate(() => {
@@ -56,20 +55,18 @@ for (const grade of [0, 1]) for (const locale of ['kk', 'ru']) test(
         await expect(wrongDialog).toBeVisible();
         await wrongDialog.getByRole('button').click();
         await expect(counter).toHaveText(before);
-        await expect(next).toBeDisabled();
+        await expect(practice.locator('.learning-actions button')).toHaveCount(1);
         await expect(reward).toBeHidden();
         await replay.click();
         await expect.poll(audioSource).toBe(source);
         await expect(counter).toHaveText(before);
         await expect(choices.first()).toBeEnabled({ timeout: 15_000 });
-        await expect(next).toBeDisabled();
+        await expect(practice.locator('.learning-actions button')).toHaveCount(1);
         await expect(reward).toBeHidden();
       }
       await choose(answer).click();
       await expect(reward).toBeVisible();
       await reward.locator('button').click();
-      await expect(next).toBeFocused();
-      await next.click();
     }
     expect([...heard].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
     await expect(practice.locator('.learning-summary')).toContainText(locale === 'kk' ? 'Орындалды: 10. Әрекет саны: 11.' : 'Выполнено: 10. Попыток: 11.');
@@ -170,7 +167,7 @@ test('interrupted acoustic playback cannot unlock answers or award credit, and r
   const replay = screen.getByRole('button', { name: 'Қайта тыңдау' });
   await expect(feedback).toContainText('Дыбыс жүктелмеді');
   for (const answer of await answers.all()) await expect(answer).toBeDisabled();
-  await expect(screen.getByRole('button', { name: 'Келесі', exact: true })).toBeDisabled();
+  await expect(screen.getByRole('button', { name: 'Келесі', exact: true })).toHaveCount(0);
   await expect(page.locator('#rewardModal')).toBeHidden();
   expect(await page.evaluate(() => localStorage.getItem('eduCorex.learning.v1:guest'))).toBeNull();
   await replay.click();
@@ -292,7 +289,6 @@ for (const locale of ['kk', 'ru']) for (const mode of ['count', 'rhythm', 'tempo
     const reward = page.locator('#rewardModal');
     await expect(reward).toBeVisible();
     await reward.locator('button').click();
-    await page.locator('#learningPracticeScreen').getByRole('button', { name: locale === 'kk' ? 'Келесі' : 'Далее', exact: true }).click();
     await expect(counter).not.toHaveText(before!);
     await page.locator('#learningPracticeScreen').getByRole('button', { name: locale === 'kk' ? 'Артқа' : 'Назад' }).click();
     // The app keeps an empty shared warm-up context alive across screens.

@@ -44,3 +44,35 @@ for (const [width, height] of [[1350, 945], [320, 568]] as const) {
     await expect(dialog).toBeHidden();
   });
 }
+
+test('leaving an exercise cancels its pending reward continuation', async ({ page }) => {
+  await page.goto('/practice', { waitUntil: 'domcontentloaded' });
+  const count = await page.evaluate(() => {
+    const app = window as any;
+    let advanced = 0;
+    app.showReward(() => advanced++);
+    app.showScreen('grade0Menu');
+    app.closeModal();
+    return advanced;
+  });
+  expect(count).toBe(0);
+  await expect(page.locator('#rewardModal')).toBeHidden();
+});
+
+test('embedded sound discrimination moves to the next pair on reward dismissal', async ({ page }) => {
+  await page.addInitScript(() => { Math.random = () => .01; });
+  await page.goto('/practice', { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => (window as any).openEmbeddedTask('g0TaskDybysAzhyratu', 'tasks/dybys_azhyratu.html?v=2'));
+  const frame = page.frameLocator('#g0TaskDybysAzhyratu iframe'), pair = frame.locator('.pick');
+  const first = await pair.textContent();
+  for (let i = 0; i < 4; i++) {
+    if (i) await expect(frame.locator('#q .ask span')).toHaveText('⭐'.repeat(i));
+    await frame.locator('#q [data-i="0"]').click();
+  }
+  const reward = page.locator('#rewardModal');
+  await expect(reward).toBeVisible();
+  await expect(pair).toHaveText(first!);
+  await reward.locator('button').click();
+  await expect(pair).not.toHaveText(first!);
+  await expect(reward).toBeHidden();
+});

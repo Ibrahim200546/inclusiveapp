@@ -48,6 +48,7 @@ function playError() { window.CorexInteractionSounds?.play('error'); }
 
 // ========== ЭКРАНДАРДЫ АУЫСТЫРУ ==========
 function showScreen(screenId) {
+  if (document.querySelector('.screen.active')?.id !== screenId) closeModal(false);
   // Барлық дыбыстарды тоқтату
   stopAllAudio();
 
@@ -90,20 +91,29 @@ function selectCharacter(char) {
   if (char === 'robot') elements[2].classList.add('selected');
 }
 
-function showReward() {
-  try { playSuccess(); } catch (e) { }
-
+let rewardContinuation = null;
+function showReward(onContinue) {
   const modal = document.getElementById('rewardModal');
-  if (modal) {
-    modal.classList.add('active');
-    modal.style.display = 'flex';
-  }
+  if (!modal || modal.classList.contains('active')) return;
+  const screen = document.querySelector('.screen.active');
+  rewardContinuation = typeof onContinue === 'function' ? () => {
+    if (screen?.classList.contains('active')) onContinue();
+  } : null;
+
+  try { playSuccess(); } catch (e) { }
+  modal.classList.add('active');
+  modal.style.display = 'flex';
+  if (rewardContinuation) modal.querySelector('button')?.focus({ preventScroll: true });
 }
 
-function closeModal() {
+function closeModal(advance = true) {
   const modal = document.getElementById('rewardModal');
+  const next = rewardContinuation;
+  rewardContinuation = null;
+  if (!modal?.classList.contains('active')) return;
   modal.classList.remove('active');
   modal.style.display = '';
+  if (advance) next?.();
 }
 
 // Standalone practice lives on this device. Deliberately ignore any historic

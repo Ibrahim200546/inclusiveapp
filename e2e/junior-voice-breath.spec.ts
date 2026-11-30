@@ -23,18 +23,17 @@ for (const [locale, width, sourceGrade] of [['kk', 360, 0], ['ru', 1440, 1]] as 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
     const response = practice.locator('.curriculum-options > button');
     const model = response.nth(0), confirmation = response.nth(1);
-    const next = practice.locator('.curriculum-next');
     for (const text of ['Ана келді.', 'Ана келді?']) {
       await expect(practice.locator('.curriculum-display')).toHaveText(text);
       await expect(confirmation).toBeDisabled();
       await expect(practice.locator('.curriculum-listen')).toBeHidden();
       await model.click();
       await expect(confirmation).toBeEnabled();
-      await expect(next).toBeHidden();
+      await expect(practice.locator('.curriculum-next')).toBeHidden();
       await confirmation.click();
       const reward = page.locator('#rewardModal');
-      if (await reward.isVisible()) await reward.locator('button').first().click();
-      await next.click();
+      await expect(reward).toBeVisible();
+      await reward.locator('button').click();
     }
     await expect(practice.locator('.curriculum-summary')).toContainText(locale === 'ru' ? 'Отметка педагога: 2' : 'Педагог белгісі: 2');
     expect(await page.evaluate(() => (window as unknown as { card07MicRequests: number }).card07MicRequests)).toBe(0);

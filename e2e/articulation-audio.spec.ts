@@ -45,7 +45,7 @@ test('all three Қ words play bundled audio with TTS API unavailable', async ({ 
   for (const file of ['q-wolf-kk.mp3', 'q-rabbit-kk.mp3', 'q-tortoise-kk.mp3']) {
     await expectRealAudio(page, '#artQGame [data-action="listen"]', file);
     await page.locator('#artQGame [data-letter="Қ"]').click();
-    await page.locator('#artQGame [data-action="next"]').click();
+    await page.locator('#rewardModal button').click();
   }
   expect(apiCalls()).toBe(0);
 });
@@ -57,7 +57,7 @@ for (const locale of ['kk', 'ru'] as const) {
       await expectRealAudio(page, '#artAutumnGame [data-action="listen"]', `autumn-${key}-${locale}.mp3`);
       const choice = await page.evaluate(() => (window as unknown as { EduArticulationLessons: { getState: () => { autumn: { correctChoice: string } } } }).EduArticulationLessons.getState().autumn.correctChoice);
       await page.locator(`#artAutumnGame [data-choice="${choice}"]`).click();
-      await page.locator('#artAutumnGame [data-action="next"]').click();
+      await page.locator('#rewardModal button').click();
     }
     expect(apiCalls()).toBe(0);
   });

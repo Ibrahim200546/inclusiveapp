@@ -53,3 +53,12 @@ body.theme-dark .learning-wrap { color:#eef4ff; background:rgba(29,44,61,.94); }
 .screen .learning-wrap .exercise-orbit > .learning-orbit-listen > span {
   font-size:clamp(28px,10cqw,60px); line-height:1;
 }
+
+/* A finished series keeps the same central control, without the empty wheel. */
+.screen .learning-wrap .learning-complete-orbit {
+  width:132px !important;
+  height:132px !important;
+  min-height:0 !important;
+  padding:0 !important;
+  aspect-ratio:1;
+}

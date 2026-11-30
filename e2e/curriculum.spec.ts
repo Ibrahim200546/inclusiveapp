@@ -49,7 +49,11 @@ async function hear(page: Page) {
   await expect.poll(() => page.evaluate(() => (window as unknown as App).CorexCurriculumUI.getState().heard), { timeout: 90000 }).toBe(true);
 }
 async function choose(page: Page, label: string) { await page.locator('#curriculumPractice .curriculum-options').getByRole('button', { name: label, exact: true }).click(); }
-async function next(page: Page) { if (await page.locator('#rewardModal').isVisible()) await page.locator('#rewardModal button').click(); await page.locator('#curriculumPractice').getByRole('button', { name: 'Келесі', exact: true }).click(); }
+async function next(page: Page) {
+  const reward = page.locator('#rewardModal');
+  await expect(reward).toBeVisible();
+  await reward.locator('button').click();
+}
 async function hittable(control: Locator) {
   // Short screens scroll. Bring controls into the safe middle above the fixed navigation.
   await control.evaluate(element => element.scrollIntoView({ block: 'center', inline: 'nearest' }));

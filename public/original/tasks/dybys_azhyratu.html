@@ -66,7 +66,19 @@ function speak(t){if('speechSynthesis' in window){speechSynthesis.cancel();const
 function bad(c){c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake','no');setTimeout(()=>c.classList.remove('no'),900)}
 function good(c){c.classList.add('ok');setTimeout(()=>c.classList.remove('ok'),800)}
 function boom(){for(let i=0;i<28;i++){const s=document.createElement('span');s.className='cf';s.textContent=['⭐','🎉','✨','🌟'][rnd(4)];s.style.left=rnd(96)+'vw';s.style.animationDuration=(2+Math.random()*1.8)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4000)}}
-function fin(el){boom();el.insertAdjacentHTML('beforeend',`<div class="praise">⭐ ⭐ ⭐<br>Жарайсың!</div>${L<N-1?'<button class="go" onclick="mv(1)">Келесі →</button>':'<div class="praise">🎉</div>'}`)}
+function fin(el){
+ if(!el.isConnected)return;
+ boom();
+ el.insertAdjacentHTML('beforeend', '<div class="praise">⭐ ⭐ ⭐<br>Жарайсың!</div>');
+ const level=L;
+ const next=L<N-1 ? ()=>{if(el.isConnected && L===level)mv(1)} : undefined;
+ let reward;
+ try {if(window.parent!==window)reward=window.parent.showReward;} catch (_) { /* Standalone/cross-origin frame. */ }
+ if(typeof reward==='function')reward(next);
+ else if(next){
+  const button=document.createElement('button');button.className='go';button.type='button';button.textContent='Келесі →';button.onclick=next;el.append(button);
+ }
+}
 function mv(d){L=Math.max(0,Math.min(N-1,L+d));render()}
 function menu(){return[['Дауысты дыбыстар',0,14],['Дауыссыз дыбыстар · I',14,23],['Дауыссыз дыбыстар · II',23,N]].map(([t,a,b])=>`<h3>${t}</h3><div class="chips">${D.slice(a,b).map((d,i)=>{const j=a+i;return`<button class="chip2 ${kind(d.s[0],j<14)} ${j==L?'cur':''}" onclick="L=${j};render()">${up(d.s[0])}–${up(d.s[1])}</button>`}).join('')}</div>`).join('')}
 function render(){
@@ -78,9 +90,10 @@ function render(){
 }
 function quiz(el,rd,n){let k=0;(function nx(){
  if(k>=n){el.innerHTML='';return fin(el)}
+ let locked=false;
  const r=rd();speak(r.say);
  el.innerHTML=`<div class="ask">Тыңда да, дұрыс картаны бас <button class="sound" id="rp">🔊 Тағы</button> <span>${'⭐'.repeat(k)}</span></div><div role="status"></div><div class="two">${r.o.map((h,i)=>`<div class="card ${r.c[i]}" data-i="${i}"><span class="big ch">${h}</span></div>`).join('')}</div>`;
  $('rp').onclick=()=>speak(r.say);
- el.querySelectorAll('.card').forEach(c=>c.onclick=()=>{if(+c.dataset.i===r.a){el.querySelector('[role=status]').textContent='';good(c);k++;setTimeout(nx,900)}else { bad(c); window.CorexInteractionSounds?.play('error'); el.querySelector('[role=status]').textContent='Қате' }})})()}
+ el.querySelectorAll('.card').forEach(c=>c.onclick=()=>{if(locked)return;if(+c.dataset.i===r.a){locked=true;el.querySelector('[role=status]').textContent='';good(c);k++;setTimeout(nx,900)}else { bad(c); window.CorexInteractionSounds?.play('error'); el.querySelector('[role=status]').textContent='Қате' }})})()}
 render();
 </script></body></html>

@@ -54,7 +54,6 @@ for (const grade of [0, 1]) test('waltz and march retain targets, attempts and g
     const reward = page.locator('#rewardModal');
     await expect(reward).toBeVisible();
     await reward.locator('button').click();
-    await lesson.getByRole('button', { name: 'Далее', exact: true }).click();
     await expect(reward).toBeHidden();
   }
   expect(new Set(sources).size).toBe(2);

@@ -16,7 +16,7 @@ it('keeps completed Grade 2 junior-copy progress on partial replay without chang
     Object.assign(w, {
       Audio: FakeAudio,
       showScreen: () => {},
-      CorexExerciseOrbit: { illustrate: () => {}, layout: () => {} },
+      CorexExerciseOrbit: { illustrate: () => {}, layout: (menu: Element, _title: string, options: { centerControl?: HTMLElement }) => { if (options?.centerControl) menu.prepend(options.centerControl); } },
     });
     for (const path of ['learning-session', 'grade-sounds', 'learning-work-ui']) w.eval(file('js/' + path + '.js'));
     await new Promise(resolve => w.setTimeout(resolve, 0));
@@ -37,15 +37,17 @@ it('keeps completed Grade 2 junior-copy progress on partial replay without chang
     const copied = 'grade:2:table:5:recognition:instruments:standard:junior-copy';
     const original = { [start]: { completed: 4 }, [extended]: { completed: 6 }, [junior]: { completed: 2 } };
     w.localStorage.setItem('eduCorex.learning.v1:guest', JSON.stringify(original));
-    const actions = screen.querySelector('.learning-actions')!;
-    const next = [...actions.querySelectorAll('button')].find(button => button.textContent === 'Келесі')!;
-    const restart = [...actions.querySelectorAll('button')].find(button => button.textContent === 'Қайта бастау')!;
+    const restart = () => {
+      const center = screen.querySelector<HTMLButtonElement>('.learning-orbit-listen')!;
+      expect(center.getAttribute('aria-label')).toBe('Қайта бастау');
+      center.click();
+    };
     expect(screen.querySelectorAll('[data-answer]')).toHaveLength(2);
     expect(screen.querySelector<HTMLElement>('.learning-stages')!.hidden).toBe(false);
     expect(screen.querySelector('.learning-stages [aria-pressed="true"]')?.textContent).toBe('Дыбыстар');
-    for (let i = 0; i < 2; i++) { await answer(); next.click(); }
+    for (let i = 0; i < 2; i++) { await answer(); }
     expect(progress()[copied]).toMatchObject({ completed: 2, grade: 2, sourceGrade: 0, table: 5, progressScope: 'junior-copy' });
-    restart.click();
+    restart();
     await answer();
     expect(progress()[copied].completed).toBe(2);
     expect(progress()).toMatchObject(original);
@@ -54,11 +56,11 @@ it('keeps completed Grade 2 junior-copy progress on partial replay without chang
     const copiedBefore = progress()[copied];
     const selectAdditional = () => screen.querySelectorAll<HTMLButtonElement>('.learning-stages button')[1].click();
     selectAdditional();
-    for (let i = 0; i < 4; i++) { await answer(); next.click(); }
+    for (let i = 0; i < 4; i++) { await answer(); }
     expect(progress()[additional]).toMatchObject({ completed: 4, stage: 'additional' });
     expect(progress()[additional].results.map(({ id }: { id: string }) => id).sort()).toEqual(['asatayak', 'dombra', 'guitar', 'violin']);
     expect(progress()[copied]).toEqual(copiedBefore);
-    restart.click();
+    restart();
     await answer();
     expect(progress()[additional].completed).toBe(4);
     w.eval("CorexGrades.select(0); showScreen('g0Task3')");

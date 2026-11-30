@@ -57,7 +57,6 @@ test('legacy practice does not use old cloud credentials and works with all back
     const reward = page.locator('#rewardModal');
     await expect(reward).toBeVisible();
     await reward.locator('button').click();
-    await practice.getByRole('button', { name: 'Далее', exact: true }).click();
   }
   await expect(practice.locator('.learning-summary')).toContainText('Выполнено: 10');
   await expect(page.locator('#rewardModal')).toBeHidden();

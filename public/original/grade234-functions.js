@@ -2288,7 +2288,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (grade === 3 && mode === 'intonation' && results.length === total) {
           window.CorexGrades?.recordListening('3.1.1.2', progress, { grade: 3, table: 12 });
         }
-        window.showReward?.();
+        window.showReward?.(advanceRound);
       });
     }
     const feedback = element('div', root, null, 'learning-feedback');
@@ -2297,11 +2297,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const bottom = element('div', root, null, 'learning-actions');
     const next = element('button', bottom, ['Келесі', 'Дальше'], 'btn btn-primary');
     next.dataset.speechNext = '';
-    next.addEventListener('click', () => {
+    function advanceRound() {
       if (!session?.next()) return;
       if (!session.current) session.restart();
       prepareRound();
-    });
+      listen.focus();
+    }
+    next.addEventListener('click', advanceRound);
     const back = element('button', bottom, ['← Артқа', '← Назад'], 'btn btn-secondary');
     back.addEventListener('click', () => window.showScreen('grade' + grade + 'Menu'));
 

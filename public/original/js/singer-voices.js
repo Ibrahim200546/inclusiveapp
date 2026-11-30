@@ -241,27 +241,20 @@
         correct = true;
         answer.classList.add('singer-voices-correct');
         update();
-        window.showReward?.();
-        const next = ui.next;
-        const continueButton = document.querySelector('#rewardModal.active button');
-        if (continueButton) {
-          continueButton.focus();
-          continueButton.addEventListener('click', () => {
-            if (next.isConnected && root.classList.contains('active')) next.focus();
-          }, { once: true });
-        } else next.focus();
+        window.showReward?.(advanceRound);
       }, 'singer-voices-choice');
       answer.setAttribute('data-no-ru-voiceover', '');
       answer.dataset.position = String(index);
     }
-    ui.next = button(ui.actions, tr('Келесі', 'Далее'), () => {
-      if (!correct) return;
-      round++;
-      question();
-      ui.listen?.focus();
-    });
+    ui.next = button(ui.actions, tr('Келесі', 'Далее'), advanceRound);
     announce('Алдымен жазбаны толық тыңдаңыз.', 'Сначала прослушайте запись до конца.');
     update();
+  }
+  function advanceRound() {
+    if (!correct) return;
+    round++;
+    question();
+    ui.listen?.focus();
   }
   function present() {
     displayedLanguage = ru() ? 'ru' : 'kk';

@@ -179,7 +179,7 @@
     }
     adventure = window.EduQSoundAdventure.mount(gameScreen.querySelector('#artQGame'), {
       locale: locale(),
-      onComplete: () => { if (gameScreen.classList.contains('active')) window.showReward?.(); },
+      onCorrect: advance => { if (gameScreen.classList.contains('active')) window.showReward?.(advance); },
       onSpeak: async text => {
         const result = await window.appTts?.speakText(text, 'kk-KZ', { waitUntilEnd: true });
         return result === true || result?.ok === true;
@@ -212,7 +212,7 @@
     }
     autumn = window.EduAutumnStory.mount(autumnScreen.querySelector('#artAutumnGame'), {
       locale: locale(),
-      onComplete: () => { if (autumnScreen.classList.contains('active')) window.showReward?.(); },
+      onCorrect: advance => { if (autumnScreen.classList.contains('active')) window.showReward?.(advance); },
       onSpeak: async (text, lang) => {
         const result = await window.appTts?.speakText(text, lang === 'ru' ? 'ru-RU' : 'kk-KZ', { waitUntilEnd: true });
         return result === true || result?.ok === true;

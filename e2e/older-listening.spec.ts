@@ -58,8 +58,8 @@ test('grade 3 intonations unlock only after their own completed recording and re
     await expect(lesson.getByRole('status')).toContainText('Правильно');
     await expect(answers.first()).toBeDisabled();
     const modal = page.locator('#rewardModal.active button').first();
-    if (await modal.isVisible()) await modal.click();
-    await lesson.locator('[data-speech-next]').click();
+    await expect(modal).toBeVisible();
+    await modal.click();
     await expect(answers.first()).toBeDisabled();
   }
   expect(heard.size).toBe(3);
@@ -161,8 +161,8 @@ test('grade 2 isolates duration, loudness and number of actual recorded claps', 
     await lesson.locator('[data-mode="claps"] [data-speech-answer="' + count + '"]').click();
     await expect(lesson.locator('#g2Feedback-claps')).toContainText('Правильно');
     const modal = page.locator('#rewardModal.active button').first();
-    if (await modal.isVisible()) await modal.click();
-    await lesson.locator('[data-mode="claps"] [data-speech-next]').click();
+    await expect(modal).toBeVisible();
+    await modal.click();
   }
   expect([...counts].sort()).toEqual(['5','6','7']);
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('eduCorex.learning.v1:guest') || '{}'));

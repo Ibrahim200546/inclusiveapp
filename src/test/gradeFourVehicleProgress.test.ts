@@ -14,7 +14,7 @@ it('keeps the earlier grade 4 vehicle IDs until a replay improves coverage', asy
       pause() { /* no audio hardware in this test */ }
     }
     Object.assign(w, { Audio: FakeAudio, showScreen: () => {},
-      CorexExerciseOrbit: { illustrate: () => {}, layout: () => {} } });
+      CorexExerciseOrbit: { illustrate: () => {}, layout: (menu: Element, _title: string, options: { centerControl?: HTMLElement }) => { if (options?.centerControl) menu.prepend(options.centerControl); } } });
     w.Math.random = () => 0.999;
     for (const script of ['learning-session', 'grade-sounds']) w.eval(read('js/' + script + '.js'));
     w.eval(`{
@@ -42,7 +42,6 @@ it('keeps the earlier grade 4 vehicle IDs until a replay improves coverage', asy
     w.eval("CorexGrades.select(4); showScreen('g0TaskTech2')");
     const screen = w.document.querySelector('#g0TaskTech2')!;
     screen.querySelectorAll<HTMLButtonElement>('.learning-stages button')[1].click();
-    const next = [...screen.querySelectorAll<HTMLButtonElement>('.learning-actions button')].find(button => button.textContent === 'Келесі')!;
     for (const [index, id] of ['combine', 'car', 'tractor', 'truck'].entries()) {
       await settled();
       expect(played.at(-1)).toMatch(new RegExp('/' + id + '\\.mp3$'));
@@ -50,7 +49,7 @@ it('keeps the earlier grade 4 vehicle IDs until a replay improves coverage', asy
       expect(answer.disabled).toBe(false);
       answer.click();
       if (index < 3) expect(progress()).toEqual(earlier);
-      next.click();
+
     }
     expect(progress()).toMatchObject({
       completed: 4, attempts: 4, objective: 'technical:vehicles',

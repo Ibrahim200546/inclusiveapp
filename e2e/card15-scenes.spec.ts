@@ -19,7 +19,6 @@ test('Grade 4 matches narrated story sentences to distinct accessible scenes', a
   const listen = practice.getByRole('button', { name: '🔊 Тыңдау', exact: true });
   const choices = practice.locator('[data-choice]');
   const picture = practice.locator('.curriculum-prompt-image');
-  const next = practice.getByRole('button', { name: 'Келесі', exact: true });
   const feedback = practice.locator('.curriculum-feedback');
   await expect(choices.first()).toBeDisabled();
   await page.route(story, route => route.abort());
@@ -42,9 +41,10 @@ test('Grade 4 matches narrated story sentences to distinct accessible scenes', a
     await control.evaluate(el => el.scrollIntoView({ block: 'center', inline: 'nearest' }));
     await control.press('Enter');
     await expect(feedback).toContainText('✓ Дұрыс!');
-    if (await page.locator('#rewardModal').isVisible()) await page.locator('#rewardModal button').click();
-    if (scene === 'water-flowers') await page.screenshot({ path: info.outputPath('card15-story-scene.png'), fullPage: true });
-    await next.click();
+    if (scene === 'water-flowers') await practice.screenshot({ path: info.outputPath('card15-story-scene.png') });
+    const reward = page.locator('#rewardModal');
+    await expect(reward).toBeVisible();
+    await reward.locator('button').click();
   }
   await expect(practice.locator('.curriculum-summary')).toContainText('Орындалды: 3');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

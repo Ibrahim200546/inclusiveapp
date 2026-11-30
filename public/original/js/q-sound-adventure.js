@@ -271,21 +271,7 @@
       }
       if (action === 'reset') { reset(); return; }
       if (action === 'result') { announceCompletion(); return; }
-      if (action === 'next' && solved) {
-        invalidateSpeech();
-        if (round === SCENES.length - 1) {
-          completed = true;
-          render('finale');
-          announceCompletion();
-        } else {
-          round++;
-          solved = false;
-          feedback = '';
-          choices = shuffle(['Қ', 'К', 'Ғ', 'Т']);
-          render('listen');
-        }
-        return;
-      }
+      if (action === 'next') { advanceRound(); return; }
       if (!button.dataset.letter || solved || completed) return;
       if (button.dataset.letter !== 'Қ') {
         window.playError?.();
@@ -297,6 +283,23 @@
       solved = true;
       feedback = 'right';
       render('next');
+      options?.onCorrect?.(advanceRound);
+    }
+
+    function advanceRound() {
+      if (!solved || completed || destroyed) return;
+      invalidateSpeech();
+      if (round === SCENES.length - 1) {
+        completed = true;
+        render('finale');
+        announceCompletion();
+      } else {
+        round++;
+        solved = false;
+        feedback = '';
+        choices = shuffle(['Қ', 'К', 'Ғ', 'Т']);
+        render('listen');
+      }
     }
 
     function reset() {

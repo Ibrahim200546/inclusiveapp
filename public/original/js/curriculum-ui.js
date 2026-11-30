@@ -155,11 +155,14 @@
     if (!verdict.correct) window.playError?.();
     save();
     if (verdict.correct) {
-      if (!wasSolved) window.showReward?.();
       if (!showSyllableBreakdown(true) && session.step.reveal) ui.feedback.textContent += ' ' + session.step.reveal;
       for (const control of ui.responses.querySelectorAll('[data-choice]')) control.setAttribute('aria-pressed', String(control.dataset.choice === value));
     }
     refreshControls();
+    if (verdict.correct && !wasSolved) window.showReward?.(advanceStep);
+  }
+  function advanceStep() {
+    if (session?.next()) { save(); renderStep(); top(); ui.title.focus({ preventScroll: true }); }
   }
   function scene(kind) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 160 100'); svg.setAttribute('aria-hidden', 'true'); svg.classList.add('curriculum-scene');
@@ -362,7 +365,7 @@
       .filter(item => !(value < 2 && item.grade === 1 && item.id === 'voice-strength'))
       // 1-деңгей (grades 0–1): «Дыбыс ажырату» standalone lesson replaces «Дауыс күші».
       .map(item => value < 2 && item.id === 'voice-strength' ? { id: 'dybys-azhyratu', grade: value, category: 'speech', title: 'Дыбыс ажырату', icon: '🎧',
-        embed: { screen: 'g0TaskDybysAzhyratu', src: 'tasks/dybys_azhyratu.html' } } : item);
+        embed: { screen: 'g0TaskDybysAzhyratu', src: 'tasks/dybys_azhyratu.html?v=2' } } : item);
   }
   function topicPath(item) {
     const id = item.id, title = item.title.split(' · ')[0];
@@ -450,7 +453,7 @@
       }
     } else for (const item of branch.leaves) {
       const card = button('', () => {
-        if (item.source) { stop(); active = false; legacyReturn = null; window.showScreen(item.sourceScreen); if (item.originalAction) item.originalAction.call(item.source, new MouseEvent('click')); else item.source.click(); legacyReturn = item.sourceScreen; }
+        if (item.source) { stop(); active = false; legacyReturn = null; window.showScreen(item.sourceScreen); if (item.originalAction) item.originalAction.call(item.source, new MouseEvent('click')); else if (window.CorexInteractionSounds?.forwardClick) window.CorexInteractionSounds.forwardClick(item.source); else item.source.click(); legacyReturn = item.sourceScreen; }
         else if (item.embed) { stop(); active = false; window.openEmbeddedTask(item.embed.screen, item.embed.src); }
         else openLesson(item);
       }, 'curriculum-task-tile');
@@ -624,7 +627,7 @@
     ui.feedback = node('p', undefined, 'curriculum-feedback'); ui.feedback.setAttribute('role', 'status'); ui.feedback.setAttribute('aria-live', 'polite');
     ui.syllables = node('div', undefined, 'curriculum-syllable-breakdown'); ui.syllables.hidden = true;
     ui.syllables.lang = 'kk'; ui.syllables.setAttribute('aria-hidden', 'true');
-    ui.next = button('', () => { if (session.next()) { save(); renderStep(); top(); ui.title.focus({ preventScroll: true }); } });
+    ui.next = button('', advanceStep);
     ui.next.classList.add('curriculum-next');
     ui.summary = node('p', undefined, 'curriculum-summary'); ui.summary.setAttribute('role', 'status');
     ui.body.append(ui.level, ui.prompt, ui.display, mode, actions, ui.responses, ui.legend, ui.support, ui.feedback, ui.syllables, ui.next);

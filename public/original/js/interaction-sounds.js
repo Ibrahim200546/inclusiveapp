@@ -16,11 +16,16 @@
       audio.play()?.catch(() => {});
     } catch (_) { /* Playback may be unavailable if the browser is muted or locked. */ }
   }
-  window.CorexInteractionSounds = { play };
+  const forwardedClicks = new WeakSet();
+  function forwardClick(control) {
+    forwardedClicks.add(control);
+    try { control.click(); } finally { forwardedClicks.delete(control); }
+  }
+  window.CorexInteractionSounds = { play, forwardClick };
   document.addEventListener('click', event => {
     let target = event.target instanceof Element ? event.target : null;
     while (target && target !== document.body && !target.matches(controls) && typeof target.onclick !== 'function') target = target.parentElement;
-    if (!target || target === document.body || target.matches(':disabled') || target.closest('[aria-disabled="true"], [inert]') || !target.getClientRects().length) return;
+    if (!target || target === document.body || forwardedClicks.has(target) || target.matches(':disabled') || target.closest('[aria-disabled="true"], [inert]') || !target.getClientRects().length) return;
     play('click');
   }, true);
   document.addEventListener('visibilitychange', () => {

@@ -16,8 +16,8 @@ test('grade 3 math: recognize a term, calculate, and compose with a teacher', as
   const listen = practice.getByRole('button', { name: '🔊 Тыңдау', exact: true });
   const next = async () => {
     const reward = page.locator('#rewardModal');
-    if (await reward.isVisible()) await reward.locator('button').click();
-    await practice.getByRole('button', { name: 'Келесі', exact: true }).click();
+    await expect(reward).toBeVisible();
+    await reward.locator('button').click();
   };
   await expect(meaning).toBeDisabled();
   await listen.click();

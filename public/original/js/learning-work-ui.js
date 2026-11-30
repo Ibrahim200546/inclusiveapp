@@ -173,15 +173,16 @@
     }
     node.setAttribute('aria-pressed', 'true');
     setChoicesDisabled(true);
-    ui.next.disabled = false;
-    window.showReward?.();
-    const continueButton = document.querySelector('#rewardModal.active button');
-    if (continueButton) {
-      continueButton.focus();
-      continueButton.addEventListener('click', () => {
-        if (node.closest('.screen.active')) ui.next.focus();
-      }, { once: true });
-    }
+    if (typeof window.showReward === 'function') window.showReward(advanceRound);
+    else advanceRound();
+  }
+  function advanceRound() {
+    if (!session?.next()) return;
+    roundOptions = null;
+    ready = false;
+    renderRound();
+    if (session.current) void listen();
+    (session.current ? ui.answers : ui.listen).focus({ preventScroll: true });
   }
   async function compareRhythm(item) {
     stop(); const token = generation; playing = true; setChoicesDisabled(true);
@@ -198,7 +199,7 @@
     }
   }
   function renderRound() {
-    stop(); ui.next.disabled = true; ui.answers.replaceChildren(); ui.samples.replaceChildren(); ui.summary.hidden = true; ui.feedback.textContent = '';
+    stop(); ui.answers.replaceChildren(); ui.samples.replaceChildren(); ui.summary.hidden = true; ui.feedback.textContent = '';
     const title = profile ? text(...sounds.categories[profile.category].labels)
       : mode === 'dance' ? text('Вальс пе, марш па?', 'Вальс или марш?') : text(...labels[mode]);
     ui.title.textContent = title;
@@ -211,20 +212,21 @@
       }));
     } ui.drawing.hidden = mode !== 'numbers';
     const state = session.state;
-    ui.next.disabled = !state.answered;
     const classContext = !profile && mode !== 'dance' && grade < 2
       ? text('Ортақ бөлім: 0–1', 'Общий раздел: 0–1')
       : text(grade + '-сынып', 'Класс ' + grade);
     ui.counter.textContent = classContext + ' · ' + (state.complete ? state.total : state.index + 1) + ' / ' + state.total;
-    ui.answers.hidden = state.complete; ui.next.hidden = state.complete;
     ui.samples.hidden = mode !== 'rhythm' || state.complete;
+    ui.listen.setAttribute('aria-label', state.complete ? text('Қайта бастау', 'Начать заново') : text('🔊 Қайта тыңдау', '🔊 Слушать ещё раз'));
+    ui.listen.firstElementChild.textContent = state.complete ? '↻' : '🔊';
     if (state.complete) {
+      ui.answers.className = 'learning-complete-orbit';
+      window.CorexExerciseOrbit.layout(ui.answers, title, { centerControl: ui.listen });
       const persisted = saved || record(profile ? profile.category + ':' + profile.stage : mode, { ...(profile && { stage: profile.stage }), completed: state.total, attempts: state.attempts, results: state.results }); saved = true;
       ui.summary.hidden = false; ui.summary.textContent = text(`Орындалды: ${state.total}. Әрекет саны: ${state.attempts}.`, `Выполнено: ${state.total}. Попыток: ${state.attempts}.`);
       if (!persisted) ui.summary.textContent += text(' Нәтиже осы экранда ғана көрсетіледі.', 'Результат доступен только на этом экране.');
       return;
     }
-    ui.listen.setAttribute('aria-label', text('🔊 Қайта тыңдау', '🔊 Слушать ещё раз'));
     const available = profile ? (roundOptions ||= sounds.options(profile.items, session.current, sounds.choiceCount(profile))).map(item => ({ value: item.id, label: text(item.kk, item.ru), icon: item.icon }))
       : mode === 'dance' ? data.soundItems('dance').map(item => ({ value: item.answer, label: item.label, icon: item.icon }))
       : mode === 'numbers' ? data.numbers.map(item => ({ value: item.answer, label: String(item.answer) }))
@@ -300,12 +302,17 @@
     const wrap = document.createElement('div'); wrap.className = 'learning-wrap';
     const title = document.createElement('h2'), counter = document.createElement('p'), feedback = document.createElement('p'), answers = document.createElement('div'), summary = document.createElement('div');
     const samples = document.createElement('div'); samples.className = 'learning-rhythm-samples'; samples.hidden = true;
+    answers.tabIndex = summary.tabIndex = -1;
     feedback.className = 'learning-feedback'; feedback.setAttribute('role', 'status'); feedback.setAttribute('aria-live', 'polite'); summary.className = 'learning-summary';
     const actions = document.createElement('div'); actions.className = 'learning-actions';
-    const listenButton = button('', () => { void listen(); }, 'learning-orbit-listen');
+    const listenButton = button('', () => {
+      if (!session) return;
+      if (session.state.complete) {
+        session.restart(); roundOptions = null; ready = false; saved = false; renderRound();
+      }
+      void listen();
+    }, 'learning-orbit-listen');
     const speaker = document.createElement('span'); speaker.setAttribute('aria-hidden', 'true'); speaker.textContent = '🔊'; listenButton.append(speaker);
-    const next = button(() => text('Келесі', 'Далее'), () => { if (session.next()) { roundOptions = null; ready = false; renderRound(); if (session.current) void listen(); } });
-    const restart = button(() => text('Қайта бастау', 'Начать заново'), () => { session.restart(); roundOptions = null; ready = false; saved = false; renderRound(); void listen(); });
     const back = button(() => text('⬅ Артқа', '⬅ Назад'), () => window.showScreen(profile || mode === 'dance' ? 'grade0SoundsMenu' : 'learningHubScreen'));
     const drawing = document.createElement('details'); drawing.className = 'learning-drawing';
     const drawingTitle = document.createElement('summary'), hint = document.createElement('p'), canvas = document.createElement('canvas');
@@ -328,8 +335,8 @@
     for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(event, () => { previousPoint = null; });
     drawing.append(drawingTitle, hint, canvas, button(() => text('Тазалау', 'Очистить'), () => canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height)));
     const stage = document.createElement('div'); stage.className = 'learning-stages'; stage.hidden = true;
-    actions.append(next, restart, back); wrap.append(title, stage, counter, answers, samples, feedback, summary, actions, drawing); screen.append(wrap);
-    ui = { title, stage, counter, feedback, answers, summary, listen: listenButton, next, drawing, samples }; document.querySelector('#grade0Menu').parentElement.append(screen);
+    actions.append(back); wrap.append(title, stage, counter, answers, samples, feedback, summary, actions, drawing); screen.append(wrap);
+    ui = { title, stage, counter, feedback, answers, summary, listen: listenButton, drawing, samples }; document.querySelector('#grade0Menu').parentElement.append(screen);
     hub = document.createElement('div'); hub.id = 'learningHubScreen'; hub.className = 'screen';
     const flex = document.createElement('div'); flex.className = 'task-flex-container';
     const content = document.createElement('div'); content.className = 'task-content-wrapper';

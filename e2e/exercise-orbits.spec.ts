@@ -34,8 +34,10 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }
         await expect(orbit.locator('svg.handwritten-number')).toHaveCount(10);
         const positions = await orbit.locator('[data-number]').evaluateAll(nodes => nodes.map(n => n.getAttribute('style')));
         await page.screenshot({ path: info.outputPath(`numbers-radial-${viewport.width}.png`), fullPage: true });
-        await page.getByRole('button', { name: 'Қайта бастау', exact: true }).click();
-        expect(await orbit.locator('[data-number]').evaluateAll(nodes => nodes.map(n => n.getAttribute('style')))).not.toEqual(positions);
+        await expect(page.locator('#learningPracticeScreen .learning-actions button')).toHaveCount(1);
+        await expect(page.getByRole('button', { name: 'Қайта бастау', exact: true })).toHaveCount(0);
+        await orbit.locator('.radial-center-btn').click();
+        expect(await orbit.locator('[data-number]').evaluateAll(nodes => nodes.map(n => n.getAttribute('style')))).toEqual(positions);
         const canvas = page.locator('.learning-drawing canvas'); await page.locator('.learning-drawing summary').click();
         await canvas.scrollIntoViewIfNeeded(); const box = (await canvas.boundingBox())!;
         await page.mouse.move(box.x + 30, box.y + 30); await page.mouse.down(); await page.mouse.move(box.x + 65, box.y + 50, { steps: 5 }); await page.mouse.up();

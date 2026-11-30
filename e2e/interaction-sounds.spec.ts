@@ -24,7 +24,10 @@ test('navigation, listening and both answer outcomes play their existing effects
   await page.goto('/practice', { waitUntil: 'domcontentloaded' });
   const click = '/original/sounds/click.mp3', error = '/original/sounds/error.mp3';
   const effects = () => page.evaluate(() => (window as any).recordedEffects as string[]);
-  const reset = () => page.evaluate(() => { (window as any).recordedEffects.length = 0; });
+  const reset = async () => {
+    await expect.poll(() => page.locator('#clickSound').evaluate(node => (node as HTMLAudioElement).paused)).toBe(true);
+    await page.evaluate(() => { (window as any).recordedEffects.length = 0; });
+  };
   const parent = await openGrade(page, 0);
   await openModule(page, parent, 'listening');
   const entry = await findRadialEntry(page, 'data-activity', 'g0Task3');
@@ -41,6 +44,8 @@ test('navigation, listening and both answer outcomes play their existing effects
   const correct = await page.evaluate(() => (window as any).lastInstrument);
   const wrong = lesson.locator(`[data-answer]:not([data-answer="${correct}"])`).first();
   await reset();
+  const round = lesson.locator('.learning-wrap > p').first();
+  const firstRound = await round.textContent();
   await wrong.click();
   const wrongDialog = page.getByRole('dialog', { name: 'Қате', exact: true });
   await expect(wrongDialog).toBeVisible();
@@ -50,6 +55,7 @@ test('navigation, listening and both answer outcomes play their existing effects
   await expect(reward).toBeHidden();
   await page.keyboard.press('Escape');
   await expect(wrongDialog).toBeHidden();
+  await expect(round).toHaveText(firstRound!);
   await expect(lesson.locator('.learning-orbit-listen')).toBeFocused();
   await lesson.locator('.learning-orbit-listen').click();
   await expect(wrong).toBeEnabled({ timeout: 20_000 });
@@ -59,6 +65,9 @@ test('navigation, listening and both answer outcomes play their existing effects
   await expect.poll(effects).toContain('/original/sounds/success.mp3');
   await reward.locator('button').click();
   await expect(reward).toBeHidden();
+  await expect(round).toContainText('2 / 2');
+  await page.evaluate(() => (window as any).closeModal());
+  await expect(round).toContainText('2 / 2');
 });
 
 test('click effect uses the same asset inside an embedded rhythm page', async ({ page }) => {
