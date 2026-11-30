@@ -1,0 +1,62 @@
+/* The same three-point answer orbit as Musical Rhythm, kept radial on phones. */
+#g3SingerVoices .singer-voices-orbit:not([hidden]) {
+  display: grid;
+  grid-template: auto auto auto / repeat(6, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: clamp(4px, 1vw, 10px);
+  width: min(100%, 440px);
+  margin: 12px auto;
+}
+
+#g3SingerVoices .singer-voices-orbit > button {
+  box-sizing: border-box;
+  padding: 8px;
+  border: 3px solid rgba(255, 255, 255, .4);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#g3SingerVoices .singer-voices-listen {
+  grid-area: 2 / 3 / 3 / 5;
+  width: min(100%, 112px);
+  aspect-ratio: 1;
+  min-height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffca4d, #f5a623);
+  color: #302000;
+  box-shadow: 0 6px 18px #b278183d;
+  font-size: clamp(22px, 6vw, 36px);
+}
+
+#g3SingerVoices .singer-voices-choice {
+  width: min(100%, 142px);
+  min-height: clamp(62px, 17vw, 102px);
+  border-radius: 20px;
+  background: linear-gradient(135deg, #465ab7, #654191);
+  box-shadow: 0 4px 12px #4d369140;
+  font-size: clamp(12px, 3.4vw, 17px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+#g3SingerVoices .singer-voices-choice[data-position="0"] { grid-area: 1 / 2 / 2 / 6; }
+#g3SingerVoices .singer-voices-choice[data-position="1"] { grid-area: 3 / 4 / 4 / 7; }
+#g3SingerVoices .singer-voices-choice[data-position="2"] { grid-area: 3 / 1 / 4 / 4; }
+
+#g3SingerVoices .singer-voices-orbit > button:disabled {
+  opacity: .7;
+  cursor: not-allowed;
+}
+
+#g3SingerVoices .singer-voices-orbit > .singer-voices-correct {
+  background: #235b39;
+  opacity: 1;
+}
+
+#g3SingerVoices .singer-voices-orbit > button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
+}

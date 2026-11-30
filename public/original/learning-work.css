@@ -48,3 +48,8 @@ body.theme-dark .learning-wrap { color:#eef4ff; background:rgba(29,44,61,.94); }
 .learning-stages button[aria-pressed="true"] { outline:3px solid #3568a6; }
 .recognition-screen .learning-wrap { margin:auto; padding:12px 8px 96px; }
 .recognition-screen .learning-wrap h2 { overflow-wrap:anywhere; }
+
+/* The live audio control anchors the answer wheel, like the music exercise. */
+.screen .learning-wrap .exercise-orbit > .learning-orbit-listen > span {
+  font-size:clamp(28px,10cqw,60px); line-height:1;
+}

@@ -10,7 +10,7 @@ type App = {
   };
 };
 
-test('grade 3 sentence choice explains the second wrong answer without advancing', async ({ page }) => {
+test('grade 3 sentence choice keeps wrong feedback brief and explains after replay', async ({ page }) => {
   test.setTimeout(90_000);
   await page.addInitScript(() => {
     localStorage.setItem('profileLang', 'kk');
@@ -34,11 +34,11 @@ test('grade 3 sentence choice explains the second wrong answer without advancing
   await screen.getByRole('button', { name: '🔊 Тыңдау', exact: true }).click();
   await expect.poll(async () => (await state()).heard, { timeout: 60_000 }).toBe(true);
   await wrong.click();
-  await expect(status).toContainText('сәйкес емес');
+  await expect(status).toHaveText('Қате');
   await expect(status).not.toContainText(targetSentence);
   await page.waitForTimeout(375);
   await wrong.click();
-  await expect(status).toContainText(targetSentence);
+  await expect(status).toHaveText('Қате');
   await expect.poll(state).toMatchObject({ attempts: 2, index: 0, solved: false });
   await expect(screen.locator('.curriculum-next')).toBeHidden();
   await screen.getByRole('button', { name: '🔊 Тыңдау', exact: true }).click();

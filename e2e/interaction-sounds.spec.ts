@@ -1,0 +1,68 @@
+import { expect, test } from './fixtures';
+import { findRadialEntry, openGrade, openModule } from './radial-navigation';
+
+test('navigation, listening and wrong answers play their existing effects at /practice', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.addInitScript(() => {
+    localStorage.setItem('locale', 'kk');
+    localStorage.setItem('profileLang', 'kk');
+    window.addEventListener('playing', event => {
+      const audio = event.target as HTMLAudioElement;
+      const effects = (window as any).recordedEffects as string[];
+      if (audio.id === 'clickSound' || audio.id === 'errorSound') effects.push(new URL(audio.currentSrc).pathname);
+    }, true);
+    (window as any).recordedEffects = [];
+    const original = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      if (this.src.includes('/instruments/')) {
+        this.playbackRate = 3;
+        (window as any).lastInstrument = new URL(this.src).pathname.split('/').at(-1)?.replace(/\.mp3$/, '');
+      }
+      return original.call(this);
+    };
+  });
+  await page.goto('/practice', { waitUntil: 'domcontentloaded' });
+  const click = '/original/sounds/click.mp3', error = '/original/sounds/error.mp3';
+  const effects = () => page.evaluate(() => (window as any).recordedEffects as string[]);
+  const reset = () => page.evaluate(() => { (window as any).recordedEffects.length = 0; });
+  const parent = await openGrade(page, 0);
+  await openModule(page, parent, 'listening');
+  const entry = await findRadialEntry(page, 'data-activity', 'g0Task3');
+  await reset();
+  await entry.focus();
+  await page.keyboard.press('Enter');
+  await expect.poll(effects).toEqual([click]);
+  const lesson = page.locator('#g0Task3');
+  await expect(lesson.locator('[data-answer]').first()).toBeEnabled({ timeout: 20_000 });
+  await reset();
+  await lesson.locator('.learning-orbit-listen').click();
+  await expect(lesson.locator('[data-answer]').first()).toBeEnabled({ timeout: 20_000 });
+  await expect.poll(effects).toEqual([click]);
+  const correct = await page.evaluate(() => (window as any).lastInstrument);
+  const wrong = lesson.locator(`[data-answer]:not([data-answer="${correct}"])`).first();
+  await reset();
+  await wrong.click();
+  await expect(lesson.locator('.learning-feedback')).toHaveText('Қате');
+  await expect.poll(async () => (await effects()).sort()).toEqual([click, error].sort());
+  await expect(page.locator('#rewardModal')).toBeHidden();
+});
+
+test('click effect uses the same asset inside an embedded rhythm page', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as any).recordedClicks = [];
+    // The frame uses a standalone Audio element, so observe its actual playback.
+    const original = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      if (this.id === 'clickSound') this.addEventListener('playing', () => {
+        (window as any).recordedClicks.push(new URL(this.currentSrc).pathname);
+      }, { once: true });
+      return original.call(this);
+    };
+  });
+  await page.goto('/original/tasks/povtori_ritm.html', { waitUntil: 'domcontentloaded' });
+  const button = page.locator('#listenBtn');
+  await expect(button).toBeVisible();
+  await button.click();
+  await expect.poll(() => page.evaluate(() => (window as any).recordedClicks))
+    .toEqual(['/original/sounds/click.mp3']);
+});

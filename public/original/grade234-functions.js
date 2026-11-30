@@ -125,7 +125,7 @@ function checkVehicle(choice) {
     currentVehicle = '';
   } else {
     console.log('Wrong answer');
-    feedback.innerHTML = "Қате! Қайта тыңдап көріңіз.";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
   }
@@ -146,7 +146,7 @@ function checkSyllables(count) {
     showReward();
     currentSyllableCount = 0;
   } else {
-    feedback.innerHTML = "Қате! Буын санын дұрыс санаңыз.";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
   }
@@ -167,7 +167,7 @@ function checkLetter(letter) {
     showReward();
     currentLetter = '';
   } else {
-    feedback.innerHTML = "Қате! Бұл басқа дыбыс.";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
   }
@@ -195,7 +195,7 @@ function checkMath(choice) {
     showReward();
     currentMathAnswer = '';
   } else {
-    feedback.innerHTML = "Қате! Қайта тыңдап көріңіз.";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
   }
@@ -244,7 +244,7 @@ function checkMusicalTale(choice) {
     showReward();
     currentMusicalTale = '';
   } else {
-    feedback.innerHTML = "Қате! Қайта тыңдап көріңіз.";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
   }
@@ -290,7 +290,7 @@ function checkTechnicalNoise(choice) {
     showReward();
     currentTechnicalNoise = '';
   } else {
-    feedback.innerHTML = "Қате! Қайта тыңдап көріңіз.";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
   }
@@ -322,7 +322,7 @@ function checkMusicTempo(tempo) {
     showReward();
     currentMusicTempo = '';
   } else {
-    feedback.innerHTML = "Қате! Қайта тыңдап көріңіз.";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
   }
@@ -343,7 +343,7 @@ function checkStress(syllable) {
     showReward();
     currentStress = 0;
   } else {
-    feedback.innerHTML = "Қате! Екпін басқа буында.";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
   }
@@ -394,7 +394,7 @@ function checkAppliance(choice) {
     showReward();
     currentAppliance = '';
   } else {
-    feedback.innerHTML = "Қате! Қайта тыңдап көріңіз.";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
   }
@@ -417,7 +417,7 @@ function checkWordType(type) {
     showReward();
     currentWordType = '';
   } else {
-    feedback.innerHTML = "Қате! Дұрыс анықтаңыз.";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
   }
@@ -456,7 +456,7 @@ function checkNationalSong(choice) {
     showReward();
     currentNationalSong = '';
   } else {
-    feedback.innerHTML = "Қате! Қайта тыңдап көріңіз.";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
   }
@@ -486,7 +486,7 @@ function checkStoryAnswer(answer) {
     showReward();
     currentStoryAnswer = 0;
   } else {
-    feedback.innerHTML = "Қате жауап, қайта тыңдап көріңіз.";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
   }
@@ -635,7 +635,7 @@ function checkTech(choice) {
     showReward();
     currentTechItem = '';
   } else {
-    feedback.innerHTML = "Қате! Қайта тыңдап көріңіз.";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
   }
@@ -656,7 +656,7 @@ function checkComplexRhythm(count) {
     showReward();
     currentComplexRhythm = 0;
   } else {
-    feedback.innerHTML = "Қате! Санын дұрыс санаңыз.";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
   }
@@ -679,7 +679,7 @@ function checkDirection(direction) {
     showReward();
     currentDirection = '';
   } else {
-    feedback.innerHTML = "Қате! Бағытты дұрыс анықтаңыз.";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
   }
@@ -712,7 +712,7 @@ function checkHumanSoundG4(type) {
     showReward();
     currentHumanSoundG4 = '';
   } else {
-    feedback.innerHTML = "Қате! Қайта тыңдап көріңіз.";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
   }
@@ -845,7 +845,6 @@ function toggleMainMenu() {
       menu.classList.remove('active');
     } else {
       menu.classList.add('active');
-      playClick();
     }
   }
 }
@@ -978,7 +977,6 @@ function handleVoiceCenterClick() {
   const container = document.getElementById('voiceGameContainer');
   const centerBtn = document.getElementById('voiceCenterBtn');
 
-  if (typeof playClick === 'function') playClick();
 
   if (voiceState === 'idle') {
     generateVoiceBubbles();
@@ -1875,7 +1873,7 @@ window.checkInstrument = function (choice) {
     currentSoundTarget = null;
   } else {
     playError();
-    if (feedback) { feedback.innerHTML = "Қате! Қайта тыңдап көріңіз."; feedback.className = "feedback error"; }
+    if (feedback) { feedback.innerHTML = "Қате"; feedback.className = "feedback error"; }
   }
 };
 
@@ -1903,7 +1901,7 @@ window.checkAnimal = function (choice) {
     currentSoundTarget = null;
   } else {
     playError();
-    if (feedback) { feedback.innerHTML = "Қате!"; feedback.className = "feedback error"; }
+    if (feedback) { feedback.innerHTML = "Қате"; feedback.className = "feedback error"; }
   }
 };
 
@@ -1931,7 +1929,7 @@ window.checkNature = function (choice) {
     currentSoundTarget = null;
   } else {
     playError();
-    if (feedback) { feedback.innerHTML = "Қате!"; feedback.className = "feedback error"; }
+    if (feedback) { feedback.innerHTML = "Қате"; feedback.className = "feedback error"; }
   }
 };
 
@@ -1957,7 +1955,7 @@ window.checkWildAnimalG0 = function (choice) {
     feedback.innerText = "Дұрыс! Тамаша!"; feedback.className = "feedback success";
     showReward(); currentSoundTarget = null;
   } else {
-    playError(); feedback.innerText = "Қате!"; feedback.className = "feedback error";
+    playError(); feedback.innerText = "Қате"; feedback.className = "feedback error";
   }
 };
 
@@ -1985,7 +1983,7 @@ window.checkTechnicalNoiseG0 = function (choice) {
     feedback.innerText = "Дұрыс!"; feedback.className = "feedback success";
     showReward(); currentSoundTarget = null;
   } else {
-    playError(); feedback.innerText = "Қате!"; feedback.className = "feedback error";
+    playError(); feedback.innerText = "Қате"; feedback.className = "feedback error";
   }
 };
 
@@ -2046,7 +2044,7 @@ window.checkHouseholdG0 = function (choice) {
     currentSoundTarget = null;
   } else {
     playError();
-    if (feedback) { feedback.innerText = "Қате!"; feedback.className = "feedback error"; }
+    if (feedback) { feedback.innerText = "Қате"; feedback.className = "feedback error"; }
   }
 };
 
@@ -2073,7 +2071,7 @@ window.checkTechG0 = function (choice) {
     feedback.innerText = "Дұрыс!"; feedback.className = "feedback success";
     showReward(); currentSoundTarget = null;
   } else {
-    playError(); feedback.innerText = "Қате!"; feedback.className = "feedback error";
+    playError(); feedback.innerText = "Қате"; feedback.className = "feedback error";
   }
 };
 
@@ -2096,7 +2094,7 @@ window.checkHumanSoundG0 = function (choice) {
     feedback.innerText = "Дұрыс!"; feedback.className = "feedback success";
     showReward(); currentSoundTarget = null;
   } else {
-    playError(); feedback.innerText = "Қате!"; feedback.className = "feedback error";
+    playError(); feedback.innerText = "Қате"; feedback.className = "feedback error";
   }
 };
 
@@ -2108,10 +2106,6 @@ window.toggleRadialGradeMenu = function (btn) {
   const container = btn.closest('.radial-menu-container');
   if (container) {
     const isActive = container.classList.toggle('active');
-
-    // Play sound
-    const clickSound = document.getElementById('clickSound');
-    if (clickSound) clickSound.play().catch(e => { });
 
     // If active, ensure Alippe is present
     if (isActive) {
@@ -2279,7 +2273,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const result = session.answer(choice.id);
         if (!result.accepted) return;
         if (!result.correct) {
-          setNotice(['↻ Қайта көр. Жазбаны қайта тыңдауға болады.', '↻ Попробуй ещё раз. Можно прослушать запись повторно.']);
+          playError();
+          setNotice(['Қате', 'Ошибка']);
           return;
         }
         ready = false;

@@ -74,7 +74,7 @@ test('a real story gates responses, keeps wrong questions and saves a completed 
   test.setTimeout(90000); await start(page); await open(page, 'g01-school-6');
   await expect(page.locator('[data-choice]').first()).toBeDisabled();
   await hear(page); await choose(page, 'Дүкенге');
-  await expect(page.locator('.curriculum-feedback')).toContainText('сәйкес емес');
+  await expect(page.locator('.curriculum-feedback')).toHaveText('Қате');
   await expect(page.locator('#curriculumPractice > .curriculum-panel > p').first()).toHaveText('1 / 2');
   await page.waitForTimeout(400); await choose(page, 'Мектепке');
   await expect(page.locator('[data-choice]').first()).toBeDisabled(); await next(page);
@@ -122,7 +122,7 @@ test('exiting mid lesson resumes the next unanswered question and requires liste
 
 test('word syllable count uses real local speech and accepts the approved two-syllable answer', async ({ page }) => {
   await start(page, 2); await openArchivedGradeTwoLesson(page, 'g2-syllable-count'); await hear(page);
-  await choose(page, '3'); await expect(page.locator('.curriculum-feedback')).toContainText('сәйкес емес');
+  await choose(page, '3'); await expect(page.locator('.curriculum-feedback')).toHaveText('Қате');
   await page.waitForTimeout(400); await choose(page, '2'); await expect(page.locator('.curriculum-feedback')).toContainText('мек–теп — 2 буын');
 });
 
@@ -164,7 +164,7 @@ test('math keeps addition and multiplication term recognition separate from calc
 test('picture ordering checks the whole sequence and moves with actual accessible controls', async ({ page }) => {
   test.setTimeout(90000); await start(page, 2); await openArchivedGradeTwoLesson(page, 'g2-unfamiliar-9-pictures'); await hear(page);
   await page.locator('#curriculumPractice').getByRole('button', { name: 'Тексеру', exact: true }).click();
-  await expect(page.locator('.curriculum-feedback')).toContainText('сәйкес емес');
+  await expect(page.locator('.curriculum-feedback')).toHaveText('Қате');
   for (const value of ['0', '1', '2', '3']) {
     const target = Number(value);
     while ((await page.evaluate(() => (window as unknown as App).CorexCurriculumUI.getState())).order.indexOf(value) > target) {
@@ -311,7 +311,7 @@ test('Grade 4 role-to-word hides the sentence until an answer and accepts keyboa
   await expect(practice.locator('[data-choice]').first()).toBeDisabled();
   await hear(page);
   await choose(page, 'кітап');
-  await expect(practice.locator('.curriculum-feedback')).toContainText('сәйкес емес');
+  await expect(practice.locator('.curriculum-feedback')).toHaveText('Қате');
   const correct = practice.locator('[data-choice="Бала"]');
   await hittable(correct);
   await page.waitForTimeout(400);
@@ -338,7 +338,7 @@ test('Grade 4 deformed text is restored after real narration with accessible con
   await hear(page);
   await hittable(check);
   await check.click();
-  await expect(practice.locator('.curriculum-feedback')).toContainText('сәйкес емес');
+  await expect(practice.locator('.curriculum-feedback')).toHaveText('Қате');
   for (let i = 0; i < 2; i++) {
     const move = practice.locator('[data-order-value="2"] button').last();
     await hittable(move);

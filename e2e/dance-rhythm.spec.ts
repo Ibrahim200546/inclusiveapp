@@ -7,7 +7,7 @@ async function openDance(page: Page, grade: number) {
     localStorage.setItem('eduCorexGuestLoginNoticeShown', 'true');
   });
   await page.route('**/api/tts', route => route.abort());
-  await page.goto('/original/index2.html', { waitUntil: 'domcontentloaded' });
+  await page.goto('/practice', { waitUntil: 'domcontentloaded' });
   const parent = await openGrade(page, grade);
   await openModule(page, parent, 'listening');
   await (await findRadialEntry(page, 'data-activity', 'g0Task5')).click();
@@ -39,7 +39,7 @@ for (const grade of [0, 1]) test('waltz and march retain targets, attempts and g
     const target = current.endsWith('/march.mp3') ? 'march' : 'waltz';
     if (round === 0) {
       await lesson.locator('[data-answer]:not([data-answer="' + target + '"])').click();
-      await expect(lesson.getByRole('status').first()).toContainText('ещё раз');
+      await expect(lesson.getByRole('status').first()).toHaveText('Ошибка');
       await lesson.getByRole('button', { name: /Слушать ещё раз/ }).click();
       await expect(choices.first()).toBeDisabled();
       await expect(choices.first()).toBeEnabled({ timeout: 15_000 });

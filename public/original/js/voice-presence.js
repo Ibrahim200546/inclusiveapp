@@ -25,7 +25,7 @@
     nextExample: ['Келесі үлгі', 'Следующий образец'],
     begin: ['Тапсырманы бастау', 'Начать задание'],
     question: ['Бейнені көр. Дауыспен бе, дауыссыз ба? Белгіні таңда.', 'Посмотри видео. С голосом или без голоса? Выбери знак.'],
-    wrong: ['↻ Қайта көріп, екінші рет таңда.', '↻ Посмотри ещё раз и попробуй снова.'],
+    wrong: ['Қате', 'Ошибка'],
     right: ['✓ Дұрыс!', '✓ Верно!'], next: ['Келесі тапсырма', 'Следующее задание'],
     complete: ['✓ 2 / 2 · Екі белгіні де дұрыс таңдадың!', '✓ 2 / 2 · Ты верно выбрал оба знака!'],
     restart: ['Қайта жаттығу', 'Потренироваться ещё раз'],
@@ -254,7 +254,7 @@
     function answer(choice) {
       if (phase !== 'question' || !watched || playing || answered || !requireRunOwner()) return;
       attempts[index]++;
-      if (choice !== questions[index]) { watched = false; message = 'wrong'; render(); return; }
+      if (choice !== questions[index]) { window.playError?.(); watched = false; message = 'wrong'; render(); return; }
       answered = true;
       if (index === 0) { message = 'right'; render(); return; }
       const results = questions.map((voiced, i) => ({ id: voiced ? 'voiced' : 'silent', attempts: attempts[i] }));

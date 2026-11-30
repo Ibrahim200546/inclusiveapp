@@ -13,6 +13,25 @@ function fixture(frequency: number) {
   return { name: 'synthetic-fixture.wav', mimeType: 'audio/wav', buffer };
 }
 
+async function expectOrbit(exercise: import('@playwright/test').Locator) {
+  const orbit = exercise.locator('.singer-voices-orbit');
+  await expect(orbit).toBeVisible();
+  const bounds = async (selector: string) => (await orbit.locator(selector).boundingBox())!;
+  const [top, right, left, center] = await Promise.all([
+    bounds('[data-position="0"]'), bounds('[data-position="1"]'), bounds('[data-position="2"]'),
+    bounds('.singer-voices-listen'),
+  ]);
+  const mid = (box: typeof top) => box.x + box.width / 2;
+  expect(Math.abs(mid(top) - mid(center))).toBeLessThan(2);
+  expect(top.y + top.height).toBeLessThanOrEqual(center.y);
+  expect(center.y + center.height).toBeLessThanOrEqual(Math.min(left.y, right.y));
+  expect(left.x + left.width).toBeLessThan(right.x);
+  for (const box of [top, right, left, center]) {
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+  }
+}
+
 test('grade 3 singer voices: local approved files, sound failure, replay, choices and teardown', async ({ page }) => {
   test.setTimeout(100_000);
   await page.setViewportSize({ width: 320, height: 568 });
@@ -63,13 +82,23 @@ test('grade 3 singer voices: local approved files, sound failure, replay, choice
   await expect(exercise.getByRole('heading', { name: 'Дауыстармен танысу' })).toBeVisible();
   await exercise.getByRole('button', { name: 'Тапсырманы бастау' }).click();
   const listen = exercise.getByRole('button', { name: '🔊 Тыңдау / қайталау' });
+  await expectOrbit(exercise);
+  const reward = page.locator('#rewardModal');
+  await expect(reward).toBeHidden();
+  await page.evaluate(() => {
+    document.body.dataset.testErrors = '0';
+    (window as typeof window & { playError: () => void }).playError = () => {
+      document.body.dataset.testErrors = String(Number(document.body.dataset.testErrors) + 1);
+    };
+  });
   const first = exercise.getByRole('button', { name: names[0], exact: true });
   await expect(first).toBeDisabled();
   await listen.click(); await expect(feedback).toContainText('Дыбыс ойналмады');
   await expect(first).toBeDisabled();
   await listen.click(); await expect(first).toBeEnabled();
   await exercise.getByRole('button', { name: names[1], exact: true }).click();
-  await expect(feedback).toContainText('Қайта тыңдап');
+  await expect(feedback).toHaveText('Қате');
+  await expect(page.locator('body')).toHaveAttribute('data-test-errors', '1');
   await expect(first).toBeDisabled();
   for (const name of names) {
     const answer = exercise.getByRole('button', { name, exact: true });
@@ -79,7 +108,13 @@ test('grade 3 singer voices: local approved files, sound failure, replay, choice
     await expect(feedback).toHaveText('Дұрыс!');
     await exercise.getByRole('button', { name: 'Келесі', exact: true }).click();
   }
+  await expect(reward).toBeVisible();
+  await expect(reward.getByRole('button')).toBeFocused();
+  await reward.getByRole('button', { name: 'Жалғастыру' }).click();
+  await expect(reward).toBeHidden();
+  await expect(exercise.getByRole('button', { name: 'Қайта бастау' })).toBeFocused();
   await expect(exercise.getByRole('heading', { name: 'Аяқталды: 3 / 3' })).toBeVisible();
+  await expect(exercise.locator('.singer-voices-orbit')).toBeHidden();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await exercise.getByRole('button', { name: '← Артқа' }).click();
   await expect(page.locator('#curriculumCatalog.active')).toBeVisible();
@@ -91,7 +126,7 @@ test('grade 3 singer voices: local approved files, sound failure, replay, choice
 
 
 test('built-in singer voices play from the same origin and complete all three questions without files', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 780 });
+  await page.setViewportSize({ width: 1280, height: 800 });
   await page.addInitScript(() => {
     Math.random = () => 0.999;
     const play = HTMLMediaElement.prototype.play;
@@ -107,6 +142,7 @@ test('built-in singer voices play from the same origin and complete all three qu
   await expect(exercise.getByRole('heading', { name: 'Знакомство с голосами' })).toBeVisible();
   await expect(exercise.locator('input[type=file]').first()).toBeHidden();
   await exercise.getByRole('button', { name: 'Начать задание', exact: true }).click();
+  await expectOrbit(exercise);
   for (const [index, name] of ['Кайрат Нуртас', 'Димаш Кудайберген', 'Роза Рымбаева'].entries()) {
     const choice = exercise.getByRole('button', { name, exact: true });
     await expect(choice).toBeDisabled();
@@ -118,12 +154,18 @@ test('built-in singer voices play from the same origin and complete all three qu
     await expect(choice).toBeEnabled();
     if (index === 0) {
       await exercise.getByRole('button', { name: 'Димаш Кудайберген', exact: true }).click();
+      await expect(exercise.getByRole('status')).toHaveText('Ошибка');
       await expect(choice).toBeDisabled();
+      await expect(page.locator('#rewardModal')).toBeHidden();
       await exercise.getByRole('button', { name: '🔊 Слушать / повторить', exact: true }).click();
       await expect(choice).toBeEnabled();
     }
     await choice.click();
     await exercise.getByRole('button', { name: 'Далее', exact: true }).click();
   }
+  const reward = page.locator('#rewardModal');
+  await expect(reward).toBeVisible();
+  await reward.getByRole('button', { name: 'Продолжить' }).click();
+  await expect(reward).toBeHidden();
   await expect(exercise.getByRole('heading', { name: 'Завершено: 3 / 3' })).toBeVisible();
 });

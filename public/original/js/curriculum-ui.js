@@ -151,8 +151,8 @@
     const verdict = session.answer(value); if (!verdict.accepted) return;
     ui.feedback.textContent = verdict.correct
       ? session.step.kind === 'teacher' ? tr('✓ Педагог орындауды белгіледі.', '✓ Выполнение отмечено педагогом.') : tr('✓ Дұрыс!', '✓ Правильно!')
-      : tr('Әзірше сәйкес емес. Қайта тыңдап көріңіз.', 'Пока не совпадает. Послушайте ещё раз.');
-    if (!verdict.correct) showRetryExplanation();
+      : tr('Қате', 'Ошибка');
+    if (!verdict.correct) window.playError?.();
     save();
     if (verdict.correct) {
       if (!wasSolved) window.showReward?.();

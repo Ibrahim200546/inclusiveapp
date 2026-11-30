@@ -15,7 +15,7 @@ async function geometry(orbit: Locator) {
   }
 }
 for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }, { width: 1440, height: 900 }]) {
-  test(`all listening modes and curriculum use readable orbits at ${viewport.width}`, async ({ page }) => {
+  test(`all listening modes and curriculum use readable orbits at ${viewport.width}`, async ({ page }, info) => {
     test.setTimeout(90000); await page.setViewportSize(viewport);
     const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
     await page.addInitScript(() => { localStorage.setItem('eduCorexGuestLoginNoticeShown', 'true'); localStorage.setItem('profileLang', 'kk'); });
@@ -26,12 +26,14 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }
     for (const label of labels) {
       await page.locator('#learningHubScreen .radial-item').filter({ hasText: label }).click();
       const orbit = page.locator('#learningPracticeScreen .exercise-orbit');
-      await expect(orbit.locator('.radial-center-btn')).toHaveText(label); await geometry(orbit);
+      await expect(page.locator('#learningPracticeScreen h2')).toHaveText(label);
+      await expect(orbit.locator('.radial-center-btn')).toHaveAccessibleName('🔊 Қайта тыңдау');
+      await geometry(orbit);
       if (label === 'Санды тап') {
         await expect(orbit).not.toHaveClass(/exercise-picture-orbit/);
         await expect(orbit.locator('svg.handwritten-number')).toHaveCount(10);
         const positions = await orbit.locator('[data-number]').evaluateAll(nodes => nodes.map(n => n.getAttribute('style')));
-        await page.screenshot({ path: `docs/trello-verification/numbers-radial-${viewport.width}.png`, fullPage: true });
+        await page.screenshot({ path: info.outputPath(`numbers-radial-${viewport.width}.png`), fullPage: true });
         await page.getByRole('button', { name: 'Қайта бастау', exact: true }).click();
         expect(await orbit.locator('[data-number]').evaluateAll(nodes => nodes.map(n => n.getAttribute('style')))).not.toEqual(positions);
         const canvas = page.locator('.learning-drawing canvas'); await page.locator('.learning-drawing summary').click();
@@ -40,11 +42,10 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }
         expect(await canvas.evaluate(c => (c as HTMLCanvasElement).getContext('2d')!.getImageData(0, 0, 640, 260).data.some((value, i) => i % 4 === 3 && value > 0))).toBe(true);
         await page.getByRole('button', { name: 'Тазалау', exact: true }).click();
         expect(await canvas.evaluate(c => (c as HTMLCanvasElement).getContext('2d')!.getImageData(0, 0, 640, 260).data.some((value, i) => i % 4 === 3 && value > 0))).toBe(false);
-        // Repeated toggles use the existing droplet animation and retain labels.
-        for (let repeat = 0; repeat < 2; repeat++) {
-          await orbit.locator('.radial-center-btn').click(); await clearMotion(orbit); await expect(orbit).not.toHaveClass(/active/);
-          await orbit.locator('.radial-center-btn').click(); await clearMotion(orbit); await expect(orbit).toHaveClass(/active/);
-        }
+        // The center now replays the sound without collapsing the answer orbit.
+        await orbit.locator('.radial-center-btn').click();
+        await expect(orbit).toHaveClass(/active/);
+        await expect(orbit.locator('[data-number]')).toHaveCount(10);
       } else {
         await expect(orbit).toHaveClass(/exercise-picture-orbit/);
         for (const item of await orbit.locator(':scope > button.radial-item').all()) {
@@ -64,7 +65,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }
         }
         await page.evaluate(() => scrollTo(0, 0));
         await clearMotion(orbit);
-        await page.screenshot({ path: `docs/trello-verification/listening-pictures-${labels.indexOf(label)}-${viewport.width}.png`, fullPage: true });
+        await page.screenshot({ path: info.outputPath(`listening-pictures-${labels.indexOf(label)}-${viewport.width}.png`), fullPage: true });
       }
       await page.locator('#learningPracticeScreen').getByRole('button', { name: 'Артқа' }).click();
     }
@@ -78,7 +79,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }
       expect(await card.evaluate(n => { const icon = n.querySelector('.curriculum-orbit-icon')!.getBoundingClientRect(), caption = n.querySelector('.curriculum-orbit-caption')!.getBoundingClientRect(); return caption.top >= icon.bottom && caption.left >= 0 && caption.right <= innerWidth; })).toBe(true);
     }
     await page.evaluate(() => scrollTo(0, 0));
-    await page.screenshot({ path: `docs/trello-verification/curriculum-pictures-menu-${viewport.width}.png`, fullPage: true });
+    await page.screenshot({ path: info.outputPath(`curriculum-pictures-menu-${viewport.width}.png`), fullPage: true });
     await page.locator('#curriculumCatalog .curriculum-toolbar button').first().click();
     await page.evaluate(() => (window as unknown as { CorexCurriculumUI: { open(g: number, p: string, m: string): void } }).CorexCurriculumUI.open(1, 'grade0Menu', 'phonetics'));
     const catalog = page.locator('#curriculum-lessons'); for (const group of await catalog.locator(".exercise-orbit").all()) await geometry(group);
@@ -89,7 +90,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }
     await expect(page.locator('#curriculumPractice .radial-center-btn')).toHaveCount(0);
     await expect(page.locator('#curriculumPractice .curriculum-simple-choices')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await page.screenshot({ path: `docs/trello-verification/curriculum-radial-${viewport.width}.png`, fullPage: true }); expect(errors).toEqual([]);
+    await page.screenshot({ path: info.outputPath(`curriculum-radial-${viewport.width}.png`), fullPage: true }); expect(errors).toEqual([]);
   });
 }
 

@@ -38,8 +38,8 @@ it('keeps completed Grade 2 junior-copy progress on partial replay without chang
     const original = { [start]: { completed: 4 }, [extended]: { completed: 6 }, [junior]: { completed: 2 } };
     w.localStorage.setItem('eduCorex.learning.v1:guest', JSON.stringify(original));
     const actions = screen.querySelector('.learning-actions')!;
-    const next = actions.children[1] as HTMLButtonElement;
-    const restart = actions.children[2] as HTMLButtonElement;
+    const next = [...actions.querySelectorAll('button')].find(button => button.textContent === 'Келесі')!;
+    const restart = [...actions.querySelectorAll('button')].find(button => button.textContent === 'Қайта бастау')!;
     expect(screen.querySelectorAll('[data-answer]')).toHaveLength(2);
     expect(screen.querySelector<HTMLElement>('.learning-stages')!.hidden).toBe(false);
     expect(screen.querySelector('.learning-stages [aria-pressed="true"]')?.textContent).toBe('Дыбыстар');

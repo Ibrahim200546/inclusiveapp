@@ -42,7 +42,7 @@ it('keeps the earlier grade 4 vehicle IDs until a replay improves coverage', asy
     w.eval("CorexGrades.select(4); showScreen('g0TaskTech2')");
     const screen = w.document.querySelector('#g0TaskTech2')!;
     screen.querySelectorAll<HTMLButtonElement>('.learning-stages button')[1].click();
-    const next = screen.querySelectorAll<HTMLButtonElement>('.learning-actions button')[1];
+    const next = [...screen.querySelectorAll<HTMLButtonElement>('.learning-actions button')].find(button => button.textContent === 'Келесі')!;
     for (const [index, id] of ['combine', 'car', 'tractor', 'truck'].entries()) {
       await settled();
       expect(played.at(-1)).toMatch(new RegExp('/' + id + '\\.mp3$'));

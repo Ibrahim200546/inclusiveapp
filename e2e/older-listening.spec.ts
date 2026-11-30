@@ -48,7 +48,7 @@ test('grade 3 intonations unlock only after their own completed recording and re
     heard.add(id);
     if (ix === 0) {
       await lesson.locator('[data-speech-answer]:not([data-speech-answer="' + id + '"])').first().click();
-      await expect(lesson.getByRole('status')).toContainText('ещё раз');
+      await expect(lesson.getByRole('status')).toHaveText('Ошибка');
       await listen.click();
       await expect(answers.first()).toBeEnabled({ timeout: 20_000 });
       expect(played.at(-1)).toBe(source);

@@ -352,6 +352,7 @@
     'Дұрыс!': 'Правильно!',
     'Дұрыс! Жарайсың!': 'Правильно! Молодец!',
     'Қателестің, қайтадан көр!': 'Ошибка, попробуй еще раз!',
+    'Қате': 'Ошибка',
     'Қате!': 'Ошибка!',
     'Жоқ, бұл басқа жануар.': 'Нет, это другое животное.',
     'Алдымен дыбысты тыңдаңыз!': 'Сначала послушайте звук!',
@@ -1028,7 +1029,6 @@
   };
 
   window.setLangProfile = function setLangProfile(lang) {
-    if (typeof window.playClick === 'function') window.playClick();
     applyProfileLanguage(lang, { refreshAlippe: true });
   };
 

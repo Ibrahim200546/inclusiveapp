@@ -22,7 +22,7 @@
       path.setAttribute('transform', `translate(${index * 36 + 8} 2) skewX(-9)`); svg.append(path);
     }); return svg;
   }
-  function layout(menu, title, { scattered = false, items = [...menu.children] } = {}) {
+  function layout(menu, title, { scattered = false, items = [...menu.children], centerControl = null } = {}) {
     menu.querySelector(':scope > .radial-center-btn')?.remove();
     menu.classList.add('radial-menu-container', 'exercise-orbit', 'active'); menu.classList.toggle('exercise-orbit-numbers', scattered);
     menu.dataset.longTitle = String(title.length > 30);
@@ -33,6 +33,11 @@
       item.style.setProperty('--angle', angle + 'deg');
       item.style.setProperty('--orbit', scattered ? (36.5 + Math.random() * 4) + 'cqw' : '34cqw');
     });
+    if (centerControl) {
+      centerControl.classList.add('radial-center-btn');
+      menu.prepend(centerControl);
+      return centerControl;
+    }
     const center = document.createElement('button'); center.type = 'button'; center.className = 'radial-center-btn'; center.textContent = title;
     center.setAttribute('aria-expanded', 'true');
     center.addEventListener('click', () => window.toggleRadialGradeMenu(center)); menu.append(center); return center;

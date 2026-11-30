@@ -7,7 +7,7 @@ async function enter(page: Page, grade: number, language: string) {
     localStorage.setItem('eduCorexGuestLoginNoticeShown', 'true');
   }, language);
   await page.route('**/api/tts', route => route.abort());
-  await page.goto('/original/index2.html', { waitUntil: 'domcontentloaded' });
+  await page.goto('/practice', { waitUntil: 'domcontentloaded' });
   const parent = await openGrade(page, grade);
   await openModule(page, parent, 'listening');
   await findRadialEntry(page, 'data-activity', 'g0Task3');
@@ -56,12 +56,29 @@ for (const grade of [0, 1, 2, 3, 4]) test('instrument recognition from the grade
   const lesson = page.locator('#g0Task3'), answers = lesson.locator('button[data-answer]');
   await expect(answers).toHaveCount(grade === 0 || grade === 2 ? 2 : 3);
   await expect(answers.first()).toBeEnabled({ timeout: 25_000 });
+  const listen = lesson.locator('.exercise-orbit > .learning-orbit-listen');
+  await expect(listen).toHaveAccessibleName(lang === 'kk' ? '🔊 Қайта тыңдау' : '🔊 Слушать ещё раз');
+  await expect(listen).not.toHaveAttribute('aria-expanded');
+  const geometry = await listen.evaluate(control => {
+    const wheel = control.parentElement!.getBoundingClientRect();
+    const speaker = control.getBoundingClientRect();
+    const midX = wheel.x + wheel.width / 2, midY = wheel.y + wheel.height / 2;
+    return {
+      centerOffset: Math.hypot(speaker.x + speaker.width / 2 - midX, speaker.y + speaker.height / 2 - midY),
+      choiceDistances: [...control.parentElement!.querySelectorAll('[data-answer]')].map(answer => {
+        const rect = answer.getBoundingClientRect();
+        return Math.hypot(rect.x + rect.width / 2 - midX, rect.y + rect.height / 2 - midY);
+      }),
+    };
+  });
+  expect(geometry.centerOffset).toBeLessThan(2);
+  expect(geometry.choiceDistances.every(distance => distance > 40)).toBe(true);
   const source = audio.at(-1)!; expect(source).toContain('/instruments/');
   const target = source.split('/').pop()!.split('.')[0];
   await lesson.screenshot({ path: info.outputPath('lesson-grade-' + grade + '.png') });
   await lesson.locator('button[data-answer]:not([data-answer="' + target + '"])').first().click();
-  await expect(lesson.locator('.learning-feedback')).toContainText('↻');
-  await lesson.locator('.learning-actions button').first().click();
+  await expect(lesson.locator('.learning-feedback')).toHaveText(lang === 'kk' ? 'Қате' : 'Ошибка');
+  await lesson.locator('.learning-orbit-listen').click();
   await expect(answers.first()).toBeEnabled({ timeout: 25_000 }); expect(audio.at(-1)).toBe(source);
   await lesson.locator('[data-answer="' + target + '"]').click();
   await expect(lesson.locator('.learning-feedback')).toContainText('✓');
@@ -69,7 +86,7 @@ for (const grade of [0, 1, 2, 3, 4]) test('instrument recognition from the grade
   const key = 'grade:' + grade + ':table:' + (grade === 2 ? 5 : 5 + 2 * grade) + ':recognition:instruments:standard' + (grade === 2 ? ':junior-copy' : '');
   expect(saved[key].results[0]).toEqual({ id: target, attempts: 2 });
   await expect(answers.first()).toBeDisabled();
-  if (await page.locator('#rewardModal.active').count()) await page.locator('#rewardModal button').first().click();
+  await expect(page.locator('#rewardModal')).toBeHidden();
   if (grade === 2) {
     await expect(lesson.locator('.learning-stages')).toContainText('+2');
     await expect(lesson.locator('.learning-stages [aria-pressed="true"]')).toHaveText('Звуки');
@@ -91,7 +108,7 @@ test('unavailable audio keeps the same round and grants no credit until a succes
   await expect(lesson.getByRole('status').first()).toContainText('не загрузился');
   await expect(lesson.locator('[data-answer]').first()).toBeDisabled();
   expect(await page.evaluate(() => localStorage.getItem('eduCorex.learning.v1:guest'))).toBeNull();
-  await page.unroute('**/sounds/instruments/*.mp3'); await lesson.locator('.learning-actions button').first().click();
+  await page.unroute('**/sounds/instruments/*.mp3'); await lesson.locator('.learning-orbit-listen').click();
   await expect(lesson.locator('[data-answer]').first()).toBeEnabled({ timeout: 25_000 });
 });
 

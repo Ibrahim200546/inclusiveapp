@@ -37,8 +37,13 @@ test('junior additional recordings play locally and keep separate progress', asy
     await lesson.locator('[data-answer="' + id + '"]').click();
     await expect(lesson.locator('.learning-feedback')).toContainText('✓');
     const reward = page.locator('#rewardModal');
-    if (await reward.isVisible()) await reward.locator('button').first().click();
-    await lesson.locator('.learning-actions button').nth(1).click();
+    await expect(reward).toBeHidden();
+    await lesson.getByRole('button', { name: 'Келесі', exact: true }).click();
+    if (i === 3) {
+      await expect(reward).toBeVisible();
+      await reward.locator('button').first().click();
+      await expect(reward).toBeHidden();
+    } else await expect(reward).toBeHidden();
   }
   expect(targets.sort()).toEqual(['asatayak', 'dombra', 'guitar', 'violin']);
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('eduCorex.learning.v1:guest') || '{}')))

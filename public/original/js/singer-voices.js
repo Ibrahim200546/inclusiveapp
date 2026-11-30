@@ -21,7 +21,7 @@
   };
   let player, timer, paths = [], bank = [], order = [], round = 0, heard = false, correct = false;
   let previewMode = false, active = false, selectedPack = false, revision = 0;
-  let ui, displayedLanguage, pending = false;
+  let ui, displayedLanguage, pending = false, rewardShown = false;
 
   function add(parent, tag, text = '') {
     const node = document.createElement(tag);
@@ -29,10 +29,10 @@
     parent.append(node);
     return node;
   }
-  function button(parent, label, action) {
+  function button(parent, label, action, className = 'btn btn-secondary') {
     const control = add(parent, 'button', label);
-    control.className = 'btn btn-secondary';
-    control.style.cssText = 'min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;';
+    control.className = className;
+    if (control.classList.contains('btn')) control.style.cssText = 'min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;';
     control.type = 'button';
     control.addEventListener('click', action);
     return control;
@@ -150,7 +150,7 @@
     }
   }
   function update() {
-    for (const control of ui.answers.querySelectorAll('button')) control.disabled = !heard || correct;
+    for (const control of ui.answers.querySelectorAll('.singer-voices-choice')) control.disabled = !heard || correct;
     if (ui.listen) ui.listen.disabled = correct;
     if (ui.next) ui.next.disabled = !correct;
   }
@@ -191,12 +191,18 @@
     ui.feedback.textContent = '';
     ui.panel.replaceChildren();
     ui.answers.replaceChildren();
+    ui.answers.hidden = true;
+    ui.actions.replaceChildren();
     add(ui.panel, 'h2', tr('Дауыстармен танысу', 'Знакомство с голосами'));
-    for (const clip of bank) button(ui.panel, '🔊 ' + clip.name, () => play(clip, false));
+    for (const clip of bank) {
+      button(ui.panel, '🔊 ' + clip.name, () => play(clip, false)).setAttribute('data-no-ru-voiceover', '');
+    }
     button(ui.panel, tr('Тапсырманы бастау', 'Начать задание'), () => {
       order = shuffle(bank);
       round = 0;
+      rewardShown = false;
       question();
+      ui.listen.focus();
     });
   }
   function question() {
@@ -205,28 +211,55 @@
     heard = correct = false;
     ui.panel.replaceChildren();
     ui.answers.replaceChildren();
+    ui.answers.hidden = true;
+    ui.actions.replaceChildren();
     ui.listen = ui.next = null;
     if (round === order.length) {
       add(ui.panel, 'h2', tr('Аяқталды: 3 / 3', 'Завершено: 3 / 3'));
       announce('Барлық дауысты таптыңыз!', 'Вы узнали все голоса!');
-      button(ui.panel, tr('Қайта бастау', 'Начать заново'), preview);
+      const restart = button(ui.panel, tr('Қайта бастау', 'Начать заново'), preview);
+      if (!rewardShown) {
+        rewardShown = true;
+        restart.focus();
+        window.showReward?.();
+        const continueButton = document.querySelector('#rewardModal.active button');
+        continueButton?.focus();
+        continueButton?.addEventListener('click', () => {
+          if (restart.isConnected) restart.focus();
+        }, { once: true });
+      }
       return;
     }
     const target = order[round];
     add(ui.panel, 'h2', tr('Кім ән айтты?', 'Кто пел?') + ' · ' + (round + 1) + ' / ' + order.length);
-    ui.listen = button(ui.panel, tr('🔊 Тыңдау / қайталау', '🔊 Слушать / повторить'), () => play(target, true));
-    for (const clip of shuffle(bank)) button(ui.answers, clip.name, () => {
-      if (!heard || correct || !root.classList.contains('active')) return;
-      if (clip !== target) {
-        heard = false;
-        announce('Қайта тыңдап көріңіз.', 'Послушайте ещё раз.');
-      } else {
-        correct = true;
-        announce('Дұрыс!', 'Правильно!');
-      }
-      update();
+    ui.answers.hidden = false;
+    ui.listen = button(ui.answers, '🔊', () => play(target, true), 'singer-voices-listen');
+    ui.listen.setAttribute('data-no-ru-voiceover', '');
+    ui.listen.setAttribute('aria-label', tr('🔊 Тыңдау / қайталау', '🔊 Слушать / повторить'));
+    for (const [index, clip] of shuffle(bank).entries()) {
+      const answer = button(ui.answers, clip.name, () => {
+        if (!heard || correct || !root.classList.contains('active')) return;
+        if (clip !== target) {
+          heard = false;
+          announce('Қате', 'Ошибка');
+          window.playError?.();
+        } else {
+          correct = true;
+          answer.classList.add('singer-voices-correct');
+          announce('Дұрыс!', 'Правильно!');
+        }
+        update();
+        (correct ? ui.next : ui.listen).focus();
+      }, 'singer-voices-choice');
+      answer.setAttribute('data-no-ru-voiceover', '');
+      answer.dataset.position = String(index);
+    }
+    ui.next = button(ui.actions, tr('Келесі', 'Далее'), () => {
+      if (!correct) return;
+      round++;
+      question();
+      ui.listen?.focus();
     });
-    ui.next = button(ui.panel, tr('Келесі', 'Далее'), () => { if (correct) { round++; question(); } });
     announce('Алдымен жазбаны толық тыңдаңыз.', 'Сначала прослушайте запись до конца.');
     update();
   }
@@ -278,9 +311,11 @@
     consent.append(document.createTextNode(tr(' Жазбаларды сабақта пайдалануға рұқсат бар, есімдер дұрыс.', ' Записи можно использовать на занятии, имена указаны правильно.')));
     const prepareButton = button(setup, tr('Жазбаларды дайындау', 'Подготовить записи'), prepare);
     const panel = add(wrap, 'div'), answers = add(wrap, 'div');
-    answers.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;';
+    answers.className = 'singer-voices-orbit';
+    answers.hidden = true;
     const feedback = add(wrap, 'p'); feedback.setAttribute('role', 'status');
-    ui = { setup, inputs, approved, prepare: prepareButton, panel, answers, feedback };
+    const actions = add(wrap, 'div');
+    ui = { setup, inputs, approved, prepare: prepareButton, panel, answers, feedback, actions };
   }
   new MutationObserver(() => {
     const visible = root.classList.contains('active');

@@ -18,6 +18,13 @@
   ].join(', ');
   const UI_VOICEOVER_SKIP_SELECTOR = [
     '[data-no-ru-voiceover]',
+    '.learning-orbit-listen',
+    '.learning-rhythm-samples',
+    '.learning-sound-options [data-answer]',
+    '.learning-number-grid [data-answer]',
+    '#curriculumPractice [data-choice]',
+    '[data-speech-play]',
+    '[data-speech-answer]',
     '.profile-lang-btn',
     '.theme-toggle',
     '.center-circle',
@@ -726,7 +733,7 @@
       cancelSpeechOutput({ stopRecognition: false, clearPendingReply: false });
     }
 
-    if (pendingTrigger) {
+    if (pendingTrigger && category !== 'effect') {
       const currentMeta = mediaMeta.get(this) || {};
       currentMeta.trigger = pendingTrigger;
       mediaMeta.set(this, currentMeta);

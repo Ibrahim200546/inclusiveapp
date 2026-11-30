@@ -32,8 +32,8 @@ function stopAllAudio() {
   });
   window._activeAudios = [];
 
-  // Stop all <audio> elements in the page
-  document.querySelectorAll('audio').forEach(audio => {
+  // The effect for the navigation click must outlive the screen transition.
+  document.querySelectorAll('audio:not(#clickSound)').forEach(audio => {
     try {
       audio.pause();
       audio.currentTime = 0;
@@ -42,9 +42,9 @@ function stopAllAudio() {
 }
 
 // ========== ДЫБЫС ЭФФЕКТІЛЕРІ ==========
-function playClick() { document.getElementById('clickSound').play().catch(e => { }); }
-function playSuccess() { document.getElementById('successSound').play().catch(e => { }); }
-function playError() { document.getElementById('errorSound').play().catch(e => { }); }
+function playClick() { window.CorexInteractionSounds?.play('click'); }
+function playSuccess() { window.CorexInteractionSounds?.play('success'); }
+function playError() { window.CorexInteractionSounds?.play('error'); }
 
 // ========== ЭКРАНДАРДЫ АУЫСТЫРУ ==========
 function showScreen(screenId) {
@@ -82,7 +82,6 @@ function toggleRadialGradeMenu(btn) {
 }
 
 function selectCharacter(char) {
-  playClick();
   currentCharacter = char;
   document.querySelectorAll('.character').forEach(c => c.classList.remove('selected'));
   const elements = document.querySelectorAll('.character');
@@ -102,7 +101,6 @@ function showReward() {
 }
 
 function closeModal() {
-  playClick();
   const modal = document.getElementById('rewardModal');
   modal.classList.remove('active');
   modal.style.display = '';
@@ -175,12 +173,10 @@ function renderLocalProgress() {
   document.getElementById('localProgressList').replaceChildren(...rows);
 }
 function openLocalProgress() {
-  playClick();
   renderLocalProgress();
   document.getElementById('localProgressModal').classList.add('active');
 }
 function closeLocalProgress() {
-  playClick();
   document.getElementById('localProgressModal').classList.remove('active');
 }
 
@@ -237,7 +233,7 @@ function checkSound(userAnswer) {
   } else {
     playError();
     feedback.className = "feedback error";
-    feedback.innerHTML = "Қателестің, қайтадан көр!";
+    feedback.innerHTML = "Қате";
   }
 }
 
@@ -418,7 +414,7 @@ function checkInstrument(choice) {
   const feedback = document.getElementById('g0t3Feedback');
   if (!currentSoundTarget) { feedback.innerHTML = "Алдымен дыбысты тыңдаңыз!"; return; }
   if (choice === currentSoundTarget) { feedback.innerHTML = "Дұрыс! " + choice; feedback.className = "feedback success"; showReward(); currentSoundTarget = null; }
-  else { playError(); feedback.innerHTML = "Қате!"; feedback.className = "feedback error"; }
+  else { playError(); feedback.innerHTML = "Қате"; feedback.className = "feedback error"; }
 }
 
 const animals = ['horse', 'cow', 'sheep'];
@@ -431,7 +427,7 @@ function checkAnimal(choice) {
   const feedback = document.getElementById('g0t4Feedback');
   if (!currentSoundTarget) { feedback.innerHTML = "Алдымен дыбысты тыңдаңыз!"; return; }
   if (choice === currentSoundTarget) { feedback.innerHTML = "Дұрыс!"; feedback.className = "feedback success"; showReward(); currentSoundTarget = null; }
-  else { playError(); feedback.innerHTML = "Жоқ, бұл басқа жануар."; feedback.className = "feedback error"; }
+  else { playError(); feedback.innerHTML = "Қате"; feedback.className = "feedback error"; }
 }
 
 const natureSounds = ['bird', 'water', 'wind'];
@@ -444,7 +440,7 @@ function checkNature(choice) {
   const feedback = document.getElementById('g0t6Feedback');
   if (!currentSoundTarget) { feedback.innerHTML = "Алдымен дыбысты тыңдаңыз!"; return; }
   if (choice === currentSoundTarget) { feedback.innerHTML = "Дұрыс!"; feedback.className = "feedback success"; showReward(); currentSoundTarget = null; }
-  else { playError(); feedback.innerHTML = "Қате!"; feedback.className = "feedback error"; }
+  else { playError(); feedback.innerHTML = "Қате"; feedback.className = "feedback error"; }
 }
 
 const vehicles0 = ['car', 'plane', 'train'];
@@ -467,7 +463,7 @@ window.verifyVehicleChoice = function (choice) {
   if (choice === window.g0VehicleTarget) {
     feedback.innerHTML = "Дұрыс!"; feedback.className = "feedback success"; showReward(); window.g0VehicleTarget = null;
   } else {
-    playError(); feedback.innerHTML = "Қате!"; feedback.className = "feedback error";
+    playError(); feedback.innerHTML = "Қате"; feedback.className = "feedback error";
   }
 }
 
@@ -488,7 +484,7 @@ function checkHomeSound0(choice) {
   if (choice === currentSoundTarget) {
     feedback.innerHTML = "Дұрыс!"; feedback.className = "feedback success"; showReward(); currentSoundTarget = null;
   } else {
-    playError(); feedback.innerHTML = "Қате!"; feedback.className = "feedback error";
+    playError(); feedback.innerHTML = "Қате"; feedback.className = "feedback error";
   }
 }
 
@@ -929,7 +925,7 @@ function checkSequence(type) {
   if (!targetSequence.length) return;
 
   if (userSequence.length !== targetSequence.length) {
-    feedback.innerHTML = "Қате! Саны сәйкес келмейді. (" + userSequence.length + "/" + targetSequence.length + ")";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
     return;
@@ -949,7 +945,7 @@ function checkSequence(type) {
     showReward();
     resetSequence(false);
   } else {
-    feedback.innerHTML = "Қате! Қайтадан тыңдап көр.";
+    feedback.innerHTML = "Қате";
     feedback.className = "feedback error";
     playError();
     userSequence = [];
@@ -1257,7 +1253,6 @@ function moveFromPoolToSlot(poolIndex) {
     animPool[poolIndex].used = true;
     animUserSlots[emptySlotIndex] = animPool[poolIndex];
     renderUserArea();
-    playClick();
   }
 }
 
@@ -1268,7 +1263,6 @@ function returnToPool(slotIndex) {
     if (poolItem) poolItem.used = false;
     animUserSlots[slotIndex] = null;
     renderUserArea();
-    playClick();
   }
 }
 
@@ -1438,7 +1432,7 @@ function handleDrumHit(type) {
     // Fail
     playError();
     const visualRow = document.getElementById('drumVisualRow');
-    if (visualRow) visualRow.innerHTML = `<div style="color:#f44336; font-size:30px; font-weight:bold;">Қате! 😔 Кеттік басынан...</div>`;
+    if (visualRow) visualRow.innerHTML = `<div style="color:#f44336; font-size:30px; font-weight:bold;">Қате</div>`;
 
     // Reset Game
     setTimeout(() => {
@@ -2319,7 +2313,6 @@ function sbCreateCard(item, inSentence) {
   });
 
   card.addEventListener('click', () => {
-    playClick();
     if (inSentence) {
       sbSentence = sbSentence.filter((entry) => entry.id !== item.id);
       sbAvailable.push(item);
@@ -2357,7 +2350,6 @@ function sbDrop(event) {
 }
 
 function sbResetCards() {
-  playClick();
   sbAvailable = [...sbDataset];
   sbSentence = [];
   sbRender();
@@ -2462,8 +2454,8 @@ let spatialCardsData = [];
 let selectedSpatialCard = null;
 function spatialLabels() {
   return window.getProfileLang?.() === 'ru'
-    ? { animals: ['Ёжик', 'Белка', 'Улитка', 'Заяц'], positions: ['На пне', 'За пнём', 'Перед пнём', 'Слева от пня'], hint: 'Выберите картинку, затем подходящую ячейку. Таблицу можно прокручивать вбок.', wrong: 'Попробуйте другую ячейку.', correct: 'Верно!', selected: 'Выбрано' }
-    : { animals: ['Кірпі', 'Тиін', 'Ұлу', 'Қоян'], positions: ['Түбірдің үстінде', 'Түбірдің артында', 'Түбірдің алдында', 'Түбірдің сол жағында'], hint: 'Суретті, содан кейін тиісті ұяшықты таңдаңыз. Кестені көлденең жылжытуға болады.', wrong: 'Басқа ұяшықты таңдаңыз.', correct: 'Дұрыс!', selected: 'Таңдалды' };
+    ? { animals: ['Ёжик', 'Белка', 'Улитка', 'Заяц'], positions: ['На пне', 'За пнём', 'Перед пнём', 'Слева от пня'], hint: 'Выберите картинку, затем подходящую ячейку. Таблицу можно прокручивать вбок.', wrong: 'Ошибка', correct: 'Верно!', selected: 'Выбрано' }
+    : { animals: ['Кірпі', 'Тиін', 'Ұлу', 'Қоян'], positions: ['Түбірдің үстінде', 'Түбірдің артында', 'Түбірдің алдында', 'Түбірдің сол жағында'], hint: 'Суретті, содан кейін тиісті ұяшықты таңдаңыз. Кестені көлденең жылжытуға болады.', wrong: 'Қате', correct: 'Дұрыс!', selected: 'Таңдалды' };
 }
 function updateSpatialLabels() {
   const labels = spatialLabels();
@@ -2707,7 +2699,7 @@ function initSpatialGame() {
     spatialBindRuAudioTrigger(cardEl, `${card.row}_${card.col}`);
     spatialCaption(cardEl, card.row, card.col); cardEl.setAttribute('aria-pressed', 'false');
     cardEl.addEventListener('click', () => selectSpatialCard(cardEl));
-    cardEl.addEventListener('keydown', event => { if (['Enter', ' '].includes(event.key)) selectSpatialCard(cardEl); });
+    cardEl.addEventListener('keydown', event => { if (['Enter', ' '].includes(event.key)) { event.preventDefault(); cardEl.click(); } });
     cardEl.addEventListener('dragend', () => { cardEl.style.opacity = '1'; });
     spatialSetupTouch(cardEl);
     cardsArea.appendChild(cardEl);
@@ -2784,11 +2776,7 @@ function spatialDragStart(event) {
   event.dataTransfer.setData('text/plain', event.target.id);
   event.target.style.opacity = '0.5';
 
-  const clickSound = document.getElementById('clickSound');
-  if (clickSound) {
-    clickSound.currentTime = 0;
-    clickSound.play();
-  }
+  playClick();
 }
 
 function spatialAllowDrop(event) {

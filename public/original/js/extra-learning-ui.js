@@ -61,7 +61,7 @@
     }
     const expected = kind === 'syllable' ? active.item.count : active.item.id;
     if (choice !== expected) {
-      window.playError?.(); message(kind, 'Қате! Қайта тыңдап көріңіз.', 'Ошибка! Послушайте ещё раз.', 'error'); return;
+      window.playError?.(); message(kind, 'Қате', 'Ошибка', 'error'); return;
     }
     active.answered = true;
     if (audio) audio.pause();
