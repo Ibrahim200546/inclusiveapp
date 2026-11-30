@@ -92,6 +92,21 @@ for (const item of source.texts) for (const grade of item.grades || [item.grade]
       orderItems: [ { value: '0', label: 'Құстар қарлы аулада', scene: 'winter' }, { value: '1', label: 'Әкесі мен Айша жемсауыт жасады', scene: 'build' },
         { value: '2', label: 'Айша дән салды', scene: 'seed' }, { value: '3', label: 'Құстар жемсауытқа келді', scene: 'birds' } ], supportText: stimulus }] });
   if (grade === 4 && item.id === 'g4-extended-15') {
+    const scenes = [
+      { id: 'water-flowers', sentenceIndex: 0, alt: 'Бала гүл суарып тұр.' },
+      { id: 'repair-tap', sentenceIndex: 5, alt: 'Адам кранды құралмен жөндеп жатыр.' },
+      { id: 'draw-poster', sentenceIndex: 12, alt: 'Бала қағазға кранның суретін салып жатыр.' },
+    ];
+    const labels = scenes.map(({ sentenceIndex }) => item.sentences[sentenceIndex]);
+    add({ id: 'g4-water-story-scenes', grade, table: item.table, strand: item.strand, objectiveCodes: [],
+      conditionalObjectiveCodes: ['4.2.1.9'], sourceMappingPending: true, educatorReviewRequired: true,
+      objectivePracticeScope: 'select a sentence from the narration for an illustrated scene; educator review required',
+      category: 'comprehension', title: 'Суретке сай сөйлемді тап', card: item.card,
+      steps: scenes.map(({ id, alt, sentenceIndex }) => choice(id, 'Мәтінді тыңда. Суретке сәйкес сөйлемді таңда.',
+        stimulus, labels, item.sentences[sentenceIndex], {
+          promptImage: { file: 'images/curriculum/' + id + '.svg', alt }, reveal: item.sentences[sentenceIndex],
+        })) });
+
     // The supplied Kazakh program, table 13 p. 44, names restoration of unfamiliar texts.
     // Reuse this existing narration as a practice sample. Only a teacher can certify
     // that the text is unfamiliar to a particular pupil.
@@ -202,6 +217,21 @@ function mathStep(id, item, prompt = item.prompt, extra = {}) {
 }
 for (const grade of [2, 3]) add({ id: 'math-terms', grade, table: grade === 2 ? 9 : 11, strand: 'speech-comprehension', objectiveCodes: grade === 2 ? ['2.3.1.8', '2.3.1.9'] : [], category: 'math', title: 'Математикалық сөздер', card: source.mathVocabulary.cards[grade === 2 ? 0 : 1],
   steps: source.mathVocabulary.terms.filter(item => item.grade === grade).map((item, i) => mathStep('term-' + i, item)) });
+// Keep the existing arithmetic lesson unchanged so saved completion remains valid.
+const grade3TermSteps = source.mathVocabulary.terms.filter(item => item.grade === 3 && item.termPractice).flatMap((item, i) => {
+  const term = item.termPractice;
+  if (new Set(term.options).size < 2 || !term.options.includes(term.answer) || !item.prompt.includes(term.word)) {
+    throw new Error('Invalid grade 3 math term example');
+  }
+  return [
+    choice('recognition-' + i, term.question, item.prompt, term.options, term.answer,
+      { skill: 'term-recognition', supportText: null, reveal: term.answer + '.' }),
+    mathStep('calculation-' + i, item),
+    oral('composition-' + i, item.prompt, { prompt: term.compositionPrompt, display: term.compositionDisplay, skill: 'problem-composition' }),
+  ];
+});
+add({ id: 'g3-term-practice', grade: 3, table: 11, strand: 'speech-comprehension', objectiveCodes: [], sourceMappingPending: true,
+  category: 'math', title: 'Барлығы · Сөз және есеп', card: source.mathVocabulary.cards[1], steps: grade3TermSteps });
 for (const grade of [2, 4]) add({ id: `g${grade}-comparison`, grade, table: grade === 2 ? 9 : 13, strand: 'speech-comprehension', objectiveCodes: grade === 2 ? ['2.3.1.8', '2.3.1.9'] : ['4.3.1.6'],
   ...(grade === 4 ? { progressObjectiveCodes: [] } : {}), category: 'math', title: 'Артық, кем, есе', card: source.mathVocabulary.cards[grade === 2 ? 0 : 2],
   steps: source.mathVocabulary.comparisonContrasts.flatMap((item, i) => {

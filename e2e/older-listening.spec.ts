@@ -8,7 +8,7 @@ async function openLesson(page: Page, grade: 3 | 4, language: 'ru' | 'kk') {
     localStorage.setItem('eduCorexGuestLoginNoticeShown', 'true');
   }, language);
   await page.route('**/api/tts', route => route.abort());
-  await page.goto('/original/index2.html', { waitUntil: 'domcontentloaded' });
+  await page.goto('/practice', { waitUntil: 'domcontentloaded' });
   const parent = await openGrade(page, grade);
   await openModule(page, parent, grade === 3 ? 'speech' : 'comprehension');
   await (await findRadialEntry(page, 'data-activity', `g${grade}Task2`)).click();

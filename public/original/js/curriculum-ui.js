@@ -169,7 +169,17 @@
     symbols.forEach((symbol, i) => shape('text', { x: String(8 + i * 50), y: String(i === 1 ? 70 : 52), 'font-size': '36' }, symbol)); return svg;
   }
   function display(step) {
-    ui.display.replaceChildren(); ui.display.hidden = !step.display;
+    ui.display.replaceChildren(); ui.display.hidden = !step.display && !step.promptImage;
+    if (step.promptImage) {
+      const picture = node('img', undefined, 'curriculum-prompt-image');
+      picture.src = step.promptImage.file;
+      picture.alt = step.promptImage.alt;
+      picture.lang = 'kk';
+      picture.width = 320;
+      picture.height = 170;
+      ui.display.append(picture);
+      return;
+    }
     if (!step.display) return;
     if (step.repetitions) {
       const presets = node('div', undefined, 'breath-presets');
@@ -239,8 +249,8 @@
       if (comparison) {
         const r = comparison.recognition, c = comparison.calculation;
         ui.summary.textContent += ' ' + tr(
-          `Амалды таңдау: ${r.completed}/${r.total}, бірінші әрекетте: ${r.firstTry}. Есептеу: ${c.completed}/${c.total}, бірінші әрекетте: ${c.firstTry}.`,
-          `Выбор действия: ${r.completed}/${r.total}, с первой попытки: ${r.firstTry}. Вычисление: ${c.completed}/${c.total}, с первой попытки: ${c.firstTry}.`
+          `${lesson.grade === 3 ? "Сөз мағынасы" : "Амалды таңдау"}: ${r.completed}/${r.total}, бірінші әрекетте: ${r.firstTry}. Есептеу: ${c.completed}/${c.total}, бірінші әрекетте: ${c.firstTry}.`,
+          `${lesson.grade === 3 ? "Значение слова" : "Выбор действия"}: ${r.completed}/${r.total}, с первой попытки: ${r.firstTry}. Вычисление: ${c.completed}/${c.total}, с первой попытки: ${c.firstTry}.`
         );
       }
       if (!persisted) ui.summary.textContent += tr(' Нәтиже осы экранда көрсетіледі.', ' Результат доступен на этом экране.');
@@ -268,7 +278,10 @@
       ui.responses.classList.add('curriculum-simple-choices');
     } else if (step.kind === 'teacher') {
       for (const control of [ui.model, ui.confirm]) control.removeAttribute('aria-label');
-      illustrate(ui.model, '🧑‍🏫', tr('Үлгі', 'Образец')); illustrate(ui.confirm, '🗣️', tr('Қайталау', 'Повторение'));
+      illustrate(ui.model, '🧑‍🏫', tr('Үлгі', 'Образец'));
+      const composition = step.skill === 'problem-composition';
+      illustrate(ui.confirm, '🗣️', composition ? tr('Есеп құрастырылды', 'Задача составлена') : tr('Қайталау', 'Повторение'));
+      if (composition) ui.confirm.setAttribute('aria-label', tr('Педагог: есеп құрастырылды', 'Педагог: задача составлена'));
       ui.responses.append(ui.model, ui.confirm); ui.responses.classList.add('curriculum-simple-choices');
     }
     else renderOrder();

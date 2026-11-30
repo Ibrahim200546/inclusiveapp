@@ -44,7 +44,7 @@
     const tr = key => copy[key][window.getProfileLang?.() === 'ru' ? 1 : 0];
     const buttons = { play: act('play'), next: act('continue'), yes: act('yes'), no: act('no') };
     let video = part('video'), objectUrl = '', context, analyser, gain, samples, frame = 0, playback = 0;
-    let playbackTimeout, previousTime = 0;
+    let metadataTimeout, playbackTimeout, previousTime = 0;
     let phase = 'setup', index = 0, questions = [], attempts = [], message = '';
     let ready = false, playing = false, watched = false, answered = false, signal = false;
     let take = null, runOwner = null;
@@ -105,6 +105,7 @@
       stopPlayback(); watched = false; message = 'failed'; render();
     }
     function clearSource() {
+      clearTimeout(metadataTimeout);
       stopPlayback();
       const previous = video;
       video = document.createElement('video');
@@ -122,16 +123,17 @@
       if (!selected) { render(); return; }
       const candidate = video;
       runOwner = currentOwner();
+      function rejectSource(reason) {
+        if (candidate !== video || !requireRunOwner()) return;
+        clearSource(); file.value = ''; message = reason; render();
+      }
       candidate.addEventListener('loadedmetadata', () => {
         if (candidate !== video || !requireRunOwner()) return;
-        ready = candidate.videoWidth > 0 && candidate.videoHeight > 0;
-        phase = ready ? 'preview' : 'setup';
-        message = ready ? '' : 'noVideo'; render();
+        clearTimeout(metadataTimeout);
+        if (!(candidate.videoWidth > 0 && candidate.videoHeight > 0)) { rejectSource('noVideo'); return; }
+        ready = true; phase = 'preview'; message = ''; render();
       });
-      candidate.addEventListener('error', () => {
-        if (candidate !== video || !requireRunOwner()) return;
-        stopPlayback(); ready = watched = answered = false; phase = 'setup'; message = 'unsupported'; render();
-      });
+      candidate.addEventListener('error', () => rejectSource('unsupported'));
       candidate.addEventListener('timeupdate', () => {
         if (candidate !== video || !playing || candidate.currentTime <= previousTime || !requireRunOwner()) return;
         previousTime = candidate.currentTime;
@@ -146,6 +148,7 @@
         render();
       });
       objectUrl = URL.createObjectURL(selected); message = 'loading'; render();
+      metadataTimeout = setTimeout(() => rejectSource('unsupported'), 8000);
       candidate.src = objectUrl;
     }
     file.addEventListener('change', () => loadSource(file.files[0]));

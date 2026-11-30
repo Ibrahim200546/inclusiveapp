@@ -129,3 +129,56 @@ it('recovers from video stalls and blocks preview confirmation for a constant si
     load.mockRestore();
   }
 });
+
+it('recovers when a teacher clip never supplies metadata and ignores the abandoned clip', () => {
+  vi.useFakeTimers();
+  const doc = document.implementation.createHTMLDocument();
+  const markup = readFileSync('public/original/index2.html', 'utf8');
+  const start = markup.indexOf('<div id="voicePresenceScreen"');
+  doc.body.innerHTML = markup.slice(start, markup.indexOf('<div id="g0Task1"', start));
+  const screen = doc.getElementById('voicePresenceScreen')!;
+  screen.classList.add('active');
+  const control = (act: string) => screen.querySelector<HTMLButtonElement>(`[data-act="${act}"]`)!;
+  const input = screen.querySelector<HTMLInputElement>('input[type="file"]')!;
+  const feedback = screen.querySelector('[data-part="feedback"]')!;
+  const video = () => screen.querySelector<HTMLVideoElement>('[data-part="video"]')!;
+  const load = vi.spyOn(HTMLMediaElement.prototype, 'load').mockImplementation(() => {});
+  const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {});
+  const recordListening = vi.fn();
+  const createObjectURL = vi.fn().mockReturnValueOnce('blob:stalled').mockReturnValueOnce('blob:replacement');
+  const revokeObjectURL = vi.fn();
+  function supplyMetadata(candidate: HTMLVideoElement) {
+    Object.defineProperties(candidate, { videoWidth: { value: 320 }, videoHeight: { value: 240 } });
+    candidate.dispatchEvent(new Event('loadedmetadata'));
+  }
+  try {
+    new Function('window', 'document', 'navigator', 'URL', 'cancelAnimationFrame',
+      readFileSync('public/original/js/voice-presence.js', 'utf8'))(
+      { getProfileLang: () => 'ru', CorexGrades: { current: 1, recordListening }, addEventListener: vi.fn() },
+      doc, {}, { createObjectURL, revokeObjectURL }, () => {});
+    doc.dispatchEvent(new Event('DOMContentLoaded'));
+    Object.defineProperty(input, 'files', { value: [new Blob()] });
+    input.dispatchEvent(new Event('change'));
+    const stalled = video();
+    expect(feedback.textContent).toContain('Открываем видео');
+    expect(control('play').hidden).toBe(true);
+    vi.advanceTimersByTime(8000);
+    expect(feedback.textContent).toContain('Не удалось открыть видео');
+    expect(revokeObjectURL).toHaveBeenCalledExactlyOnceWith('blob:stalled');
+    expect(input.disabled).toBe(false);
+    supplyMetadata(stalled);
+    expect(control('play').hidden).toBe(true);
+
+    input.dispatchEvent(new Event('change'));
+    supplyMetadata(video());
+    expect(control('play').hidden).toBe(false);
+    vi.advanceTimersByTime(8000);
+    expect(control('play').hidden).toBe(false);
+    expect(control('continue').hidden).toBe(true);
+    expect(recordListening).not.toHaveBeenCalled();
+  } finally {
+    vi.useRealTimers();
+    pause.mockRestore();
+    load.mockRestore();
+  }
+});

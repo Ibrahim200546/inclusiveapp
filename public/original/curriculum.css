@@ -19,6 +19,7 @@
 .curriculum-options button { flex:1 1 160px; background:#f2f4ff; color:#223455; border:3px solid #7781db; padding:14px; font-size:20px; overflow-wrap:anywhere; }
 .curriculum-options button[aria-pressed="true"] { border-color:#21864e; background:#e0f6e7; }
 .curriculum-display { font-size:clamp(23px,4vw,36px); padding:20px; background:#f1f4ff; color:#213454; border-radius:20px; line-height:1.6; white-space:pre-line; }
+.curriculum-prompt-image { display:block; width:min(100%,320px); height:auto; margin-inline:auto; }
 .curriculum-display mark { background:#ffde83; color:#252a45; border-radius:6px; padding:1px 4px; text-decoration:underline; text-underline-offset:5px; }
 .curriculum-feedback { min-height:60px; font-size:19px; font-weight:700; line-height:1.5; margin:16px 0; }
 .curriculum-support { margin:16px 0; padding:12px; border:2px dashed #a4addb; border-radius:16px; }

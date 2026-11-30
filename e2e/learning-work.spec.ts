@@ -7,7 +7,7 @@ async function enter(page: import('@playwright/test').Page, locale = 'kk') {
   const errors: string[] = []; pageErrors.set(page, errors); page.on('pageerror', error => errors.push(error.message));
   await page.addInitScript(lang => { localStorage.setItem('profileLang', lang); localStorage.setItem('locale', lang); localStorage.setItem('eduCorexGuestLoginNoticeShown', 'true'); }, locale);
   await page.route('**/api/tts', route => route.abort());
-  await page.goto('/original/index2.html', { waitUntil: 'domcontentloaded' });
+  await page.goto('/practice', { waitUntil: 'domcontentloaded' });
   await openGrade(page, 0);
 }
 
@@ -139,6 +139,37 @@ test('replaying an acoustic question retains the target and navigating away stop
   await page.locator('#learningPracticeScreen').getByRole('button', { name: 'Артқа' }).click();
   await expect(page.locator('#curriculumCatalog')).toHaveClass(/active/);
   await expect(page.locator('[data-activity="learningHubScreen:1"]')).toBeVisible();
+});
+
+test('interrupted acoustic playback cannot unlock answers or award credit, and replay recovers', async ({ page }) => {
+  await page.addInitScript(() => {
+    const NativeAudioContext = window.AudioContext;
+    let interrupt = true;
+    class InterruptingAudioContext extends NativeAudioContext {
+      createOscillator() {
+        const oscillator = super.createOscillator();
+        if (interrupt) {
+          interrupt = false;
+          void this.suspend();
+        }
+        return oscillator;
+      }
+    }
+    Object.defineProperty(window, 'AudioContext', { value: InterruptingAudioContext, configurable: true });
+  });
+  await enter(page, 'kk');
+  await openLearningMode(page, 1);
+  const screen = page.locator('#learningPracticeScreen');
+  const answers = screen.locator('[data-answer]');
+  const feedback = screen.locator('.learning-feedback');
+  const replay = screen.getByRole('button', { name: 'Қайта тыңдау' });
+  await expect(feedback).toContainText('Дыбыс жүктелмеді');
+  for (const answer of await answers.all()) await expect(answer).toBeDisabled();
+  await expect(screen.getByRole('button', { name: 'Келесі', exact: true })).toBeDisabled();
+  await expect(page.locator('#rewardModal')).toBeHidden();
+  expect(await page.evaluate(() => localStorage.getItem('eduCorex.learning.v1:guest'))).toBeNull();
+  await replay.click();
+  await expect(answers.first()).toBeEnabled();
 });
 
 test('syllable playback and teacher confirmation are separate and work with remote TTS blocked', async ({ page }) => {

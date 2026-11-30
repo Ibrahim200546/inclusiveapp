@@ -88,24 +88,53 @@
       candidate.play().catch(finish);
     });
   }
-  async function playEvents(events) {
+  function playEvents(events) {
+    if (!events.length) throw new Error('No sound events');
     const ctx = new (window.AudioContext || window.webkitAudioContext)(); audioContext = ctx;
-    await ctx.resume(); if (audioContext !== ctx) return;
-    return new Promise(resolve => {
-      const start = ctx.currentTime + .05;
-      for (const event of events) {
-        const oscillator = ctx.createOscillator(), gain = ctx.createGain();
-        oscillator.frequency.value = event.frequency;
-        gain.gain.setValueAtTime(0, start + event.start);
-        gain.gain.linearRampToValueAtTime(.12, start + event.start + .01);
-        gain.gain.setValueAtTime(.12, start + event.start + event.duration - .02);
-        gain.gain.linearRampToValueAtTime(0, start + event.start + event.duration);
-        oscillator.connect(gain).connect(ctx.destination); oscillator.start(start + event.start); oscillator.stop(start + event.start + event.duration);
+    return new Promise((resolve, reject) => {
+      let settled = false, remaining = events.length, started = false;
+      const oscillators = [];
+      function finish(error) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        stops.delete(cancel);
+        ctx.removeEventListener('statechange', onStateChange);
+        for (const oscillator of oscillators) oscillator.removeEventListener('ended', onEnded);
+        if (audioContext === ctx) audioContext = null;
+        if (ctx.state !== 'closed') void ctx.close().catch(() => {});
+        error ? reject(error) : resolve();
       }
-      let settled = false;
-      const finish = () => { if (settled) return; settled = true; clearTimeout(timer); stops.delete(finish); resolve(); };
-      const end = Math.max(...events.map(event => event.start + event.duration));
-      const timer = setTimeout(finish, (end + .1) * 1000); stops.add(finish);
+      function onEnded() {
+        if (ctx.state !== 'running') finish(new Error('Audio interrupted'));
+        else if (--remaining === 0) finish();
+      }
+      function onStateChange() {
+        if (started && ctx.state !== 'running') finish(new Error('Audio interrupted'));
+      }
+      const cancel = () => finish(new Error('Cancelled'));
+      const deadline = Math.max(...events.map(event => event.start + event.duration));
+      // A timer can detect a stalled browser; only the audio engine can confirm playback.
+      const timer = setTimeout(() => finish(new Error('Audio timeout')), (deadline + 5) * 1000);
+      stops.add(cancel);
+      ctx.addEventListener('statechange', onStateChange);
+      void ctx.resume().then(() => {
+        if (settled) return;
+        if (ctx.state !== 'running') throw new Error('Audio unavailable');
+        started = true;
+        const start = ctx.currentTime + .05;
+        for (const event of events) {
+          const oscillator = ctx.createOscillator(), gain = ctx.createGain();
+          oscillators.push(oscillator);
+          oscillator.addEventListener('ended', onEnded, { once: true });
+          oscillator.frequency.value = event.frequency;
+          gain.gain.setValueAtTime(0, start + event.start);
+          gain.gain.linearRampToValueAtTime(.12, start + event.start + .01);
+          gain.gain.setValueAtTime(.12, start + event.start + event.duration - .02);
+          gain.gain.linearRampToValueAtTime(0, start + event.start + event.duration);
+          oscillator.connect(gain).connect(ctx.destination); oscillator.start(start + event.start); oscillator.stop(start + event.start + event.duration);
+        }
+      }).catch(finish);
     });
   }
   async function listen() {

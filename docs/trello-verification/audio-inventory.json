@@ -6731,7 +6731,8 @@
       "grade=3; table=11; strand=speech-comprehension; codes=mapping pending"
     ],
     "curriculumLessons": [
-      "3:math-terms"
+      "3:math-terms",
+      "3:g3-term-practice"
     ],
     "source": "Edu CoreX /api/tts, synthetic narration",
     "contentApprovedBy": "user",

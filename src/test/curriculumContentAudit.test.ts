@@ -4,9 +4,9 @@ const scope: any = {};
 new Function('window', readFileSync('public/original/js/curriculum-content.js', 'utf8'))(scope);
 const lessons = scope.CorexCurriculumContent.lessons;
 describe('all curriculum tasks content audit', () => {
-  it('retains 122 lessons / 588 steps with usable prompts and one unambiguous choice answer', () => {
-    expect(lessons).toHaveLength(122);
-    expect(lessons.reduce((n: number,l: any) => n + l.steps.length,0)).toBe(588);
+  it('retains 124 lessons / 594 steps with usable prompts and one unambiguous choice answer', () => {
+    expect(lessons).toHaveLength(124);
+    expect(lessons.reduce((n: number,l: any) => n + l.steps.length,0)).toBe(594);
     for (const l of lessons) for (const s of l.steps) {
       expect(s.prompt.trim().length, l.id + '/' + s.id).toBeGreaterThan(0);
       expect(JSON.stringify(s)).not.toContain('\uFFFD');
@@ -20,6 +20,24 @@ describe('all curriculum tasks content audit', () => {
         expect([...s.expectedOrder].sort()).toEqual(values);
       }
       for (const path of [s.audio, s.questionAudio].filter(Boolean)) expect(existsSync('public/original/' + path), path).toBe(true);
+    }
+  });
+  it('uses approved sentences and the same published narration for the three Grade 4 story scenes', () => {
+    const story = lessons.find((lesson: any) => lesson.id === 'g4-extended-15');
+    const scenes = lessons.find((lesson: any) => lesson.id === 'g4-water-story-scenes');
+    expect(scenes).toMatchObject({
+      grade: 4, objectiveCodes: [], conditionalObjectiveCodes: ['4.2.1.9'],
+      sourceMappingPending: true, educatorReviewRequired: true,
+    });
+    expect(scenes.steps).toHaveLength(3);
+    expect(new Set(scenes.steps.map((step: any) => step.promptImage.file)).size).toBe(3);
+    expect(new Set(scenes.steps.map((step: any) => step.answer)).size).toBe(3);
+    for (const step of scenes.steps) {
+      expect(step.audio).toBe(story.steps[0].audio);
+      expect(step.stimulus).toBe(story.steps[0].stimulus);
+      expect(step.promptImage.alt).not.toBe('');
+      expect(existsSync('public/original/' + step.promptImage.file)).toBe(true);
+      for (const option of step.options) expect(step.stimulus).toContain(option.value);
     }
   });
   it('retains existing pair IDs and adds the three card 30 contrasts with matching recordings', () => {
@@ -53,7 +71,7 @@ describe('all curriculum tasks content audit', () => {
       expect(Number(s.answer), l.id + '/' + s.id).toBe(result);
       expect(Number(m[4])).toBe(result); count++;
     }
-    expect(count).toBe(78);
+    expect(count).toBe(79);
   });
   it('maps the recalled statement/question text to the actual junior pronunciation tables', () => {
     const modes = lessons.filter((lesson: any) => lesson.id === 'junior-intonation');

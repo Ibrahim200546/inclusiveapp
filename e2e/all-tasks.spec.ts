@@ -49,7 +49,8 @@ for (const [locale, viewport] of [
     localStorage.setItem('profileLang', lang); localStorage.setItem('locale', lang);
     localStorage.setItem('eduCorexGuestLoginNoticeShown', 'true');
   }, locale);
-  await page.goto('/original/index2.html', { waitUntil: 'domcontentloaded' });
+  await page.goto('/practice', { waitUntil: 'domcontentloaded' });
+  await expect(page).toHaveURL(/\/practice\/?$/);
   async function collect(grade: number) {
     const parent = await openGrade(page, grade);
     const panel = page.locator('#'+parent);
@@ -81,7 +82,12 @@ for (const [locale, viewport] of [
   expect(grade2).toEqual(junior);
   const ids = Object.values(grade2).flat();
   // g2VerbModule is a shared 0–1 activity despite its historical name.
-  for (const archived of ['g2Task3', 'g2Task4', 'g2Task5', 'g2Task6', 'g2-syllable-count', 'g2-unfamiliar-9-pictures']) {
+  for (const archived of [
+    'g2Task3', 'g2Task4', 'g2Task5', 'g2Task6', 'g2-syllable-count',
+    // Card 38 replaced the distinct card 17 curriculum in the student menus.
+    'g2-familiar-6', 'g2-unfamiliar-9', 'g2-unfamiliar-9-order', 'g2-unfamiliar-9-pictures',
+    'g2-unfamiliar-5', 'g2-library', 'g2-long-phrase-0', 'g2-long-phrase-1', 'math-terms', 'g2-comparison',
+  ]) {
     expect(ids).not.toContain(archived);
   }
   await openGrade(page, 2); await openModule(page, 'grade2Menu', 'math');

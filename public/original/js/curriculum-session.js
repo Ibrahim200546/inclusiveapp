@@ -60,7 +60,8 @@
         responseAt = now; return resolve(value === step.answer, 'choice');
       },
       get comparisonResults() {
-        if (lesson.grade !== 4 || lesson.id !== 'g4-comparison') return null;
+        if (!(lesson.grade === 4 && lesson.id === 'g4-comparison')
+          && !(lesson.grade === 3 && lesson.id === 'g3-term-practice')) return null;
         const counts = () => ({ total: 0, completed: 0, firstTry: 0 });
         const grouped = { recognition: counts(), calculation: counts() };
         const results = new Map(records.map(record => [record.step, record]));
