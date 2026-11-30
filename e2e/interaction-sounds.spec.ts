@@ -12,8 +12,12 @@ test('navigation, listening and both answer outcomes play their existing effects
       if (audio.id === 'clickSound' || audio.id === 'errorSound' || audio.id === 'successSound') effects.push(new URL(audio.currentSrc).pathname);
     }, true);
     (window as any).recordedEffects = [];
+    (window as any).effectCalls = [];
     const original = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () {
+      if (this.id === 'clickSound' || this.id === 'errorSound' || this.id === 'successSound') {
+        (window as any).effectCalls.push(new URL(this.src).pathname);
+      }
       if (this.src.includes('/instruments/')) {
         this.playbackRate = 3;
         (window as any).lastInstrument = new URL(this.src).pathname.split('/').at(-1)?.replace(/\.mp3$/, '');
@@ -23,10 +27,13 @@ test('navigation, listening and both answer outcomes play their existing effects
   });
   await page.goto('/practice', { waitUntil: 'domcontentloaded' });
   const click = '/original/sounds/click.mp3', error = '/original/sounds/error.mp3';
-  const effects = () => page.evaluate(() => (window as any).recordedEffects as string[]);
+  // Media may emit 'playing' again after it buffers; count play calls for duplication,
+  // and independently require that each effect starts playing.
+  const effects = () => page.evaluate(() => Array.from(new Set<string>((window as any).recordedEffects)));
+  const calls = () => page.evaluate(() => (window as any).effectCalls as string[]);
   const reset = async () => {
     await expect.poll(() => page.locator('#clickSound').evaluate(node => (node as HTMLAudioElement).paused)).toBe(true);
-    await page.evaluate(() => { (window as any).recordedEffects.length = 0; });
+    await page.evaluate(() => { (window as any).recordedEffects.length = 0; (window as any).effectCalls.length = 0; });
   };
   const parent = await openGrade(page, 0);
   await openModule(page, parent, 'listening');
@@ -35,12 +42,14 @@ test('navigation, listening and both answer outcomes play their existing effects
   await entry.focus();
   await page.keyboard.press('Enter');
   await expect.poll(effects).toEqual([click]);
+  expect(await calls()).toEqual([click]);
   const lesson = page.locator('#g0Task3');
   await expect(lesson.locator('[data-answer]').first()).toBeEnabled({ timeout: 20_000 });
   await reset();
   await lesson.locator('.learning-orbit-listen').click();
   await expect(lesson.locator('[data-answer]').first()).toBeEnabled({ timeout: 20_000 });
   await expect.poll(effects).toEqual([click]);
+  expect(await calls()).toEqual([click]);
   const correct = await page.evaluate(() => (window as any).lastInstrument);
   const wrong = lesson.locator(`[data-answer]:not([data-answer="${correct}"])`).first();
   await reset();
@@ -51,6 +60,7 @@ test('navigation, listening and both answer outcomes play their existing effects
   await expect(wrongDialog).toBeVisible();
   await expect(wrongDialog.getByRole('button')).toBeFocused();
   await expect.poll(async () => (await effects()).sort()).toEqual([click, error].sort());
+  expect((await calls()).sort()).toEqual([click, error].sort());
   const reward = page.locator('#rewardModal');
   await expect(reward).toBeHidden();
   await page.keyboard.press('Escape');
