@@ -65,7 +65,7 @@ for (const grade of [0, 1, 2, 3, 4]) test('instrument recognition from the grade
     const midX = wheel.x + wheel.width / 2, midY = wheel.y + wheel.height / 2;
     return {
       centerOffset: Math.hypot(speaker.x + speaker.width / 2 - midX, speaker.y + speaker.height / 2 - midY),
-      choiceDistances: [...control.parentElement!.querySelectorAll('[data-answer]')].map(answer => {
+      choiceDistances: Array.from(control.parentElement!.querySelectorAll('[data-answer]')).map(answer => {
         const rect = answer.getBoundingClientRect();
         return Math.hypot(rect.x + rect.width / 2 - midX, rect.y + rect.height / 2 - midY);
       }),
