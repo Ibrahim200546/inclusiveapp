@@ -7,9 +7,9 @@
   const tr = (kk, russian) => ru() ? russian : kk;
   // These are listening references, not copies licensed for redistribution.
   const suggested = [
-    { kk: 'Қайрат Нұртас', ru: 'Кайрат Нуртас', song: 'Ауырмайды жүрек', url: 'https://www.youtube.com/watch?v=OKYZAambb88' },
-    { kk: 'Димаш Құдайберген', ru: 'Димаш Кудайберген', song: 'Дайдидау', url: 'https://www.youtube.com/watch?v=BTXIxXPee3U' },
-    { kk: 'Роза Рымбаева', ru: 'Роза Рымбаева', song: 'Әлия', url: 'https://qazaqstan.tv/ru/videos/220833' },
+    { kk: 'Қайрат Нұртас', ru: 'Кайрат Нуртас', song: 'Ауырмайды жүрек', sample: 'take-a', url: 'https://www.youtube.com/watch?v=OKYZAambb88' },
+    { kk: 'Димаш Құдайберген', ru: 'Димаш Кудайберген', song: 'Дайдидау', sample: 'take-b', url: 'https://www.youtube.com/watch?v=BTXIxXPee3U' },
+    { kk: 'Роза Рымбаева', ru: 'Роза Рымбаева', song: 'Әлия', sample: 'take-c', url: 'https://qazaqstan.tv/ru/videos/220833' },
   ];
   const shuffle = items => {
     const copy = [...items];
@@ -20,7 +20,7 @@
     return copy;
   };
   let player, timer, paths = [], bank = [], order = [], round = 0, heard = false, correct = false;
-  let previewMode = false, active = false, revision = 0;
+  let previewMode = false, active = false, selectedPack = false, revision = 0;
   let ui, displayedLanguage, pending = false;
 
   function add(parent, tag, text = '') {
@@ -59,7 +59,25 @@
     revokePaths();
     bank = [];
     order = [];
+    selectedPack = false;
     root.replaceChildren();
+  }
+
+  function setPack(usePack) {
+    revision++;
+    pending = false;
+    stop();
+    revokePaths();
+    order = [];
+    round = 0;
+    heard = correct = false;
+    selectedPack = usePack;
+    bank = usePack ? suggested.map(item => ({
+      item, name: tr(item.kk, item.ru),
+      src: new URL('sounds/singer-voices/' + item.sample + '.mp3', document.baseURI).href,
+    })) : [];
+    present();
+    if (usePack) preview();
   }
 
   async function validateClip(file, decoder, fingerprints) {
@@ -219,7 +237,10 @@
     wrap.style.cssText = 'box-sizing:border-box;width:min(100%,680px);margin:0 auto;max-height:100dvh;overflow:auto;padding:16px 16px 110px;overflow-wrap:anywhere;scroll-padding-block:16px 110px;';
     button(wrap, tr('← Артқа', '← Назад'), () => window.showScreen('grade3Menu'));
     add(wrap, 'h1', tr('Әншілердің дауысы', 'Голоса певцов'));
+    button(wrap, selectedPack ? tr('Педагогке: өз жазбаларын таңдау', 'Педагогу: выбрать свои записи')
+      : tr('Дайын жазбаларға оралу', 'Вернуться к готовым записям'), () => setPack(!selectedPack));
     const setup = add(wrap, 'fieldset');
+    setup.hidden = selectedPack;
     setup.style.cssText = 'min-inline-size:0;padding:12px;';
     add(setup, 'legend', tr('Педагогке', 'Педагогу'));
     add(setup, 'p', tr('Үш танымал әншінің дауысы анық естілетін, 1–30 секундтық рұқсат етілген үзінділерді таңдап, есімдерін жазыңыз. Файлдар тек осы бетте қолданылады.', 'Выберите разрешённые фрагменты длиной 1–30 секунд, где отчётливо слышны три известных певца, и укажите их имена. Файлы используются только на этой странице.'));
@@ -265,12 +286,13 @@
     const visible = root.classList.contains('active');
     if (visible === active) return;
     active = visible;
-    if (active) present(); else cleanup();
+    if (active) setPack(true); else cleanup();
   }).observe(root, { attributes: true, attributeFilter: ['class'] });
   window.addEventListener('profile-language-change', () => {
     if (!active || displayedLanguage === (ru() ? 'ru' : 'kk')) return;
     const hasBank = bank.length > 0;
     const showPreview = previewMode;
+    if (selectedPack) for (const clip of bank) clip.name = tr(clip.item.kk, clip.item.ru);
     revision++;
     pending = false;
     stop();
@@ -288,4 +310,7 @@
     announce('Жазбаны қайта тыңдаңыз.', 'Прослушайте запись заново.');
   });
   window.addEventListener('pagehide', () => { active = false; cleanup(); });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && root.classList.contains('active')) { active = true; setPack(true); }
+  });
 })();

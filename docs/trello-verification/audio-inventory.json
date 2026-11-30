@@ -17100,5 +17100,29 @@
     "programMapping": "requires source mapping",
     "rights": "existing asset; rights review pending",
     "verification": "file present; identity and pedagogical listening not yet approved"
+  },
+  {
+    "id": "3d25c62b0838",
+    "path": "sounds/singer-voices/take-a.mp3",
+    "bytes": 100615,
+    "sha256": "9e6e0bdc4df1af5929470c18bb6a091b5bad9c7a743b81b128b2e118303aea7a",
+    "source": "User-supplied MP3: Қайрат Нұртас — Ауырмайды жүрек; 10 s excerpt at 15.4 s; loudness matched with short fades.",
+    "rights": "User reports university authorization to publish the supplied excerpts in this project; do not reuse as generally licensed material."
+  },
+  {
+    "id": "b14aba3cd192",
+    "path": "sounds/singer-voices/take-b.mp3",
+    "bytes": 100615,
+    "sha256": "f7c0a9b620b7c2bc695d5d9e1835a5541188ed6ad31007379c29c5ae0fb26b8a",
+    "source": "User-supplied MP3: Димаш Құдайберген — Дайдидау; 10 s excerpt at 49.1 s; loudness matched with short fades.",
+    "rights": "User reports university authorization to publish the supplied excerpts in this project; do not reuse as generally licensed material."
+  },
+  {
+    "id": "4ea935bd3957",
+    "path": "sounds/singer-voices/take-c.mp3",
+    "bytes": 100615,
+    "sha256": "7b68ee136fe33c74d07e24ad91dedd383c2a87c426cc07c979d7f1aed88eb57a",
+    "source": "User-supplied MP3: Роза Рымбаева — Әлия; 10 s excerpt at 14.7 s; loudness matched with short fades.",
+    "rights": "User reports university authorization to publish the supplied excerpts in this project; do not reuse as generally licensed material."
   }
 ]

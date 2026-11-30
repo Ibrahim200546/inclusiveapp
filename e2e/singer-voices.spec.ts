@@ -34,6 +34,7 @@ test('grade 3 singer voices: local approved files, sound failure, replay, choice
   await openModule(page, 'grade3Menu', 'listening');
   await (await findRadialEntry(page, 'data-activity', 'g3SingerVoices')).click();
   const exercise = page.locator('#g3SingerVoices.active');
+  await exercise.getByRole('button', { name: 'Педагогке: өз жазбаларын таңдау' }).click();
   const feedback = exercise.getByRole('status');
   const setup = exercise.getByRole('button', { name: 'Жазбаларды дайындау' });
   const references = exercise.getByText('Ұсынылған орындаушылар', { exact: true });
@@ -83,5 +84,46 @@ test('grade 3 singer voices: local approved files, sound failure, replay, choice
   await exercise.getByRole('button', { name: '← Артқа' }).click();
   await expect(page.locator('#curriculumCatalog.active')).toBeVisible();
   await (await findRadialEntry(page, 'data-activity', 'g3SingerVoices')).click();
+  await expect(exercise.getByRole('button', { name: 'Тапсырманы бастау' })).toBeVisible();
+  await exercise.getByRole('button', { name: 'Педагогке: өз жазбаларын таңдау' }).click();
   await expect(exercise.getByLabel('Әншінің есімі 1')).toHaveValue('');
+});
+
+
+test('built-in singer voices play from the same origin and complete all three questions without files', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.addInitScript(() => {
+    Math.random = () => 0.999;
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      if (this.src.includes('/sounds/singer-voices/')) this.playbackRate = 4;
+      return play.call(this);
+    };
+  });
+  await page.goto('/practice?grade=3&lang=ru');
+  await openModule(page, 'grade3Menu', 'listening');
+  await (await findRadialEntry(page, 'data-activity', 'g3SingerVoices')).click();
+  const exercise = page.locator('#g3SingerVoices.active');
+  await expect(exercise.getByRole('heading', { name: 'Знакомство с голосами' })).toBeVisible();
+  await expect(exercise.locator('input[type=file]').first()).toBeHidden();
+  await exercise.getByRole('button', { name: 'Начать задание', exact: true }).click();
+  for (const [index, name] of ['Кайрат Нуртас', 'Димаш Кудайберген', 'Роза Рымбаева'].entries()) {
+    const choice = exercise.getByRole('button', { name, exact: true });
+    await expect(choice).toBeDisabled();
+    const path = '/original/sounds/singer-voices/take-' + 'abc'[index] + '.mp3';
+    const received = page.waitForResponse(r => new URL(r.url()).pathname === path && r.ok());
+    await exercise.getByRole('button', { name: '🔊 Слушать / повторить', exact: true }).click();
+    const response = await received;
+    expect(new URL(response.url()).origin).toBe(new URL(page.url()).origin);
+    await expect(choice).toBeEnabled();
+    if (index === 0) {
+      await exercise.getByRole('button', { name: 'Димаш Кудайберген', exact: true }).click();
+      await expect(choice).toBeDisabled();
+      await exercise.getByRole('button', { name: '🔊 Слушать / повторить', exact: true }).click();
+      await expect(choice).toBeEnabled();
+    }
+    await choice.click();
+    await exercise.getByRole('button', { name: 'Далее', exact: true }).click();
+  }
+  await expect(exercise.getByRole('heading', { name: 'Завершено: 3 / 3' })).toBeVisible();
 });
