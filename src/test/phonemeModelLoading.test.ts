@@ -1,14 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 
-const source = readFileSync('public/original/js/phoneme-worker.js', 'utf8')
-  .replace(/^import .*\r?\n/, '')
-  .split('import.meta.url').join(JSON.stringify('https://edu-corex.kz/original/js/phoneme-worker.js'));
+const rawSource = readFileSync('public/original/js/phoneme-worker.js', 'utf8')
+  .replace(/^import .*\r?\n/, '');
 const repository = 'qnighy/wav2vec2-xlsr-53-espeak-cv-ft-ONNX';
 const revision = 'd2987af7ae07d53eafee15dc7190479062faa1e8';
 
 type Progress = { status: string; file: string; progress?: number; loaded?: number; total?: number };
-async function load(local: () => Promise<Response>, offline = false, events: Progress[] = [], storage?: unknown) {
+async function load(local: () => Promise<Response>, offline = false, events: Progress[] = [], storage?: unknown, host = 'edu-corex.kz') {
+  const source = rawSource.split('import.meta.url').join(JSON.stringify('https://' + host + '/original/js/phoneme-worker.js'));
   const env = { useBrowserCache: true, allowLocalModels: true, allowRemoteModels: false, backends: { onnx: { wasm: {} } } };
   const messages: { id?: number; ready?: boolean; error?: string; type?: string; phase?: string; progress?: number; loaded?: number; total?: number }[] = [];
   const self: {
@@ -47,19 +47,45 @@ describe('phoneme model source selection', () => {
       { id: 1, ready: true },
     ]);
   });
-  it.each(['spa', '404', 'rejected'] as const)('downloads the pinned model when local config is %s', async kind => {
+  it.each(['spa', '404', 'rejected'] as const)('loads through the hosted model path when local config is %s', async kind => {
     const result = await load(async () => {
       if (kind === 'rejected') throw new TypeError('File not found');
       return kind === 'spa'
         ? new Response('<!doctype html><html></html>', { headers: { 'Content-Type': 'text/html' } })
         : new Response('', { status: 404 });
     });
+    expect(result.env.allowLocalModels).toBe(true);
+    expect(result.env.allowRemoteModels).toBe(false);
+    expect(result.model).toHaveBeenCalledWith('phoneme-web-v1', expect.objectContaining({ dtype: 'q4', device: 'wasm' }));
+    expect(result.extractor).toHaveBeenCalledWith('phoneme-web-v1', {});
+    expect(String(result.fetch.mock.calls.at(-1)?.[0])).toBe('https://edu-corex.kz/original/models/phoneme-web-v1/vocab.json');
+    expect(result.messages).toEqual([{ id: 1, ready: true }]);
+  });
+
+  it('keeps the deployment alias on the hosted model route', async () => {
+    const result = await load(async () => new Response('', { status: 404 }), false, [], undefined, 'inclusiveapp-i4fi-branch.vercel.app');
+    expect(result.model).toHaveBeenCalledWith('phoneme-web-v1', expect.anything());
+    expect(result.env.allowRemoteModels).toBe(false);
+  });
+
+  it('retains the pinned fallback for native and local installs without bundled weights', async () => {
+    const result = await load(async () => new Response('', { status: 404 }), false, [], undefined, 'localhost');
+    expect(result.model).toHaveBeenCalledWith(repository, expect.objectContaining({ revision, dtype: 'q4', device: 'wasm' }));
     expect(result.env.allowLocalModels).toBe(false);
     expect(result.env.allowRemoteModels).toBe(true);
-    expect(result.model).toHaveBeenCalledWith(repository, expect.objectContaining({ revision, dtype: 'q4', device: 'wasm' }));
-    expect(result.extractor).toHaveBeenCalledWith(repository, { revision });
-    expect(result.fetch).toHaveBeenLastCalledWith(`https://huggingface.co/${repository}/resolve/${revision}/vocab.json`);
-    expect(result.messages).toEqual([{ id: 1, ready: true }]);
+  });
+
+  it('publishes exact metadata and routes only the pinned ONNX file', () => {
+    const dir = 'public/original/models/phoneme-web-v1/';
+    const metadata = JSON.parse(readFileSync(dir + 'config.json', 'utf8'));
+    expect(metadata.model_type).toBe('wav2vec2');
+    expect(JSON.parse(readFileSync(dir + 'vocab.json', 'utf8'))['<pad>']).toBe(0);
+    expect(JSON.parse(readFileSync(dir + 'preprocessor_config.json', 'utf8')).sampling_rate).toBe(16000);
+    const config = JSON.parse(readFileSync('vercel.json', 'utf8'));
+    expect(config.rewrites.filter((route: { source: string }) => route.source.includes('phoneme-web-v1'))).toEqual([{
+      source: '/original/models/phoneme-web-v1/onnx/model_q4.onnx',
+      destination: `https://huggingface.co/${repository}/resolve/${revision}/onnx/model_q4.onnx`,
+    }]);
   });
 
   it('keeps bundled weights local when their config is present', async () => {

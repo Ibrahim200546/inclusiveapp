@@ -1,6 +1,10 @@
 import { env, AutoModelForCTC, Wav2Vec2FeatureExtractor } from '../vendor/phoneme/transformers.min.js';
 const revision = 'd2987af7ae07d53eafee15dc7190479062faa1e8';
 const repository = 'qnighy/wav2vec2-xlsr-53-espeak-cv-ft-ONNX';
+const hostedModel = 'phoneme-web-v1';
+const hostname = new URL(import.meta.url).hostname;
+const staticSite = hostname === 'edu-corex.kz' || hostname === 'www.edu-corex.kz'
+  || /^inclusiveapp(?:-[a-z0-9-]+)?\.vercel\.app$/.test(hostname);
 env.allowRemoteModels = false;
 env.allowLocalModels = true;
 env.useBrowserCache = true;
@@ -11,6 +15,7 @@ async function repairModelCache() {
   if (typeof caches === 'undefined') return;
   const prefixes = [
     new URL('../models/phoneme/', import.meta.url).href,
+    new URL('../models/' + hostedModel + '/', import.meta.url).href,
     new URL('../models/' + repository + '/', import.meta.url).href,
     'https://huggingface.co/' + repository + '/resolve/',
   ];
@@ -36,14 +41,21 @@ async function repairModelCache() {
 let ready;
 async function load() {
   await repairModelCache();
+  env.allowLocalModels = true;
+  env.allowRemoteModels = false;
   let name = 'phoneme', options = {};
   let local;
   try { local = await fetch(new URL('../models/phoneme/config.json', import.meta.url)); } catch { local = null; }
   if (!local?.ok || !(local.headers.get('content-type') || '').includes('json')) {
-    name = repository; options = { revision };
-    // SPA hosts return HTML for missing paths; skip all local resolution on fallback.
-    env.allowLocalModels = false;
-    env.allowRemoteModels = true;
+    if (staticSite) {
+      // Metadata is bundled, and the fixed weight URL is routed by the static host.
+      name = hostedModel;
+    } else {
+      // Existing native and local installations without the offline pack have no Vercel route.
+      name = repository; options = { revision };
+      env.allowLocalModels = false;
+      env.allowRemoteModels = true;
+    }
   }
   const model = await AutoModelForCTC.from_pretrained(name, { ...options, dtype: 'q4', device: 'wasm', progress_callback: event => {
     // Only weights contribute download progress; small config files must not show 100%.
@@ -53,10 +65,13 @@ async function load() {
     if (event.status === 'done') self.postMessage({ type:'download', phase:'initializing', progress:90 });
   } });
   const extractor = await Wav2Vec2FeatureExtractor.from_pretrained(name, options);
-  const vocabURL = name === 'phoneme' ? new URL('../models/phoneme/vocab.json', import.meta.url).href : `https://huggingface.co/${repository}/resolve/${revision}/vocab.json`;
-  const raw = await (await fetch(vocabURL)).json();
+  const vocabURL = name !== repository ? new URL('../models/' + name + '/vocab.json', import.meta.url).href
+    : `https://huggingface.co/${repository}/resolve/${revision}/vocab.json`;
+  const response = await fetch(vocabURL);
+  if (!response.ok) throw new Error('Model vocabulary unavailable');
+  const raw = await response.json();
   const vocab = []; for (const [phone, id] of Object.entries(raw)) vocab[id] = phone;
-  // All remote requests above download public weights/configuration; PCM never enters fetch.
+  // All network requests above download public weights/configuration; PCM never enters fetch.
   return { model, extractor, vocab };
 }
 self.onmessage = async event => {

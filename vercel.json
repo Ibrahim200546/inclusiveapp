@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/original/models/phoneme-web-v1/onnx/model_q4.onnx",
+      "destination": "https://huggingface.co/qnighy/wav2vec2-xlsr-53-espeak-cv-ft-ONNX/resolve/d2987af7ae07d53eafee15dc7190479062faa1e8/onnx/model_q4.onnx"
+    },
+    {
       "source": "/about",
       "destination": "/index.html"
     },
