@@ -42,10 +42,15 @@ test('navigation, listening and both answer outcomes play their existing effects
   const wrong = lesson.locator(`[data-answer]:not([data-answer="${correct}"])`).first();
   await reset();
   await wrong.click();
-  await expect(lesson.locator('.learning-feedback')).toHaveText('Қате');
+  const wrongDialog = page.getByRole('dialog', { name: 'Қате', exact: true });
+  await expect(wrongDialog).toBeVisible();
+  await expect(wrongDialog.getByRole('button')).toBeFocused();
   await expect.poll(async () => (await effects()).sort()).toEqual([click, error].sort());
   const reward = page.locator('#rewardModal');
   await expect(reward).toBeHidden();
+  await page.keyboard.press('Escape');
+  await expect(wrongDialog).toBeHidden();
+  await expect(lesson.locator('.learning-orbit-listen')).toBeFocused();
   await lesson.locator('.learning-orbit-listen').click();
   await expect(wrong).toBeEnabled({ timeout: 20_000 });
   await reset();

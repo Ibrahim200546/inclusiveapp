@@ -228,27 +228,28 @@
     for (const [index, clip] of shuffle(bank).entries()) {
       const answer = button(ui.answers, clip.name, () => {
         if (!heard || correct || !root.classList.contains('active')) return;
+        ui.feedback.textContent = '';
         if (clip !== target) {
           heard = false;
-          announce('Қате', 'Ошибка');
-          window.playError?.();
-        } else {
-          correct = true;
-          answer.classList.add('singer-voices-correct');
-          ui.feedback.textContent = '';
+          update();
+          if (!window.showWrongAnswer?.(ui.listen)) {
+            announce('Қате', 'Ошибка');
+            ui.listen.focus();
+          }
+          return;
         }
+        correct = true;
+        answer.classList.add('singer-voices-correct');
         update();
-        if (correct) {
-          window.showReward?.();
-          const next = ui.next;
-          const continueButton = document.querySelector('#rewardModal.active button');
-          if (continueButton) {
-            continueButton.focus();
-            continueButton.addEventListener('click', () => {
-              if (next.isConnected && root.classList.contains('active')) next.focus();
-            }, { once: true });
-          } else next.focus();
-        } else ui.listen.focus();
+        window.showReward?.();
+        const next = ui.next;
+        const continueButton = document.querySelector('#rewardModal.active button');
+        if (continueButton) {
+          continueButton.focus();
+          continueButton.addEventListener('click', () => {
+            if (next.isConnected && root.classList.contains('active')) next.focus();
+          }, { once: true });
+        } else next.focus();
       }, 'singer-voices-choice');
       answer.setAttribute('data-no-ru-voiceover', '');
       answer.dataset.position = String(index);

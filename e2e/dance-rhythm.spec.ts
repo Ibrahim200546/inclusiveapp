@@ -39,7 +39,9 @@ for (const grade of [0, 1]) test('waltz and march retain targets, attempts and g
     const target = current.endsWith('/march.mp3') ? 'march' : 'waltz';
     if (round === 0) {
       await lesson.locator('[data-answer]:not([data-answer="' + target + '"])').click();
-      await expect(lesson.getByRole('status').first()).toHaveText('Ошибка');
+      const wrongDialog = page.getByRole('dialog', { name: 'Ошибка', exact: true });
+      await expect(wrongDialog).toBeVisible();
+      await wrongDialog.getByRole('button').click();
       await lesson.getByRole('button', { name: /Слушать ещё раз/ }).click();
       await expect(choices.first()).toBeDisabled();
       await expect(choices.first()).toBeEnabled({ timeout: 15_000 });

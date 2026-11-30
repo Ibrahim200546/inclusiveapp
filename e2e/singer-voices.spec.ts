@@ -97,10 +97,14 @@ test('grade 3 singer voices: local approved files, sound failure, replay, choice
   await expect(first).toBeDisabled();
   await listen.click(); await expect(first).toBeEnabled();
   await exercise.getByRole('button', { name: names[1], exact: true }).click();
-  await expect(feedback).toHaveText('Қате');
+  const wrongDialog = page.getByRole('dialog', { name: 'Қате', exact: true });
+  await expect(wrongDialog).toBeVisible();
   await expect(page.locator('body')).toHaveAttribute('data-test-errors', '1');
   await expect(first).toBeDisabled();
   await expect(reward).toBeHidden();
+  await wrongDialog.getByRole('button', { name: 'Жалғастыру' }).click();
+  await expect(wrongDialog).toBeHidden();
+  await expect(listen).toBeFocused();
   for (const name of names) {
     const answer = exercise.getByRole('button', { name, exact: true });
     await listen.click();
@@ -158,7 +162,10 @@ test('built-in singer voices play from the same origin and complete all three qu
     await expect(choice).toBeEnabled();
     if (index === 0) {
       await exercise.getByRole('button', { name: 'Димаш Кудайберген', exact: true }).click();
-      await expect(exercise.getByRole('status')).toHaveText('Ошибка');
+      const wrongDialog = page.getByRole('dialog', { name: 'Ошибка', exact: true });
+      await expect(wrongDialog).toBeVisible();
+      await wrongDialog.getByRole('button', { name: 'Продолжить' }).click();
+      await expect(wrongDialog).toBeHidden();
       await expect(choice).toBeDisabled();
       await expect(page.locator('#rewardModal')).toBeHidden();
       await exercise.getByRole('button', { name: '🔊 Слушать / повторить', exact: true }).click();

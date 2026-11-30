@@ -934,6 +934,35 @@ body.theme-dark {
   max-width: 400px;
 }
 
+/* Wrong-answer dialog uses the same size and corner radius as the reward. */
+#errorModal {
+  max-inline-size: min(400px, calc(100% - 32px));
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 20px;
+  padding: clamp(24px, 6vw, 40px);
+  color: white;
+  background: #8e293b;
+  text-align: center;
+}
+
+#errorModal::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+#errorModal h2 {
+  margin: 0 0 20px;
+}
+
+#errorModal button {
+  min-height: 44px;
+}
+
+#errorModal button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   /* Make main container vertical list */

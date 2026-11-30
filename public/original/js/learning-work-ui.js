@@ -163,8 +163,8 @@
     const verdict = session.answer(value);
     if (!verdict.accepted) return;
     if (!verdict.correct) {
-      ui.feedback.textContent = text('Қате', 'Ошибка');
-      window.playError?.();
+      ui.feedback.textContent = '';
+      if (!window.showWrongAnswer?.(ui.listen)) ui.feedback.textContent = text('Қате', 'Ошибка');
       return;
     }
     ui.feedback.textContent = '';

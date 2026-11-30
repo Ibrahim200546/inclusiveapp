@@ -77,7 +77,9 @@ for (const grade of [0, 1, 2, 3, 4]) test('instrument recognition from the grade
   const target = source.split('/').pop()!.split('.')[0];
   await lesson.screenshot({ path: info.outputPath('lesson-grade-' + grade + '.png') });
   await lesson.locator('button[data-answer]:not([data-answer="' + target + '"])').first().click();
-  await expect(lesson.locator('.learning-feedback')).toHaveText(lang === 'kk' ? 'Қате' : 'Ошибка');
+  const wrongDialog = page.getByRole('dialog', { name: lang === 'kk' ? 'Қате' : 'Ошибка', exact: true });
+  await expect(wrongDialog).toBeVisible();
+  await wrongDialog.getByRole('button').click();
   await lesson.locator('.learning-orbit-listen').click();
   await expect(answers.first()).toBeEnabled({ timeout: 25_000 }); expect(audio.at(-1)).toBe(source);
   await lesson.locator('[data-answer="' + target + '"]').click();

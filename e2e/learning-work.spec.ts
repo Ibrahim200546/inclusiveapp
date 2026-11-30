@@ -52,7 +52,9 @@ for (const grade of [0, 1]) for (const locale of ['kk', 'ru']) test(
         const before = (await counter.textContent())!;
         await expect(reward).toBeHidden();
         await choose(answer === 1 ? 2 : 1).click();
-        await expect(practice.locator('.learning-feedback')).toHaveText(locale === 'kk' ? 'Қате' : 'Ошибка');
+        const wrongDialog = page.getByRole('dialog', { name: locale === 'kk' ? 'Қате' : 'Ошибка', exact: true });
+        await expect(wrongDialog).toBeVisible();
+        await wrongDialog.getByRole('button').click();
         await expect(counter).toHaveText(before);
         await expect(next).toBeDisabled();
         await expect(reward).toBeHidden();
@@ -270,7 +272,10 @@ for (const locale of ['kk', 'ru']) for (const mode of ['count', 'rhythm', 'tempo
     const correct = page.locator(`#learningPracticeScreen [data-answer="${target}"]`);
     const other = await answers.evaluateAll((nodes, value) => nodes.find(n => n.getAttribute('data-answer') !== value)!.getAttribute('data-answer')!, target);
     const counter = page.locator('#learningPracticeScreen > div > p').first(), before = await counter.textContent();
-    await page.locator(`#learningPracticeScreen [data-answer="${other}"]`).click(); await expect(page.locator('#learningPracticeScreen .learning-feedback')).toHaveText(locale === 'kk' ? 'Қате' : 'Ошибка');
+    await page.locator(`#learningPracticeScreen [data-answer="${other}"]`).click();
+    const wrongDialog = page.getByRole('dialog', { name: locale === 'kk' ? 'Қате' : 'Ошибка', exact: true });
+    await expect(wrongDialog).toBeVisible();
+    await wrongDialog.getByRole('button').click();
     await expect(counter).toHaveText(before!);
     await page.locator('#learningPracticeScreen .learning-orbit-listen').click();
     await expect(correct).toBeEnabled();
