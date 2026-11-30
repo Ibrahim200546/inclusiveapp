@@ -907,7 +907,13 @@ body.theme-dark {
   color: #e53e3e;
 }
 
-/* Modal */
+/* Shared scrim for the overlay and the native wrong-answer dialog. */
+.modal,
+#errorModal::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+}
+
 .modal {
   display: none;
   position: fixed;
@@ -915,11 +921,9 @@ body.theme-dark {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.6);
   z-index: 1000;
   align-items: center;
   justify-content: center;
-  backdrop-filter: blur(5px);
 }
 
 .modal.active {
@@ -934,20 +938,18 @@ body.theme-dark {
   max-width: 400px;
 }
 
-/* Wrong-answer dialog uses the same size and corner radius as the reward. */
+/* The global margin reset cancels the browser's default dialog centering. */
 #errorModal {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  inline-size: fit-content;
+  block-size: fit-content;
   max-inline-size: min(400px, calc(100% - 32px));
-  box-sizing: border-box;
-  border: 0;
-  border-radius: 20px;
+  max-block-size: calc(100dvh - 32px);
   padding: clamp(24px, 6vw, 40px);
-  color: white;
-  background: #8e293b;
-  text-align: center;
-}
-
-#errorModal::backdrop {
-  background: rgba(0, 0, 0, 0.6);
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
 #errorModal h2 {
