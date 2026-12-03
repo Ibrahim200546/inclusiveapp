@@ -1,5 +1,6 @@
 .top-right-controls.settings-controls {
-  inset: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) auto auto;
+  --practice-settings-top: max(12px, env(safe-area-inset-top));
+  inset: var(--practice-settings-top) max(12px, env(safe-area-inset-right)) auto auto;
   display: block;
   width: auto;
   max-width: none;
@@ -32,6 +33,9 @@
   right: 0;
   width: min(280px, calc(100vw - 24px));
   box-sizing: border-box;
+  max-block-size: calc(100dvh - var(--practice-settings-top) - 56px - max(8px, env(safe-area-inset-bottom)));
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: grid;
   gap: 12px;
   padding: 16px;
@@ -41,6 +45,7 @@
   color: #17253b;
   box-shadow: 0 10px 26px #172d4533;
 }
+.settings-controls:has(#practiceSettings[open]) { z-index: 11000; }
 #practiceSettings:not([open]) .practice-settings-panel { display: none; }
 .practice-settings-panel h2 { margin: 0; font-size: 1.1rem; font-weight: 750; }
 .practice-theme-choice { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }

@@ -349,7 +349,6 @@ button:is(.radial-center-btn, .radial-item) {
   #g0Task2 > .task-flex-container {
     max-width: none;
     min-height: 0 !important;
-    padding-bottom: 112px;
   }
 
   .screen:has(.radial-menu-container) .task-content-wrapper,
@@ -716,4 +715,12 @@ body:has(#levelsScreen.active) .guest-login-toast {
   #g0DauyspTask1 > .task-flex-container {
     min-height: 0;
   }
+}
+
+
+/* Keep sentence-builder navigation after the answer controls, never over Reset. */
+#sentenceBuilderScreen .task-content-wrapper > .btn-secondary {
+  position: static !important;
+  align-self: flex-start;
+  margin-top: 16px;
 }

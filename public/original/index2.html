@@ -6,8 +6,8 @@
   <base href="/original/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>🎧 Сиқырлы Дыбыстар Әлемі</title>
-  <link rel="stylesheet" href="index2.css?v=2032">
-  <link rel="stylesheet" href="practice-settings.css?v=2">
+  <link rel="stylesheet" href="index2.css?v=2033">
+  <link rel="stylesheet" href="practice-settings.css?v=3">
   <link rel="stylesheet" href="singer-voices.css?v=1">
   <link rel="stylesheet" href="alippe.css?v=2031">
   <link rel="stylesheet" href="train-model-preload.css?v=2">
@@ -730,7 +730,7 @@
     }
 
   </style>
-  <link rel="stylesheet" href="exercise-responsive.css?v=14">
+  <link rel="stylesheet" href="exercise-responsive.css?v=15">
   <link rel="stylesheet" href="articulation-lessons.css?v=1">
   <link rel="stylesheet" href="articulation-module.css?v=1">
   <link rel="stylesheet" href="learning-work.css?v=5">
@@ -739,6 +739,8 @@
   <link rel="stylesheet" href="exercise-orbit.css?v=4">
   <link rel="stylesheet" href="exercise-surfaces.css?v=2">
   <link rel="stylesheet" href="voice-presence.css?v=1">
+<link rel="stylesheet" href="/original/emoji-icons.css?v=1">
+<script defer src="/original/emoji-icons.js?v=1"></script>
 </head>
 
 <body>
@@ -1040,8 +1042,7 @@
             </div>
           </div>
 
-          <button class="btn btn-secondary" onclick="showScreen('sentenceModuleScreen')"
-            style="position: absolute; bottom: 30px; left: 30px; z-index: 100; font-size: 20px;">&#11013;&#65039; &#1040;&#1088;&#1090;&#1179;&#1072;</button>
+          <button class="btn btn-secondary" onclick="showScreen('sentenceModuleScreen')" style="font-size: 20px;">&#11013;&#65039; &#1040;&#1088;&#1090;&#1179;&#1072;</button>
         </div>
       </div>
     </div>
@@ -4956,14 +4957,14 @@
       </div>
     </div>
 
-    <div id="rewardModal" class="modal">
+    <dialog id="rewardModal" class="modal" aria-labelledby="rewardModalTitle">
       <div class="modal-content">
-        <h2>Жарайсың! 🎉</h2>
+        <h2 id="rewardModalTitle">Жарайсың! 🎉</h2>
         <div class="emoji">⭐</div>
         <p>Сен тапсырманы сәтті орындадың!</p>
-        <button class="btn btn-success" onclick="closeModal()">Жалғастыру</button>
+        <button class="btn btn-success" onclick="closeModal()" autofocus>Жалғастыру</button>
       </div>
-    </div>
+    </dialog>
 
     <dialog id="errorModal" class="modal-content" aria-labelledby="errorModalTitle">
       <h2 id="errorModalTitle">Қате</h2>
@@ -4977,7 +4978,7 @@
   <script src="js/audio-dsp.js"></script>
   <script src="js/phoneme-validator.js"></script>
   <script src="js/interaction-sounds.js?v=2"></script>
-  <script src="script.js?v=17"></script>
+  <script src="script.js?v=18"></script>
   <script src="js/answer-feedback.js?v=1"></script>
   <script src="i18n-profile.js?v=10"></script>
   <script src="js/ru-voiceover-map.js?v=4"></script>

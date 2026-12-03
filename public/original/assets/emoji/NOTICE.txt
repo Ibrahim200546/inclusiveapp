@@ -1,0 +1,5 @@
+Graphics: Twemoji by Twitter, Inc. and other contributors.
+Twemoji v17.0.2 (388f518b756404152f128a3539f5e7f9a6f1ebd6)
+https://github.com/jdecked/twemoji/tree/v17.0.2
+License: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Changes: subset packaged as SVG symbols, with internal fragment identifiers namespaced.
