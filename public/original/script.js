@@ -102,8 +102,8 @@ function showReward(onContinue) {
 
   try { playSuccess(); } catch (e) { }
   modal.classList.add('active');
-  modal.style.display = 'flex';
-  if (rewardContinuation) modal.querySelector('button')?.focus({ preventScroll: true });
+  modal.showModal();
+  modal.querySelector('button')?.focus({ preventScroll: true });
 }
 
 function closeModal(advance = true) {
@@ -112,9 +112,23 @@ function closeModal(advance = true) {
   rewardContinuation = null;
   if (!modal?.classList.contains('active')) return;
   modal.classList.remove('active');
-  modal.style.display = '';
+  if (modal.open) modal.close();
   if (advance) next?.();
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const modal = document.getElementById('rewardModal');
+  if (!modal) return;
+  modal.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeModal();
+  });
+  modal.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    event.preventDefault();
+    modal.querySelector('button')?.focus({ preventScroll: true });
+  });
+});
 
 // Standalone practice lives on this device. Deliberately ignore any historic
 // cloud session and keep existing guest/offline exercise keys unchanged.

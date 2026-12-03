@@ -102,11 +102,11 @@ const juniorAnswersByActivity: Record<string, string[]> = {
   g0Task4: ['dog', 'cat', 'horse', 'sheep'],
   g0Task5: ['march', 'waltz'],
   g0Task6: ['bird', 'water', 'rain', 'thunder'],
-  g0Task8: ['car', 'motorcycle', 'train', 'fire-engine'],
-  g0Task9: ['clock', 'phone', 'schoolbell', 'vacuum'],
+  g0Task8: ['car', 'motorcycle', 'train', 'fire-engine', 'helicopter', 'ship'],
+  g0Task9: ['clock', 'phone', 'schoolbell', 'vacuum', 'bike', 'washer'],
   g0TaskWild: ['bear', 'wolf', 'fox', 'owl'],
-  g0TaskTech2: ['water-pistol', 'bow', 'fireworks', 'balloon'],
-  g0TaskEmotion: ['laugh', 'cry', 'cough', 'yawn'],
+  g0TaskTech2: ['water-pistol', 'bow', 'fireworks', 'balloon', 'drill', 'sewing'],
+  g0TaskEmotion: ['laugh', 'cry', 'cough', 'yawn', 'snore', 'sigh'],
 };
 
 for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }, { width: 1440, height: 900 }]) {

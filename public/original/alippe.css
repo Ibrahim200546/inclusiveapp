@@ -11,7 +11,7 @@
   flex-direction: column;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   z-index: 10;
-  height: calc(100vh - 20px);
+  height: calc(var(--practice-content-height, 100vh) - 20px);
   max-width: 60vw;
 }
 
@@ -283,8 +283,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
   gap: 8px;
-  overflow-y: scroll;
-  /* Force Scrollbar */
+  overflow-y: auto;
   padding: 5px 5px 40px 5px;
   align-content: start;
 }

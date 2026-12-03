@@ -16,7 +16,7 @@ export function LanguageSwitcher({ onLanguageChange, currentLocale }: LanguageSw
           variant={currentLocale === "kk" ? "default" : "ghost"}
           size="sm"
           onClick={() => onLanguageChange("kk")}
-          className="min-h-11 min-w-11 text-sm"
+          className="min-h-11 min-w-11 px-1.5 min-[360px]:px-3 text-sm"
           aria-pressed={currentLocale === "kk"}
         >
           {currentLocale === "ru" ? "КАЗ" : "ҚАЗ"}
@@ -25,7 +25,7 @@ export function LanguageSwitcher({ onLanguageChange, currentLocale }: LanguageSw
           variant={currentLocale === "ru" ? "default" : "ghost"}
           size="sm"
           onClick={() => onLanguageChange("ru")}
-          className="min-h-11 min-w-11 text-sm"
+          className="min-h-11 min-w-11 px-1.5 min-[360px]:px-3 text-sm"
           aria-pressed={currentLocale === "ru"}
         >
           {currentLocale === "kk" ? "ОРЫС" : "РУС"}

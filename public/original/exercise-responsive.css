@@ -349,7 +349,6 @@ button:is(.radial-center-btn, .radial-item) {
   #g0Task2 > .task-flex-container {
     max-width: none;
     min-height: 0 !important;
-    padding-bottom: 112px;
   }
 
   .screen:has(.radial-menu-container) .task-content-wrapper,
@@ -587,7 +586,7 @@ body.theme-dark #g0Task2 :is(#trainVoiceNote, #trainVoiceEvidence) { color: #f7f
   :is(.radial-menu-container, .letter-circle-container).radial-droplet-morph { filter: none; }
 }
 
-/* Keep the welcome heading and temporary login notice in document flow. */
+/* Keep the welcome heading in document flow without a second viewport-height block. */
 body:has(#levelsScreen.active) .header {
   display: block;
   position: relative;
@@ -606,6 +605,9 @@ body.theme-dark:has(#levelsScreen.active) .header :is(h1, p) {
 }
 body:has(#levelsScreen.active) .container {
   padding-top: 16px !important;
+}
+#levelsScreen {
+  min-height: 0;
 }
 #levelsScreen .task-content-wrapper {
   padding-top: 0 !important;
@@ -691,7 +693,7 @@ body:has(#levelsScreen.active) .guest-login-toast {
 }
 #g0DauyspTask1 > .task-flex-container {
   height: auto !important;
-  min-height: 100dvh;
+  min-height: var(--practice-content-height);
   overflow: visible !important;
   align-items: flex-start;
 }
@@ -702,3 +704,23 @@ body:has(#levelsScreen.active) .guest-login-toast {
   padding-bottom: 120px !important;
 }
 #g0DauyspTask1 .task-content-wrapper > * { flex-shrink: 0; }
+
+
+@media (max-width: 768px) {
+  .screen:has(.radial-menu-container),
+  #g0Task2,
+  #g0DauyspTask1,
+  .screen:has(.radial-menu-container) > .task-flex-container,
+  #g0Task2 > .task-flex-container,
+  #g0DauyspTask1 > .task-flex-container {
+    min-height: 0;
+  }
+}
+
+
+/* Keep sentence-builder navigation after the answer controls, never over Reset. */
+#sentenceBuilderScreen .task-content-wrapper > .btn-secondary {
+  position: static !important;
+  align-self: flex-start;
+  margin-top: 16px;
+}

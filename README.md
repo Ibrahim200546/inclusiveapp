@@ -91,3 +91,7 @@ npm run dev
 ---
 **Автор**: Ибраһим, Тілек, Мәди, Данияр, Дамир, Қайсар, Қайсар, Досжан
 **Жыл**: 2026
+
+### SVG emoji artwork
+
+The practice interface uses a local subset of [Twemoji v17.0.2](https://github.com/jdecked/twemoji/tree/v17.0.2), graphics by Twitter, Inc. and contributors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The subset is distributed as SVG sprites with namespaced internal IDs. See [NOTICE](public/original/assets/emoji/NOTICE.txt).

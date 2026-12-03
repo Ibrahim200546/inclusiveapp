@@ -48,17 +48,17 @@ export function LandingNavigation({ locale, onLanguageChange, theme, onThemeChan
   ]
 
   const mobileBottomItems = [
-    { href: "/", label: getTranslation(locale, "home"), icon: Home },
-    { href: "/contact", label: getTranslation(locale, "contact"), icon: Mail },
-    { href: "/materials", label: getTranslation(locale, "materials"), icon: FolderOpen },
-    { href: "/results", label: getTranslation(locale, "results"), icon: BarChart3 },
-    { href: "/practice", label: getTranslation(locale, "practice"), icon: BookOpen },
+    { href: "/", label: getTranslation(locale, "home"), short: locale === "kk" ? "Басты" : "Главная", icon: Home },
+    { href: "/contact", label: getTranslation(locale, "contact"), short: locale === "kk" ? "Байланыс" : "Контакты", icon: Mail },
+    { href: "/materials", label: getTranslation(locale, "materials"), short: locale === "kk" ? "Оқу" : "Учёба", icon: FolderOpen },
+    { href: "/results", label: getTranslation(locale, "results"), short: locale === "kk" ? "Нәтиже" : "Итоги", icon: BarChart3 },
+    { href: "/practice", label: getTranslation(locale, "practice"), short: locale === "kk" ? "Жаттығу" : "Задания", icon: BookOpen },
   ]
 
   return (
     <>
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <nav className="container mx-auto flex h-16 items-center justify-between px-4">
+      <nav className="container mx-auto flex h-16 items-center justify-between px-2 min-[360px]:px-4">
         <Link to="/" className="flex min-h-11 min-w-11 items-center gap-2 shrink-0 font-semibold text-lg" aria-label={getTranslation(locale, "home")}>
           <img src="/favicon.ico" alt="Logo" className="size-8 rounded-lg object-contain" />
           <span className="hidden sm:inline-block max-w-[180px] truncate">
@@ -90,7 +90,7 @@ export function LandingNavigation({ locale, onLanguageChange, theme, onThemeChan
         </div>
 
         {/* Mobile Menu Button */}
-        <div className="flex xl:hidden items-center gap-2 sm:gap-4">
+        <div className="flex xl:hidden items-center gap-1 min-[360px]:gap-2 sm:gap-4 [&>label]:w-[52px] min-[360px]:[&>label]:w-16">
           <ThemeToggle isDark={theme === 'dark'} toggleTheme={onThemeChange} />
           <LanguageSwitcher currentLocale={locale} onLanguageChange={onLanguageChange} />
           <button
@@ -138,7 +138,7 @@ export function LandingNavigation({ locale, onLanguageChange, theme, onThemeChan
       )}
     </header>
 
-      <nav className="fixed bottom-3 left-1/2 z-50 grid w-[calc(100%-32px)] max-w-[430px] -translate-x-1/2 grid-cols-5 gap-1 rounded-2xl border bg-background/95 p-2 shadow-xl backdrop-blur xl:hidden">
+      <nav aria-label={locale === "kk" ? "Жылдам навигация" : "Быстрая навигация"} className="fixed bottom-3 left-1/2 z-50 grid w-[calc(100%-8px)] min-[320px]:w-[calc(100%-16px)] max-w-[430px] -translate-x-1/2 grid-cols-5 gap-0.5 rounded-2xl border bg-background/95 p-1.5 shadow-xl backdrop-blur xl:hidden">
         {mobileBottomItems.map((item) => {
           const Icon = item.icon
           const isActive = location.pathname === item.href
@@ -147,13 +147,15 @@ export function LandingNavigation({ locale, onLanguageChange, theme, onThemeChan
               key={`${item.href}-${item.label}`}
               to={item.href}
               reloadDocument={item.href === "/practice"}
+              aria-label={item.label}
+              aria-current={isActive ? "page" : undefined}
               className={cn(
-                "flex min-h-12 min-w-12 flex-col items-center justify-center gap-1 rounded-xl text-[10px] font-extrabold leading-none transition-colors",
+                "flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-xl text-[9px] min-[320px]:text-[10px] font-extrabold leading-none transition-colors",
                 isActive ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
             >
               <Icon className="size-5" aria-hidden="true" />
-              <span>{item.label}</span>
+              <span className="max-w-full truncate">{item.short}</span>
             </Link>
           )
         })}

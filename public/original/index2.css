@@ -9,6 +9,7 @@ body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: #eef4ff;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
@@ -606,11 +607,19 @@ body.theme-dark {
 }
 
 .container {
+  --practice-gutter: 20px;
+  --practice-content-height: calc(100vh - 2 * var(--practice-gutter));
   flex: 1;
-  padding: 20px;
+  padding: var(--practice-gutter);
   max-width: 1300px;
   margin: 0 auto;
   width: 100%;
+}
+
+@supports (height: 100dvh) {
+  .container {
+    --practice-content-height: calc(100dvh - 2 * var(--practice-gutter));
+  }
 }
 
 /* Screen Visibility */
@@ -930,6 +939,22 @@ body.theme-dark {
   display: flex;
 }
 
+/* The native dialog makes the underlying lesson inert while the reward shows.
+   Retain the size and glass appearance of the previous full-screen scrim. */
+#rewardModal {
+  inset: 0;
+  margin: 0;
+  border: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+}
+
+#rewardModal::backdrop {
+  background: transparent;
+}
+
 .modal-content {
   color: white;
   padding: 40px;
@@ -1072,23 +1097,9 @@ body.theme-dark {
     transform: none !important;
   }
 
-  /* Ensure the screen can actually scroll */
-  .screen {
-    overflow-y: auto !important;
-    height: 100vh;
-    padding-bottom: 50px;
-  }
-
-  /* Let layout flex container flow freely */
+  /* Use document flow for lesson content, not a second viewport-sized pane. */
   .task-flex-container {
     flex-direction: column !important;
-    height: auto !important;
-    min-height: 100vh;
-    overflow-y: auto !important;
-  }
-  
-  .task-content-wrapper {
-    overflow-y: visible !important;
     height: auto !important;
   }
 
@@ -1281,26 +1292,6 @@ body.theme-dark {
   .voice-bubble-container.expanded .small-bubble {
     display: flex !important;
     transform: none !important;
-  }
-
-  .screen {
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    height: 100vh;
-    padding-bottom: 50px;
-  }
-
-  .task-flex-container {
-    flex-direction: column !important;
-    height: auto !important;
-    min-height: 100vh;
-    overflow-y: auto !important;
-  }
-  
-  .task-content-wrapper {
-    overflow-y: visible !important;
-    height: auto !important;
-    margin-top: 50px !important; /* push down to clear the top bar */
   }
 }
 
@@ -1851,7 +1842,7 @@ body.show-header .header {
     width: 100%;
     max-width: 430px;
     margin: 0 auto;
-    padding: 88px 16px 112px;
+    padding: 88px 16px max(88px, calc(env(safe-area-inset-bottom) + 88px));
     overflow-x: hidden;
   }
 
@@ -1909,8 +1900,9 @@ body.show-header .header {
     width: 100%;
     max-width: 430px;
     margin: 0 auto;
-    overflow-x: hidden !important;
-    padding-bottom: 112px;
+    padding-bottom: 0;
+    /* A tall lesson extends the document; menus that fit have no scroll range. */
+    contain: layout style;
   }
 
   .task-flex-container {
@@ -1926,6 +1918,8 @@ body.show-header .header {
     max-width: 430px;
     padding: 16px !important;
     margin: 50px auto 0 !important;
+    height: auto !important;
+    overflow-y: visible !important;
     align-items: stretch !important;
     justify-content: flex-start !important;
   }
