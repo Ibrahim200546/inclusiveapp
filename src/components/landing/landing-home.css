@@ -318,10 +318,10 @@
     max-width: 430px;
     width: 100%;
     margin: 0 auto;
-    padding: 88px 16px 112px;
+    padding: 80px 16px max(88px, calc(env(safe-area-inset-bottom) + 88px));
     gap: 16px;
     height: auto;
-    min-height: 100vh;
+    min-height: 100%;
   }
 
   .landing-center-circle {
@@ -358,7 +358,7 @@
 
   .landing-nav-card {
     width: 100%;
-    min-height: 150px;
+    min-height: 128px;
     border-radius: 16px;
     padding: 16px;
     gap: 10px;
@@ -416,8 +416,7 @@
 @media (max-width: 480px) {
   .landing-home-layout {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 88px 16px 112px;
-    gap: 16px;
+    gap: 10px;
   }
 
   .landing-nav-slot {
@@ -431,7 +430,9 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 16px;
+    padding: 10px;
+    gap: 6px;
+    min-height: 116px;
     border-radius: 16px;
   }
 
@@ -469,6 +470,27 @@
   .landing-home-controls {
     top: 16px;
     right: 16px;
+  }
+}
+
+
+/* Short desktops use the static grid too, but have room for more columns. */
+@media (min-width: 769px) and (max-height: 560px) {
+  .landing-home-layout {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 760px;
+    padding-bottom: 16px;
+    gap: 10px;
+  }
+
+  .landing-nav-card {
+    min-height: 100px;
+    padding: 8px;
+  }
+
+  .landing-nav-card-icon {
+    width: 44px;
+    height: 44px;
   }
 }
 
