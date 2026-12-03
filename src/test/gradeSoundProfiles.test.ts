@@ -60,6 +60,18 @@ describe('level 1 everyday sounds', () => {
       expect(sounds.options(items, items[0], items.length).map(item => item.id).sort()).toEqual(items.map(item => item.id).sort());
     }
   });
+  it('shows only the four starter sounds, without a supplemental tab, in transport, household, technical and emotion', () => {
+    const starters = {
+      transport: ['car', 'motorcycle', 'train', 'fire-engine'],
+      household: ['clock', 'phone', 'schoolbell', 'vacuum'],
+      technical: ['water-pistol', 'bow', 'fireworks', 'balloon'],
+      emotion: ['laugh', 'cry', 'cough', 'yawn'],
+    };
+    for (const [category, ids] of Object.entries(starters)) {
+      expect(sounds.profile(0, category).items.map(item => item.id)).toEqual(ids);
+      expect(sounds.practiceStages(0, category)).toEqual(['standard']);
+    }
+  });
 });
 
 describe('Table 9 targeted grade-2 banks', () => {
@@ -79,8 +91,7 @@ describe('Table 9 targeted grade-2 banks', () => {
 it('adds exactly two different released recordings per supported junior category, without altering the starter', () => {
   const added = {
     instruments: ['asatayak', 'violin'], animals: ['rooster', 'duck'], wild: ['eagle', 'cuckoo'],
-    nature: ['fire', 'leaves'], transport: ['helicopter', 'ship'], household: ['bike', 'washer'],
-    technical: ['drill', 'sewing'], emotion: ['snore', 'sigh'],
+    nature: ['fire', 'leaves'],
   } as const;
   for (const [category, extra] of Object.entries(added)) {
     for (const grade of [0, 1, 2]) {

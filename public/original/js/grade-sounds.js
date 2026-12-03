@@ -134,10 +134,6 @@
     animals: [['animals', 'rooster'], ['animals', 'duck']],
     wild: [['wild', 'eagle'], ['wild', 'cuckoo']],
     nature: [['nature', 'fire'], ['nature', 'leaves']],
-    transport: [['transport', 'helicopter'], ['transport', 'ship']],
-    household: [['household', 'bike'], ['household', 'washer']],
-    technical: [['household', 'drill'], ['household', 'sewing']],
-    emotion: [['additional', 'snore'], ['additional', 'sigh']],
   };
   const supplementalRecordings = [
     [null, 'snore', 'Қорыл', 'Храп', '😴', 'sounds/human/snore.mp3'],
