@@ -1,0 +1,277 @@
+/* Desktop and laptop viewport fit.
+   Legacy screens were sized as 100vh inside a .container that adds 20px of
+   padding above and below, so every such screen scrolled by 40px; on short
+   laptop screens the welcome header added another 80px of top padding.
+   Loaded last: size everything against the space the container really leaves. */
+@media (min-width: 769px) {
+  :root {
+    --fit-container-pad: 20px;
+    --fit-height: calc(100dvh - 2 * var(--fit-container-pad));
+  }
+
+  /* Task screens whose flex row was written inline as height: 100vh. */
+  .screen > .task-flex-container[style*="100vh"] {
+    height: var(--fit-height) !important;
+  }
+
+  /* The side alphabet panel had 10px margins around a 100vh - 20px column. */
+  .alippe-panel,
+  .alippe-panel.alippe-focus-mode {
+    height: calc(var(--fit-height) - 20px) !important;
+  }
+
+  /* A fixed 680px alphabet left about half a laptop screen for the task. */
+  .alippe-panel:not(.alippe-collapsed):not(.alippe-focus-mode) {
+    flex: 0 0 clamp(260px, 30vw, 600px);
+    width: auto;
+    max-width: 40%;
+  }
+
+  /* Welcome screen: the 80px header top padding only cleared the settings
+     button, which sits in the corner and never meets the centred title. */
+  body:has(#levelsScreen.active) .header {
+    padding: 20px 88px 16px;
+  }
+
+  body:has(#levelsScreen.active) .container {
+    padding-bottom: var(--fit-container-pad);
+  }
+
+  /* The header now sits above the screen, so the screen must not also claim a
+     full viewport height; the orbit is sized against the remaining space. */
+  #levelsScreen {
+    min-height: 0 !important;
+  }
+
+  #levelsScreen > .task-flex-container {
+    min-height: 0 !important;
+  }
+
+  #levelsScreen #mainRadialMenu {
+    max-width: min(700px, max(220px, calc(100dvh - 260px)));
+    margin: 12px auto !important;
+  }
+
+  /* Listening exercises: the 96px bottom padding only cleared the mobile
+     bottom bar, and the picture orbit was a fixed 540px square. */
+  .learning-wrap,
+  .recognition-screen .learning-wrap {
+    padding-bottom: 12px;
+  }
+
+  .screen .exercise-orbit.radial-menu-container {
+    max-width: min(540px, max(300px, calc(100dvh - 320px)));
+    margin: 12px auto !important;
+  }
+
+  .learning-wrap:has(> .learning-stages) > .exercise-orbit.radial-menu-container {
+    max-width: min(540px, max(300px, calc(100dvh - 395px)));
+  }
+
+  .learning-wrap .learning-actions {
+    margin-block: 10px;
+  }
+
+  /* Curriculum screens: min-height 100dvh plus the container padding. */
+  .curriculum-screen {
+    min-height: var(--fit-height);
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .curriculum-panel .curriculum-actions {
+    margin-block: 12px;
+  }
+
+  .curriculum-panel :is(.curriculum-pair-tools, .curriculum-support, .curriculum-feedback) {
+    margin-block: 8px;
+  }
+
+  /* Articulation and story modules: 80px / 190px padding was for mobile bars. */
+  .art-module-wrap {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  /* Train voice game: fixed 600px orbit plus generous margins. */
+  #voiceGameContainer {
+    max-width: min(600px, max(300px, calc(100dvh - 370px)));
+    margin: 12px auto !important;
+  }
+
+  #g0Task2 .voice-game-wrapper {
+    padding-block: 12px !important;
+  }
+
+  #g0Task2 #voiceFeedback {
+    margin-block: 8px;
+  }
+
+  #g0Task2 .voice-game-wrapper > .btn-secondary {
+    margin: 8px 0 !important;
+  }
+
+  /* Loud / normal / whisper cards: four in a row when the screen is short. */
+  #g0DauyspTask1 > .task-flex-container {
+    min-height: var(--fit-height) !important;
+  }
+
+  #g0DauyspTask1 .task-content-wrapper {
+    padding-bottom: 16px !important;
+  }
+
+  /* The 120px bottom padding of these two screens clears the mobile bottom
+     navigation, which is hidden on desktop. */
+  :is(#g0Task3, #g0TaskSyllables).active {
+    padding-bottom: 0 !important;
+  }
+
+  /* Syllable circle was a fixed 650px square inside a padded task box. */
+  :is(#g0Task3, #g0TaskSyllables) .task-content-wrapper {
+    padding-block: 12px !important;
+  }
+
+  :is(#g0Task3, #g0TaskSyllables) .task-box {
+    margin-block: 0 !important;
+  }
+
+  #grade0SpatialMatrixScreen .task-content-wrapper {
+    padding-bottom: 24px !important;
+  }
+
+  #learningHubScreen .radial-menu-container {
+    max-width: min(520px, max(300px, calc(100dvh - 220px)));
+  }
+
+  :is(#g0Task3, #g0TaskSyllables) .letter-circle-container {
+    max-width: min(650px, max(300px, calc(100dvh - 345px))) !important;
+    margin: 12px auto !important;
+  }
+
+  :is(#g0Task3, #g0TaskSyllables) .feedback {
+    margin-block: 8px;
+  }
+}
+
+@media (min-width: 769px) and (max-height: 1100px) {
+  #g0DauyspTask1 #dv-cards {
+    max-width: 1040px !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)) !important;
+    gap: 14px !important;
+    padding-block: 8px !important;
+  }
+
+  #g0DauyspTask1 #dv-instruction {
+    margin-bottom: 10px !important;
+  }
+
+  #g0DauyspTask1 .task-content-wrapper > .btn-secondary {
+    margin-bottom: 0 !important;
+  }
+
+  #g0DauyspTask1 .dv-card {
+    padding: 12px 10px !important;
+  }
+
+  #g0DauyspTask1 .dv-animal-frame {
+    height: 64px;
+    margin: 2px 0 6px;
+  }
+
+  /* Simple listening task boxes: trim the 30px + 40px vertical spacing. */
+  .screen > .task-box {
+    margin-block: 12px !important;
+    padding-block: 24px !important;
+  }
+}
+
+/* Articulation lessons, Қ-К-Ғ game and the autumn story on short laptop
+   screens: tighten the spacing and size the pictures by the viewport height. */
+@media (min-width: 769px) and (max-height: 1100px) {
+  .art-module-breadcrumb {
+    margin-bottom: 8px;
+  }
+
+  .art-module-header {
+    margin-bottom: 12px;
+  }
+
+  .art-module-header h2 {
+    font-size: clamp(24px, 3vw, 34px);
+    margin: 2px 0 4px;
+  }
+
+  .art-module-tabs {
+    margin-bottom: 12px;
+  }
+
+  .art-module-tab {
+    min-height: 48px;
+    padding: 8px 16px;
+  }
+
+  .art-module-stage {
+    aspect-ratio: auto;
+    height: clamp(200px, calc(100dvh - 500px), 460px);
+  }
+
+  .art-module-phase {
+    padding: 8px 16px 12px;
+  }
+
+  /* The step list scrolls inside its card instead of stretching the row. */
+  .art-module-guide {
+    contain: size;
+    overflow-y: auto;
+    padding: 16px 20px;
+  }
+
+  .art-module-guide h3 {
+    margin: 8px 0 4px;
+    font-size: 23px;
+  }
+
+  .art-module-hint {
+    margin-bottom: 12px;
+  }
+
+  .art-module-controls {
+    margin-top: 12px;
+    padding: 8px 14px;
+  }
+
+  .art-module-bottom {
+    margin-top: 12px;
+  }
+}
+
+/* Picture games on short, wide screens: picture on the left, the question and
+   answers on the right, instead of one tall column. */
+@media (min-width: 1000px) and (max-height: 1100px) {
+  .qsa-root .qsa-shell:has(> .qsa-scene),
+  .asg-root .asg-panel:has(> .asg-scene) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: repeat(9, auto) 1fr;
+    column-gap: 24px;
+    align-items: start;
+    padding-block: 16px;
+  }
+
+  .qsa-shell:has(> .qsa-scene) > *,
+  .asg-panel:has(> .asg-scene) > * {
+    grid-column: 2;
+  }
+
+  .qsa-shell > .qsa-scene,
+  .asg-panel > .asg-scene {
+    grid-column: 1;
+    grid-row: 1 / span 10;
+    align-self: center;
+    max-height: none;
+  }
+
+  .asg-panel:has(> .asg-scene) > .asg-sentence {
+    margin-top: 4px;
+  }
+}
