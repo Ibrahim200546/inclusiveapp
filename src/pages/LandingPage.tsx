@@ -1,10 +1,10 @@
-import type { CSSProperties } from "react"
+import { useState, type CSSProperties } from "react"
 import { useOutletContext, Link } from "react-router-dom"
 import type { Locale } from "@/lib/translations"
 import { getTranslation } from "@/lib/translations"
 import {
   BookOpen, Users, FolderOpen, Lightbulb, BarChart3, Mail,
-  Sun, Moon, Download
+  Sun, Moon, Download, Pause, Play
 } from "lucide-react"
 import { LanguageSwitcher } from "@/components/landing/LanguageSwitcher"
 
@@ -18,6 +18,7 @@ interface OutletCtx {
 export default function LandingPage() {
   const { locale, theme, toggleTheme, onLanguageChange } = useOutletContext<OutletCtx>()
 
+  const [orbitPaused, setOrbitPaused] = useState(false)
   const isDark = theme === 'dark'
 
   const t = {
@@ -31,6 +32,7 @@ export default function LandingPage() {
       resultsDesc: "Нәтижелер",
       contactDesc: "Байланыс",
       downloadDesc: "APK/EXE нұсқалары",
+      pauseOrbit: "Мәзірдің айналуын тоқтату",
       themeLight: "Күндізгі",
       themeDark: "Түнгі",
     },
@@ -44,6 +46,7 @@ export default function LandingPage() {
       resultsDesc: "Результаты",
       contactDesc: "Контакты",
       downloadDesc: "APK/EXE версии",
+      pauseOrbit: "Приостановить вращение меню",
       themeLight: "Дневная",
       themeDark: "Ночная",
     }
@@ -72,6 +75,16 @@ export default function LandingPage() {
 
       {/* Top controls */}
       <div className="landing-home-controls">
+        <button
+          type="button"
+          className="landing-theme-toggle-btn landing-orbit-toggle"
+          onClick={() => setOrbitPaused(paused => !paused)}
+          aria-label={t.pauseOrbit}
+          title={t.pauseOrbit}
+          aria-pressed={orbitPaused}
+        >
+          {orbitPaused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
+        </button>
         <button
           className="landing-theme-toggle-btn"
           onClick={toggleTheme}
@@ -104,33 +117,35 @@ export default function LandingPage() {
           </div>
         </div>
 
-        {/* Fixed compass positions keep links stable and keyboard-reachable. */}
-        {navCards.map((card, i) => {
-          const Icon = card.icon
-          const angle = 2 * Math.PI * i / navCards.length - Math.PI / 2
+        {/* The orbit turns around the stationary practice entry; the cards stay upright. */}
+        <div className="landing-nav-orbit" data-paused={orbitPaused}>
+          {navCards.map((card, i) => {
+            const Icon = card.icon
+            const angle = 2 * Math.PI * i / navCards.length - Math.PI / 2
 
-          return (
-            <div
-              key={card.href}
-              className="landing-nav-slot"
-              style={{
-                '--orbit-x': Math.cos(angle).toFixed(6),
-                '--orbit-y': Math.sin(angle).toFixed(6),
-              } as CSSProperties}
-            >
-              <Link
-                to={card.href}
-                className="landing-nav-card"
+            return (
+              <div
+                key={card.href}
+                className="landing-nav-slot"
+                style={{
+                  '--orbit-x': Math.cos(angle).toFixed(6),
+                  '--orbit-y': Math.sin(angle).toFixed(6),
+                } as CSSProperties}
               >
-                <div className="landing-nav-card-icon" style={{ backgroundColor: card.color }}>
-                  <Icon size={26} color="#fff" />
-                </div>
-                <span className="landing-nav-card-label">{card.label}</span>
-                <span className="landing-nav-card-desc">{card.desc}</span>
-              </Link>
-            </div>
-          )
-        })}
+                <Link
+                  to={card.href}
+                  className="landing-nav-card"
+                >
+                  <div className="landing-nav-card-icon" style={{ backgroundColor: card.color }}>
+                    <Icon size={26} color="#fff" />
+                  </div>
+                  <span className="landing-nav-card-label">{card.label}</span>
+                  <span className="landing-nav-card-desc">{card.desc}</span>
+                </Link>
+              </div>
+            )
+          })}
+        </div>
       </div>
     </div>
   )

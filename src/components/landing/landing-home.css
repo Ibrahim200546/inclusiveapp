@@ -92,6 +92,53 @@
   --orbit-radius: clamp(198px, 36dvh, 260px);
 }
 
+/* The outer ring and inner labels rotate in opposite directions at the
+   same rate, without changing layout or updating React on each frame. */
+.landing-nav-orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.landing-home-controls .landing-orbit-toggle {
+  display: none;
+}
+
+@keyframes landing-orbit-turn {
+  from { transform: rotate(0turn); }
+  to { transform: rotate(1turn); }
+}
+
+@keyframes landing-orbit-upright {
+  from { transform: rotate(0turn); }
+  to { transform: rotate(-1turn); }
+}
+
+@media (min-width: 769px) and (min-height: 561px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .landing-nav-orbit {
+    animation: landing-orbit-turn 60s linear infinite;
+  }
+
+  .landing-nav-card {
+    animation: landing-orbit-upright 60s linear infinite;
+  }
+
+  /* The wrapper itself ignores the pointer; only its links can hover it. */
+  .landing-nav-orbit:is(:hover, :focus-within, [data-paused="true"]),
+  .landing-nav-orbit:is(:hover, :focus-within, [data-paused="true"]) .landing-nav-card {
+    animation-play-state: paused;
+  }
+
+  .landing-home-controls .landing-orbit-toggle {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+}
+
 /* ---- Nav Slot (positioning wrapper) ---- */
 .landing-nav-slot {
   position: absolute;
@@ -182,6 +229,7 @@
   align-items: center;
   justify-content: center;
   z-index: 15;
+  pointer-events: none;
 }
 
 @keyframes fadeScaleIn {
@@ -230,6 +278,7 @@
 }
 
 .landing-practice-btn {
+  pointer-events: auto;
   width: 100%;
   padding: 8px 0;
   border-radius: 50px;
@@ -291,6 +340,10 @@
 
   .landing-center-circle-inner {
     width: 100%;
+  }
+
+  .landing-nav-orbit {
+    display: contents;
   }
 
   .landing-nav-slot {
