@@ -19,6 +19,10 @@ const { CorexGradeSounds: sounds, CorexLearning: engine } = windowScope as {
 };
 
 describe('class sound banks', () => {
+  // Level-1 lessons show two extra recordings inline; later grades keep their own banks.
+  const levelOneExtras: Record<string, string[]> = {
+    transport: ['helicopter', 'ship'], household: ['bike', 'washer'], technical: ['drill', 'sewing'], emotion: ['snore', 'sigh'],
+  };
   for (const category of Object.keys(sounds.categories)) it(category + ' only offers local, allowed answers and covers its bank once per cycle', () => {
     let previous: string[] = [];
     for (let grade = 0; grade < 5; grade++) {
@@ -29,7 +33,7 @@ describe('class sound banks', () => {
         expect(new Set(ids).size).toBe(ids.length);
         if (stage !== 'vehicles') {
           for (const id of previous) expect(ids).toContain(id);
-          previous = ids;
+          previous = grade < 2 ? ids.filter(id => !levelOneExtras[category]?.includes(id)) : ids;
         }
         const session = engine.create(p.items), covered = [];
         while (session.current) {
@@ -60,6 +64,22 @@ describe('level 1 everyday sounds', () => {
       expect(sounds.options(items, items[0], items.length).map(item => item.id).sort()).toEqual(items.map(item => item.id).sort());
     }
   });
+  it('shows the four starters plus two extra sounds in one lesson, without a tab, in transport, household, technical and emotion', () => {
+    const lessons = {
+      transport: ['car', 'motorcycle', 'train', 'fire-engine', 'helicopter', 'ship'],
+      household: ['clock', 'phone', 'schoolbell', 'vacuum', 'bike', 'washer'],
+      technical: ['water-pistol', 'bow', 'fireworks', 'balloon', 'drill', 'sewing'],
+      emotion: ['laugh', 'cry', 'cough', 'yawn', 'snore', 'sigh'],
+    };
+    for (const [category, ids] of Object.entries(lessons)) {
+      const profile = sounds.profile(sounds.releasedGrade(2), category);
+      expect(profile.items.map(item => item.id)).toEqual(ids);
+      expect(new Set(profile.items.map(item => item.audio)).size).toBe(6);
+      for (const item of profile.items) expect(existsSync('public/original/' + item.audio)).toBe(true);
+      expect(sounds.choiceCount(profile)).toBe(6);
+      expect(sounds.practiceStages(0, category)).toEqual(['standard']);
+    }
+  });
 });
 
 describe('Table 9 targeted grade-2 banks', () => {
@@ -79,8 +99,7 @@ describe('Table 9 targeted grade-2 banks', () => {
 it('adds exactly two different released recordings per supported junior category, without altering the starter', () => {
   const added = {
     instruments: ['asatayak', 'violin'], animals: ['rooster', 'duck'], wild: ['eagle', 'cuckoo'],
-    nature: ['fire', 'leaves'], transport: ['helicopter', 'ship'], household: ['bike', 'washer'],
-    technical: ['drill', 'sewing'], emotion: ['snore', 'sigh'],
+    nature: ['fire', 'leaves'],
   } as const;
   for (const [category, extra] of Object.entries(added)) {
     for (const grade of [0, 1, 2]) {

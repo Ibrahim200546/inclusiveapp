@@ -134,6 +134,10 @@
     animals: [['animals', 'rooster'], ['animals', 'duck']],
     wild: [['wild', 'eagle'], ['wild', 'cuckoo']],
     nature: [['nature', 'fire'], ['nature', 'leaves']],
+  };
+  // «Күнделікті дыбыстар» at level 1: the two extra recordings sit beside the
+  // four starters in the lesson itself, so there is no separate tab.
+  const inlineExtras = {
     transport: [['transport', 'helicopter'], ['transport', 'ship']],
     household: [['household', 'bike'], ['household', 'washer']],
     technical: [['household', 'drill'], ['household', 'sewing']],
@@ -162,9 +166,10 @@
     if (!Number.isInteger(grade) || grade < 0 || grade > 4 || !Object.hasOwn(categories, category) || !practiceStages(grade, category).includes(stage)) throw new Error('Unknown sound profile');
     let rows = categories[category].sounds.filter(([firstGrade]) => firstGrade <= grade);
     let codes = objectives[category]?.[grade] || [];
+    const lookup = ([source, id]) => (source === 'additional' ? supplementalRecordings : categories[source].sounds).find(([, key]) => key === id);
+    if (grade < 2 && stage === 'standard' && Object.hasOwn(inlineExtras, category)) rows = [...rows, ...inlineExtras[category].map(lookup)];
     if (stage === 'additional') {
-      const extra = supplements[category].map(([source, id]) => (source === 'additional' ? supplementalRecordings : categories[source].sounds).find(([, key]) => key === id));
-      rows = [...rows, ...extra];
+      rows = [...rows, ...supplements[category].map(lookup)];
       codes = []; // Supplemental practice does not certify a program objective.
     }
     if (stage === 'start') { rows = rows.slice(0, 4); codes = ['2.1.1.1']; }

@@ -22,12 +22,14 @@ for (const [width, height] of [[320, 568], [1021, 697]] as const) {
     await expect(panel.locator('input,button')).toHaveCount(3);
     await panel.getByRole('checkbox', { name: 'Қараңғы тақырып' }).check();
     await expect(page.locator('body')).toHaveClass(/theme-dark/);
-    await panel.getByRole('button', { name: 'Русский', exact: true }).click();
+    await expect(panel.getByRole('button', { name: 'Қазақша', exact: true })).toBeVisible();
+    await panel.getByRole('button', { name: 'Орысша', exact: true }).click();
     await expect(panel).toBeHidden();
     await expect(gear).toHaveAccessibleName('Настройки');
     await expect(gear).toBeFocused();
     await gear.click();
-    await expect(panel.getByRole('button', { name: 'Русский' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(panel.getByRole('button', { name: 'Русский', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(panel.getByRole('button', { name: 'Казахский', exact: true })).toHaveAttribute('aria-pressed', 'false');
     await page.keyboard.press('Escape');
     await expect(panel).toBeHidden();
     await page.reload({ waitUntil: 'domcontentloaded' });

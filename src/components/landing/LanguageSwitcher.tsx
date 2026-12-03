@@ -28,7 +28,7 @@ export function LanguageSwitcher({ onLanguageChange, currentLocale }: LanguageSw
           className="min-h-11 min-w-11 text-sm"
           aria-pressed={currentLocale === "ru"}
         >
-          РУС
+          {currentLocale === "kk" ? "ОРЫС" : "РУС"}
         </Button>
       </div>
     </div>

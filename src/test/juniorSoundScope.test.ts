@@ -26,12 +26,12 @@ it('keeps instrument starter choices separate from the expanded junior sound ban
     };
     expect(ids(0, 'g0Task3')).toEqual(['dombra', 'guitar']);
     expect(ids(1, 'g0Task3')).toEqual(['dombra', 'drum', 'guitar']);
-    expect(ids(0, 'g0Task8')).toEqual(['car', 'fire-engine', 'motorcycle', 'train']);
-    expect(ids(1, 'g0Task8')).toEqual(['bus', 'car', 'fire-engine', 'motorcycle', 'train']);
+    expect(ids(0, 'g0Task8')).toEqual(['car', 'fire-engine', 'helicopter', 'motorcycle', 'ship', 'train']);
+    expect(ids(1, 'g0Task8')).toEqual(['bus', 'car', 'fire-engine', 'helicopter', 'motorcycle', 'ship', 'train']);
     expect(ids(0, 'g0Task6')).toEqual(['bird', 'rain', 'thunder', 'water']);
     expect(ids(1, 'g0Task6')).toEqual(['bird', 'rain', 'thunder', 'water', 'wind']);
-    expect(ids(0, 'g0TaskEmotion')).toEqual(['cough', 'cry', 'laugh', 'yawn']);
-    expect(ids(1, 'g0TaskEmotion')).toEqual(['cough', 'cry', 'laugh', 'sneeze', 'yawn']);
+    expect(ids(0, 'g0TaskEmotion')).toEqual(['cough', 'cry', 'laugh', 'sigh', 'snore', 'yawn']);
+    expect(ids(1, 'g0TaskEmotion')).toEqual(['cough', 'cry', 'laugh', 'sigh', 'sneeze', 'snore', 'yawn']);
   } finally {
     w.close();
   }

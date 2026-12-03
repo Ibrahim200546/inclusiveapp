@@ -855,8 +855,19 @@
     });
   }
 
+  // Language names are shown in the currently selected interface language.
+  const LANGUAGE_NAMES = {
+    kk: { kk: 'Қазақша', ru: 'Орысша' },
+    ru: { kk: 'Казахский', ru: 'Русский' }
+  };
+
   function syncProfileLangButtons(lang) {
-    document.querySelectorAll('.profile-lang-btn').forEach(btn => btn.classList.remove('active'));
+    const names = LANGUAGE_NAMES[lang] || LANGUAGE_NAMES.kk;
+    document.querySelectorAll('.profile-lang-btn').forEach(btn => {
+      btn.classList.remove('active');
+      const name = names[btn.dataset.lang];
+      if (name && btn.textContent !== name) btn.textContent = name;
+    });
     document.querySelectorAll(`.profile-lang-btn[data-lang="${lang}"]`).forEach(btn => {
       btn.classList.add('active');
     });
