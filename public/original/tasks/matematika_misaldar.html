@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Математика: дұрыс жауапты тап</title>
+<style>
+:root{--ink:#14284b;--muted:#4b5d7a;--blue:#26a0f2;--panel:rgba(255,255,255,.55);--tile:rgba(255,255,255,.92);--card:#fff;--ok:#14b866;--bad:#f0324f;--shadow:0 4px 14px rgba(70,130,180,.25);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Nunito","Trebuchet MS","Segoe UI",Arial,sans-serif;color:var(--ink);background:linear-gradient(160deg,#d6fbc4 0%,#bff3cf 50%,#aeeaf5 100%);touch-action:manipulation;overflow-x:hidden}
+.fl{position:fixed;z-index:0;pointer-events:none;opacity:.9}
+main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:22px 16px 96px}
+h1{margin:0;text-align:center;font-size:clamp(26px,6vw,38px)}
+.sub{text-align:center;color:var(--muted);margin:6px 0 16px;font-size:17px}
+.top{display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px}
+.bar{height:12px;border-radius:12px;background:var(--tile);border:2px solid var(--blue);overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2fd68d,#26a0f2);transition:width .3s}
+.box{border:3px solid var(--blue);border-radius:18px;padding:14px 18px 18px;background:var(--panel);backdrop-filter:blur(2px)}
+.box.dash{border-style:dashed;background:var(--tile);margin-bottom:16px}
+.lbl{font-weight:800;font-size:19px;margin:0 0 10px}
+.cards{display:flex;flex-wrap:wrap;gap:12px;min-height:84px}
+.card{min-width:92px;height:76px;padding:0 16px;background:var(--card);border:2.5px solid var(--blue);border-radius:14px;box-shadow:var(--shadow);font-size:34px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card.drag{position:fixed;z-index:20;pointer-events:none;cursor:grabbing;transform:rotate(-4deg) scale(1.1)}
+.card.gone{visibility:hidden}
+.card:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.eq{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:clamp(8px,3vw,26px);font-size:clamp(38px,11vw,84px);font-weight:800;padding:26px 6px 14px}
+.slot{min-width:1.8em;height:1.35em;border:4px dashed var(--blue);border-radius:16px;background:var(--tile);display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s}
+.slot.over{background:#fff3b0;transform:scale(1.07);border-style:solid}
+.slot.ok{background:var(--ok);color:#fff;border:4px solid var(--ok)}
+.slot.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+.msg{min-height:4em;margin:6px 0 4px;text-align:center;font-size:clamp(22px,6vw,32px);font-weight:800;display:flex;align-items:center;justify-content:center;border-radius:14px;padding:12px 16px;border:3px solid transparent}
+.msg.hint{color:var(--muted);font-weight:600;font-size:18px}
+.msg.bad{background:var(--bad);color:#fff;box-shadow:var(--shadow);animation:pop .35s}
+.msg.ok{background:var(--ok);color:#fff;box-shadow:var(--shadow);animation:pop .35s}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.msg,.slot,.card{animation:none!important;transition:none!important}}
+.act{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:14px;min-height:54px}
+button{font:inherit;font-weight:800;font-size:18px;padding:13px 28px;border:0;border-radius:14px;color:#14284b;cursor:pointer;box-shadow:var(--shadow)}
+.next{background:linear-gradient(90deg,#34d98f,#2bb5f7);color:#fff}
+.redo{background:#ff4d6d;color:#fff}
+.end{text-align:center;padding:24px 8px}.end h2{font-size:clamp(28px,7vw,44px);margin:0 0 8px}.end p{font-size:22px;margin:0 0 18px}
+</style>
+<script src="../js/interaction-sounds.js?v=1" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="f" viewBox="-50 -50 100 100"><g fill="currentColor" stroke="#fff" stroke-width="3.5">
+<ellipse cy="-27" rx="15" ry="22"/><ellipse cy="-27" rx="15" ry="22" transform="rotate(60)"/><ellipse cy="-27" rx="15" ry="22" transform="rotate(120)"/><ellipse cy="-27" rx="15" ry="22" transform="rotate(180)"/><ellipse cy="-27" rx="15" ry="22" transform="rotate(240)"/><ellipse cy="-27" rx="15" ry="22" transform="rotate(300)"/></g>
+<circle r="11" fill="#fff" opacity=".85"/><circle r="5" fill="currentColor" opacity=".5"/></symbol></defs></svg>
+<svg class="fl" style="color:#9be00f;left:-40px;top:-30px;width:170px;height:170px" aria-hidden="true"><use href="#f"/></svg>
+<svg class="fl" style="color:#ff6fa5;left:90px;top:60px;width:64px;height:64px" aria-hidden="true"><use href="#f"/></svg>
+<svg class="fl" style="color:#9be00f;left:-30px;top:200px;width:110px;height:110px" aria-hidden="true"><use href="#f"/></svg>
+<svg class="fl" style="color:#4cc9f5;right:60px;bottom:-40px;width:300px;height:300px" aria-hidden="true"><use href="#f"/></svg>
+<svg class="fl" style="color:#ff6fa5;right:-30px;bottom:-30px;width:150px;height:150px" aria-hidden="true"><use href="#f"/></svg>
+<svg class="fl" style="color:#9be00f;right:-50px;bottom:170px;width:190px;height:190px" aria-hidden="true"><use href="#f"/></svg>
+<svg class="fl" style="color:#4cc9f5;right:20px;top:300px;width:90px;height:90px" aria-hidden="true"><use href="#f"/></svg>
+<svg class="fl" style="color:#ff6fa5;left:30px;bottom:30px;width:80px;height:80px" aria-hidden="true"><use href="#f"/></svg>
+<main>
+  <h1>🧮 Математика мысалдары</h1>
+  <p class="sub">Карталарды жолаққа сүйреп әкеліңіз немесе басыңыз!</p>
+  <div class="top"><span id="num"></span><span id="score"></span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div id="game">
+    <div class="box dash"><p class="lbl">Карталар:</p><div class="cards" id="cards"></div></div>
+    <div class="box">
+      <p class="lbl">Мысал:</p>
+      <div class="eq" id="eq"></div>
+      <div class="msg hint" id="msg"></div>
+      <div class="act" id="act"></div>
+    </div>
+  </div>
+</main>
+<script>
+const Q=[
+ {t:"2 + 2",a:4,w:[3,5,8]},
+ {t:"5 + 3",a:8,w:[7,9,6]},
+ {t:"9 − 4",a:5,w:[4,6,3]},
+ {t:"3 × 2",a:6,w:[5,8,9]},
+ {t:"7 + 6",a:13,w:[12,14,11]},
+ {t:"10 − 7",a:3,w:[2,4,7]},
+ {t:"4 × 4",a:16,w:[8,12,20]},
+ {t:"15 − 8",a:7,w:[6,8,9]},
+ {t:"6 + 9",a:15,w:[14,16,13]},
+ {t:"20 ÷ 4",a:5,w:[4,6,16]}
+];
+const $=id=>document.getElementById(id);
+let i=0,score=0,mistakes=0,locked=false;
+const shuffle=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
+const BAD=["Қате! Қайтадан көр.","Дұрыс емес, тағы бір рет байқап көр!","Жақындап қалдың, басқа карточканы таңда!","Ойланып көр да, қайталап жібер."];
+function setMsg(t,k){const m=$("msg");m.textContent=t;m.className="msg "+k}
+function action(label,cls,fn){const b=document.createElement("button");b.textContent=label;b.className=cls;b.onclick=fn;$("act").appendChild(b);return b}
+function render(){
+  locked=false;mistakes=0;
+  const q=Q[i];
+  $("num").textContent="Мысал "+(i+1)+" / "+Q.length;
+  $("score").textContent="⭐ Ұпай: "+score;
+  $("bar").style.width=(i/Q.length*100)+"%";
+  $("eq").innerHTML=q.t+" = <div class='slot' id='slot'></div>";
+  setMsg("Дұрыс жауап карточкасын жолаққа сүйреңіз","hint");
+  $("act").innerHTML="";
+  action("🔄 Қайталау","redo",()=>{i=0;score=0;render()});
+  const c=$("cards");c.innerHTML="";
+  shuffle([q.a,...q.w]).forEach(v=>{
+    const d=document.createElement("div");d.className="card";d.textContent=v;d.tabIndex=0;d.dataset.v=v;
+    d.addEventListener("pointerdown",e=>startDrag(e,d));
+    d.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();check(d,+v)}});
+    c.appendChild(d);
+  });
+}
+function inside(e,el){const r=el.getBoundingClientRect(),p=24;return e.clientX>r.left-p&&e.clientX<r.right+p&&e.clientY>r.top-p&&e.clientY<r.bottom+p}
+function startDrag(e,card){
+  if(locked)return;
+  e.preventDefault();
+  const r=card.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top,sx=e.clientX,sy=e.clientY;
+  let moved=false,ghost=null;
+  const slot=$("slot");
+  const move=ev=>{
+    if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){
+      moved=true;ghost=card.cloneNode(true);ghost.classList.add("drag");
+      ghost.style.width=r.width+"px";ghost.style.height=r.height+"px";
+      document.body.appendChild(ghost);card.classList.add("gone");
+    }
+    if(ghost){ghost.style.left=(ev.clientX-ox)+"px";ghost.style.top=(ev.clientY-oy)+"px";slot.classList.toggle("over",inside(ev,slot))}
+  };
+  const up=ev=>{
+    document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);
+    slot.classList.remove("over");
+    if(ghost)ghost.remove();
+    if(ev.type==="pointercancel"){card.classList.remove("gone");return}
+    if(!moved||inside(ev,slot))check(card,+card.dataset.v);
+    else card.classList.remove("gone");
+  };
+  document.addEventListener("pointermove",move);document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+}
+function check(card,v){
+  if(locked)return;
+  const slot=$("slot");
+  if(v===Q[i].a){
+    locked=true;card.classList.add("gone");
+    slot.textContent=v;slot.className="slot ok";
+    if(mistakes===0)score++;
+    window.CorexInteractionSounds?.play('success');
+    $("score").textContent="⭐ Ұпай: "+score;
+    setMsg(mistakes===0?"✅ Дұрыс! Жарайсың! 🎉":"✅ Дұрыс! Енді дұрыс таптың.","ok");
+    $("bar").style.width=((i+1)/Q.length*100)+"%";
+    const b=action(i<Q.length-1?"Келесі мысал ➜":"Нәтижені көру ➜","next",()=>{i++;i<Q.length?render():finish()});
+    b.focus();
+  }else{
+    mistakes++;
+    window.CorexInteractionSounds?.play('error');
+    card.classList.remove("gone");
+    slot.classList.remove("bad");void slot.offsetWidth;slot.classList.add("bad");
+    setMsg("❌ "+BAD[(mistakes-1)%BAD.length],"bad");
+  }
+}
+function finish(){
+  $("bar").style.width="100%";
+  $("num").textContent="Аяқталды";
+  $("game").innerHTML="<div class='box end'><h2>🏆 Тамаша жұмыс!</h2><p>Бірден дұрыс жауап: "+score+" / "+Q.length+"</p><button class='next' id='again'>🔄 Қайтадан бастау</button></div>";
+  $("again").onclick=()=>{i=0;score=0;$("game").innerHTML="<div class='box dash'><p class='lbl'>Карталар:</p><div class='cards' id='cards'></div></div><div class='box'><p class='lbl'>Мысал:</p><div class='eq' id='eq'></div><div class='msg hint' id='msg'></div><div class='act' id='act'></div></div>";render()};
+}
+render();
+</script>
+</body>
+</html>

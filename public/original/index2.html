@@ -3632,6 +3632,7 @@
       #g0TaskRepeatRhythm.screen,
       #g0TynysByOneBreath.screen,
       #g0TaskDybysAzhyratu.screen,
+      #g3TaskMathExamples.screen,
       #g0SentenceEkpin.screen { contain: none; content-visibility: visible; animation: none; }
       .screen .embed-fullscreen { position: fixed; inset: 0; z-index: 50; }
       /* The task owns its header; host profile controls must not cover replay. */
@@ -3659,6 +3660,13 @@
       <div class="embed-fullscreen">
         <iframe title="Дыбыс ажырату" allow="autoplay" style="width:100%;height:100%;border:0;"></iframe>
         <button class="btn btn-secondary" onclick="closeEmbeddedTask('g0TaskDybysAzhyratu','curriculumCatalog')"
+          style="position:fixed;bottom:20px;left:20px;z-index:1000;">⬅️ Артқа</button>
+      </div>
+    </div>
+    <div id="g3TaskMathExamples" class="screen">
+      <div class="embed-fullscreen">
+        <iframe title="Математика мысалдары" allow="autoplay" style="width:100%;height:100%;border:0;"></iframe>
+        <button class="btn btn-secondary" onclick="closeEmbeddedTask('g3TaskMathExamples','curriculumCatalog')"
           style="position:fixed;bottom:20px;left:20px;z-index:1000;">⬅️ Артқа</button>
       </div>
     </div>
@@ -6480,8 +6488,8 @@
   <script src="js/curriculum-content.js?v=6"></script>
   <script src="js/curriculum-session.js?v=4"></script>
   <script src="js/grade-menu.js?v=2"></script>
-  <script src="js/curriculum-ui.js?v=16"></script>
-  <script src="js/singer-voices.js?v=7"></script>
+  <script src="js/curriculum-ui.js?v=17"></script>
+  <script src="js/singer-voices.js?v=8"></script>
   <script src="js/voice-presence.js?v=6"></script>
   <script src="js/train-model-transport.js?v=3"></script>
   <script src="js/train-phoneme-session.js?v=19"></script>
