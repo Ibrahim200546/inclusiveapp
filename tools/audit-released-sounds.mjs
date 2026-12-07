@@ -29,6 +29,7 @@ for (const grade of [0, 1, 2, 3, 4]) {
         const row = byPath.get(item.audio);
         assert.equal(row?.gradeSound?.id, item.id, item.audio);
         return { id: item.id, kk: item.kk, ru: item.ru, path: item.audio,
+          source: row.source ?? null, sourceArchive: row.sourceArchive ?? null,
           teacherApproved: row.gradeSound.teacherApproved, rights: row.rights };
       });
       bank.push({ grade, sourceGrade, sourceTable: profile.table, category, stage,
@@ -54,8 +55,32 @@ const duplicates = [...byHash].filter(([, files]) => files.length > 1).map(([sha
   })),
 }));
 assert.ok(duplicates.length);
+const recognition = inventory.filter(row => present.has(row.path));
+function provenanceSummary(rows) {
+  const rightsLabels = new Map();
+  for (const row of rows) {
+    const label = row.rights?.trim() || 'No rights label recorded';
+    rightsLabels.set(label, (rightsLabels.get(label) || 0) + 1);
+  }
+  return {
+    paths: rows.length,
+    bytes: rows.reduce((total, row) => total + row.bytes, 0),
+    // A source note may itself say that the author is unknown.
+    pathsWithoutSourceNote: rows.filter(row => !row.source?.trim()).length,
+    rightsLabels: [...rightsLabels].map(([label, paths]) => ({ label, paths })),
+  };
+}
+const provenance = {
+  fullInventory: provenanceSummary(inventory),
+  releasedRecognition: {
+    ...provenanceSummary(recognition),
+    teacherApprovedPaths: recognition.filter(row => row.gradeSound.teacherApproved === true).length,
+  },
+  duplicateGroupsContainingReleasedRecognition: duplicates.filter(group =>
+    group.files.some(file => file.inReleasedRecognition)).length,
+};
 if (reportArg) {
-  fs.writeFileSync(reportArg.slice('--report='.length), JSON.stringify({ bank, duplicates }, null, 2) + '\n');
+  fs.writeFileSync(reportArg.slice('--report='.length), JSON.stringify({ bank, duplicates, provenance }, null, 2) + '\n');
 }
 console.log(JSON.stringify({ releasedProfiles: bank.length, grade2Profiles: bank.filter(p => p.grade === 2).length, recognitionPaths: present.size,
   duplicateGroups: duplicates.length, duplicateFiles: duplicates.reduce((n, group) => n + group.files.length, 0) }));

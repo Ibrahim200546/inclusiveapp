@@ -1,4 +1,5 @@
 import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
 
 type Item = { id: string; audio: string; kk: string; ru: string; icon: string };
@@ -117,4 +118,28 @@ it('adds exactly two different released recordings per supported junior category
     }
     for (const grade of [2, 3, 4]) expect(sounds.practiceStages(grade, category)).toEqual(sounds.stages(grade, category));
   }
+});
+
+describe('Table 13 grade-4 machine approval boundary', () => {
+  const candidate = 'combine-harvester-s0953.mp3';
+  it('keeps unapproved audition audio out of the student pack and every sound stage', () => {
+    const audition = readFileSync('docs/trello-verification/card14-audition/' + candidate);
+    expect(createHash('sha256').update(audition).digest('hex')).toBe('075d6e10f291cf066bffebb6529afbecfeb45426d4a8bdeb220345d0f04c5c0f');
+    expect(existsSync('public/original/sounds/technical/' + candidate)).toBe(false);
+    for (let grade = 0; grade < 5; grade++) {
+      for (const category of Object.keys(sounds.categories)) {
+        for (const stage of sounds.practiceStages(grade, category)) {
+          expect(sounds.profile(grade, category, stage).items.every(item => !item.audio.endsWith(candidate))).toBe(true);
+        }
+      }
+    }
+  });
+  it('does not silently pass a fourth machine by duplicating an existing vehicle recording', () => {
+    const profile = sounds.profile(4, 'technical', 'vehicles');
+    expect(profile.objectiveCodes).toEqual(['4.1.1.17']);
+    expect(profile.items.map(item => item.id).sort()).toEqual(['car', 'tractor', 'truck']);
+    expect(new Set(profile.items.map(item => item.audio)).size).toBe(3);
+    expect(sounds.choiceCount(profile)).toBe(3);
+    for (let grade = 0; grade < 4; grade++) expect(sounds.stages(grade, 'technical')).not.toContain('vehicles');
+  });
 });

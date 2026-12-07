@@ -40,6 +40,8 @@ main{display:grid;grid-template-columns:1fr;gap:20px}
 .cloud{width:56px;height:56px;border-radius:50%;background:#8fdcff;border:3px solid var(--ink);display:grid;place-items:center;font-size:28px;flex-shrink:0;animation:breathe 5s ease-in-out infinite}
 @keyframes breathe{50%{transform:scale(1.25)}}
 .breath p{margin:0;font-size:14px;font-weight:500}
+.pace{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px;font-weight:700}
+.pace select{font:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;padding:7px 10px;min-height:44px}
 .stage{padding:22px 14px 26px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='3' cy='3' r='2' fill='%23f1ecff'/%3E%3C/svg%3E")}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px}
 .top .btn{background:#7ee08a;font-size:17px}
@@ -101,6 +103,10 @@ footer{text-align:center;margin-top:24px;font-size:13px;font-weight:600;opacity:
 </section>
 
 <section class="card stage">
+  <div class="pace">
+    <label for="breathRows" id="breathRowsLabel">Жол саны</label>
+    <select id="breathRows"><option value="3">3 жол</option><option value="6" selected>6 жол</option></select>
+  </div>
   <div class="top">
     <span class="star" id="prog" role="status" aria-atomic="true">0 / 6</span>
     <button class="btn" id="goBtn">▶ Бастау / Старт</button>
@@ -134,23 +140,35 @@ document.querySelector('.breath p').textContent = t('Ыңғайлы тыныс �
 document.querySelector('footer').textContent = t('Жолдарды қарау — айтылым бағасы емес. Педагог белгісі бөлек сақталады. Әдістемелік қабылдау қажет.', 'Просмотр строк не оценивает произношение. Отметка педагога сохраняется отдельно. Требуется методическая приёмка.');
 var reviewed = saved.reviewed && typeof saved.reviewed === 'object' ? saved.reviewed : {};
 var viewed = saved.viewed && typeof saved.viewed === 'object' ? saved.viewed : {};
+// Original viewed/reviewed records represent the full six-row exercise.
+var shortReviewed = saved.shortReviewed && typeof saved.shortReviewed === 'object' ? saved.shortReviewed : {};
+var shortViewed = saved.shortViewed && typeof saved.shortViewed === 'object' ? saved.shortViewed : {};
+var rows = document.getElementById('breathRows');
+document.getElementById('breathRowsLabel').textContent = t('Жол саны', 'Количество строк');
+rows.options[0].textContent = t('3 жол', '3 строки');
+rows.options[1].textContent = t('6 жол', '6 строк');
+var levels = saved.levels === 3 ? 3 : 6;
+rows.value = String(levels);
 var teacherBtn = document.getElementById('teacherBtn');
+function activeReview(){ return levels === 3 ? shortReviewed : reviewed; }
+function activeViews(){ return levels === 3 ? shortViewed : viewed; }
 function persist(){
-  var ok = store.save('one-breath-reading', { syllable: cur, step: step, viewed: viewed, reviewed: reviewed });
+  var ok = store.save('one-breath-reading', { syllable: cur, step: step, levels: levels, viewed: viewed, reviewed: reviewed, shortViewed: shortViewed, shortReviewed: shortReviewed });
   document.getElementById('savedStatus').textContent = ok ? t('Осы құрылғыда сақталды.', 'Сохранено на этом устройстве.') : t('Сақталмады: сақтау қолжетімсіз.', 'Не сохранено: хранилище недоступно.');
   return ok;
 }
 function teacherLabel(){
-  teacherBtn.textContent = reviewed[cur] ? t('✓ Педагог белгісі бар', '✓ Отметка педагога сохранена') : t('Педагог: тыңдап тексердім', 'Педагог: прослушал и проверил');
-  teacherBtn.disabled = !!reviewed[cur] || step < LEVELS;
+  var hasReview = Object.prototype.hasOwnProperty.call(activeReview(), cur);
+  teacherBtn.textContent = hasReview ? t('✓ Педагог белгісі бар', '✓ Отметка педагога сохранена') : t('Педагог: тыңдап тексердім', 'Педагог: прослушал и проверил');
+  teacherBtn.disabled = hasReview || step < levels;
 }
 teacherBtn.onclick = function(){
-  if (step < LEVELS || reviewed[cur] || !store.current()) return;
-  reviewed[cur] = { assessment: 'teacher', at: new Date().toISOString() };
-  if (!persist()) delete reviewed[cur];
+  var marks = activeReview();
+  if (step < levels || Object.prototype.hasOwnProperty.call(marks, cur) || !store.current()) return;
+  marks[cur] = { assessment: 'teacher', at: new Date().toISOString() };
+  if (!persist()) delete marks[cur];
   teacherLabel();
 };
-var LEVELS = 6;
 var COLORS = ['#ff8fab','#ffb86b','#ffe066','#8be28b','#7fd3ff','#c4a1ff'];
 var presets = ['ТА','МА','ПА','КО','БА','КА','НА','ЗА','ЛА','РА'];
 var cur = typeof saved.syllable === 'string' && /^[А-ЯЁӘІҢҒҮҰҚӨҺA-Z]{1,3}$/.test(saved.syllable) ? saved.syllable : 'ТА';
@@ -176,10 +194,10 @@ function renderChips(){
 }
 function renderPyr(){
   pyr.innerHTML = '';
-  for (var i = 1; i <= LEVELS; i++){
+  for (var i = 1; i <= levels; i++){
     var d = document.createElement('div');
     d.className = 'lvl';
-    d.style.width = (30 + (70 / (LEVELS - 1)) * (i - 1)) + '%';
+    d.style.width = (30 + (58 / (levels - 1)) * (i - 1)) + '%';
     d.style.background = COLORS[i - 1];
     d.style.animationDelay = (i * 70) + 'ms';
     d.textContent = cur.repeat(i);
@@ -196,11 +214,11 @@ function select(s){
   cur = s; own.value = s;
   renderChips(); renderPyr(); teacherLabel(); persist();
 }
-var step = Number.isInteger(saved.step) && saved.step >= 0 && saved.step <= LEVELS ? saved.step : 0, prog = document.getElementById('prog');
+var step = Number.isInteger(saved.step) && saved.step >= 0 && saved.step <= levels ? saved.step : 0, prog = document.getElementById('prog');
 function stop(){
   step = 0;
   goBtn.textContent = t('▶ Бастау', '▶ Начать');
-  prog.textContent = '0 / ' + LEVELS;
+  prog.textContent = '0 / ' + levels;
   pyr.querySelectorAll('.lvl').forEach(function(l){
     l.classList.remove('act','dim','wait');
     l.removeAttribute('aria-current'); l.removeAttribute('aria-hidden');
@@ -213,17 +231,24 @@ function show(n){
     if (i === n - 1) l.setAttribute('aria-current', 'step'); else l.removeAttribute('aria-current');
     if (i >= n) l.setAttribute('aria-hidden', 'true'); else l.removeAttribute('aria-hidden');
   });
-  prog.textContent = n + ' / ' + LEVELS;
+  prog.textContent = n + ' / ' + levels;
 }
 goBtn.onclick = function(){
   if (!store.current()) return;
-  if (step >= LEVELS){ stop(); teacherLabel(); persist(); return; }
+  if (step >= levels){ stop(); teacherLabel(); persist(); return; }
   step++;
   show(step);
-  goBtn.textContent = step < LEVELS ? t('Келесі ➡️', 'Далее ➡️') : t('Қайта қарау', 'Посмотреть снова');
-  if (step === LEVELS) viewed[cur] = true;
+  goBtn.textContent = step < levels ? t('Келесі ➡️', 'Далее ➡️') : t('Қайта қарау', 'Посмотреть снова');
+  if (step === levels) activeViews()[cur] = true;
   teacherLabel(); persist();
 };
+rows.addEventListener('change', function(){
+  if (!store.current()) { rows.value = String(levels); return; }
+  var next = Number(rows.value);
+  if (next === levels || (next !== 3 && next !== 6)) return;
+  levels = next;
+  stop(); renderPyr(); teacherLabel(); persist();
+});
 document.getElementById('okBtn').onclick = function(){
   var v = own.value.trim().toUpperCase();
   if (!/^[А-ЯЁӘІҢҒҮҰҚӨҺA-Z]{1,3}$/.test(v)) return;
@@ -239,8 +264,8 @@ document.getElementById('rndBtn').onclick = function(){
 };
 own.value = cur;
 renderChips(); renderPyr();
-if (step) show(step); else prog.textContent = '0 / ' + LEVELS;
-goBtn.textContent = step === LEVELS ? t('Қайта қарау', 'Посмотреть снова') : step ? t('Келесі ➡️', 'Далее ➡️') : t('▶ Бастау', '▶ Начать');
+if (step) show(step); else prog.textContent = '0 / ' + levels;
+goBtn.textContent = step === levels ? t('Қайта қарау', 'Посмотреть снова') : step ? t('Келесі ➡️', 'Далее ➡️') : t('▶ Бастау', '▶ Начать');
 teacherLabel();
 </script>
 </body>

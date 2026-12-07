@@ -1297,7 +1297,9 @@
     "sha256": "7c52629e464dae8bdb0b6d6ebfd594755f427316051b0fc14a4d5dabe8eb0ee8",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=animals; stage=standard; codes=0.1.1.5",
+      "grade=0; table=5; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=animals; stage=standard; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=animals; stage=standard; codes=mapping pending"
@@ -1333,6 +1335,7 @@
     "sha256": "483744852cf469f5d9c462ee910595c90216b1242a32416bcfa28c5554c07bd0",
     "programMapping": [
       "grade=1; table=7; strand=listening; category=animals; stage=standard; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=animals; stage=standard; codes=mapping pending"
@@ -1367,7 +1370,9 @@
     "sha256": "cba6b9e8233c3a000f708573020b9d0d1b3a9c2930a07f64d39f15d591182964",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=animals; stage=standard; codes=0.1.1.5",
+      "grade=0; table=5; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=animals; stage=standard; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=animals; stage=standard; codes=mapping pending"
@@ -1402,6 +1407,8 @@
     "bytes": 77574,
     "sha256": "221cfe7155d5b17b5cc937c7d3697ed0a3e80bbe93bbc0e70344337aecfda0fc",
     "programMapping": [
+      "grade=0; table=5; strand=listening; category=animals; stage=additional; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=animals; stage=standard; codes=mapping pending"
     ],
@@ -1516,7 +1523,9 @@
     "sha256": "770cf5d948e2389d8872db76b05f775a0555e67a664c13584571b190f3b21d58",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=animals; stage=standard; codes=0.1.1.5",
+      "grade=0; table=5; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=animals; stage=standard; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=animals; stage=standard; codes=mapping pending"
@@ -1590,6 +1599,8 @@
     "bytes": 104534,
     "sha256": "4a6935e6936702620bde7d47ed9006ee44865acbacdfdc29bfcd5ee593b92bda",
     "programMapping": [
+      "grade=0; table=5; strand=listening; category=animals; stage=additional; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=animals; stage=standard; codes=mapping pending"
     ],
@@ -1629,7 +1640,9 @@
     "sha256": "f78c6aef7e1c18ebe17d8b661a1c64d5e74b6988afdf823fd0b019a30fc5d62f",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=animals; stage=standard; codes=0.1.1.5",
+      "grade=0; table=5; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=animals; stage=standard; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=animals; stage=standard; codes=mapping pending"
@@ -1761,6 +1774,8 @@
     "bytes": 73197,
     "sha256": "1108927860d8d58d41981c7ca23a3f887c9f309ddd331d53df2cc271121019f1",
     "programMapping": [
+      "grade=0; table=5; strand=listening; category=household; stage=standard; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=household; stage=standard; codes=1.1.1.5,1.1.1.8",
       "grade=2; table=9; strand=listening; category=household; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=household; stage=standard; codes=3.1.1.17",
       "grade=4; table=13; strand=listening; category=household; stage=standard; codes=mapping pending"
@@ -7286,6 +7301,8 @@
     "bytes": 268416,
     "sha256": "e02597077778433a0508d8975c686cf095a2e5104449ca00f81d76f3d6e5c22a",
     "programMapping": [
+      "grade=0; table=5; strand=listening; category=household; stage=standard; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=household; stage=standard; codes=1.1.1.5,1.1.1.8",
       "grade=2; table=9; strand=listening; category=household; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=household; stage=standard; codes=3.1.1.17",
       "grade=4; table=13; strand=listening; category=household; stage=standard; codes=mapping pending"
@@ -7459,6 +7476,8 @@
     "bytes": 61840,
     "sha256": "ec8efc8baeefff185a0f9d189b1635bd72fdd1ec71695fed0845b505f8b5365d",
     "programMapping": [
+      "grade=0; table=5; strand=listening; category=technical; stage=standard; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=technical; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=household; stage=standard; codes=mapping pending"
     ],
     "rights": "Trello attachment; rights review pending",
@@ -7614,8 +7633,8 @@
     "bytes": 42675,
     "sha256": "a80bb27d7eccc36687de5107a9252c02ffeb31402fe882e85a04757804e9dac2",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=emotion; stage=additional; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=emotion; stage=additional; codes=mapping pending"
+      "grade=0; table=5; strand=listening; category=emotion; stage=standard; codes=0.1.1.9",
+      "grade=1; table=7; strand=listening; category=emotion; stage=standard; codes=mapping pending"
     ],
     "rights": "CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/",
     "verification": "Complete audio stream decoded; educator listening approval pending",
@@ -7650,8 +7669,8 @@
     "bytes": 56782,
     "sha256": "66441c596e669533af522c3e6d0de4f2da1817c2ae24950b2280923616deb1c4",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=emotion; stage=additional; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=emotion; stage=additional; codes=mapping pending"
+      "grade=0; table=5; strand=listening; category=emotion; stage=standard; codes=0.1.1.9",
+      "grade=1; table=7; strand=listening; category=emotion; stage=standard; codes=mapping pending"
     ],
     "rights": "CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/",
     "verification": "Complete audio stream decoded; educator listening approval pending",
@@ -7786,6 +7805,8 @@
     "bytes": 352125,
     "sha256": "b8772fc0efb141ea69dc851a522e97129f6a5141ac5fc02f1884ce273515ca26",
     "programMapping": [
+      "grade=0; table=5; strand=listening; category=instruments; stage=additional; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=instruments; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=instruments; stage=start; codes=2.1.1.1",
       "grade=2; table=9; strand=listening; category=instruments; stage=extended; codes=2.1.1.18",
       "grade=3; table=11; strand=listening; category=instruments; stage=standard; codes=3.1.1.18",
@@ -7826,7 +7847,9 @@
     "sha256": "7080d869b8b2476ec440eb26ad793110b228897f228cd29819ea98961406e011",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=instruments; stage=standard; codes=0.1.1.6",
+      "grade=0; table=5; strand=listening; category=instruments; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=instruments; stage=standard; codes=1.1.1.1,1.1.1.7",
+      "grade=1; table=7; strand=listening; category=instruments; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=instruments; stage=start; codes=2.1.1.1",
       "grade=2; table=9; strand=listening; category=instruments; stage=extended; codes=2.1.1.18",
       "grade=3; table=11; strand=listening; category=instruments; stage=standard; codes=3.1.1.18",
@@ -7870,6 +7893,7 @@
     "sha256": "627a2e51355713a60e0158640f6cf492f0c7bc7faa49386c811571eb64689365",
     "programMapping": [
       "grade=1; table=7; strand=listening; category=instruments; stage=standard; codes=1.1.1.1,1.1.1.7",
+      "grade=1; table=7; strand=listening; category=instruments; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=instruments; stage=start; codes=2.1.1.1",
       "grade=2; table=9; strand=listening; category=instruments; stage=extended; codes=2.1.1.18",
       "grade=3; table=11; strand=listening; category=instruments; stage=standard; codes=3.1.1.18",
@@ -7915,7 +7939,9 @@
     "sha256": "b0cd2f2d6d2ac9c30bd01a6b18ccd0578fb281f012ddc17e68b3e881b7c5e080",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=instruments; stage=standard; codes=0.1.1.6",
+      "grade=0; table=5; strand=listening; category=instruments; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=instruments; stage=standard; codes=1.1.1.1,1.1.1.7",
+      "grade=1; table=7; strand=listening; category=instruments; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=instruments; stage=start; codes=2.1.1.1",
       "grade=2; table=9; strand=listening; category=instruments; stage=extended; codes=2.1.1.18",
       "grade=3; table=11; strand=listening; category=instruments; stage=standard; codes=3.1.1.18",
@@ -8108,6 +8134,8 @@
     "bytes": 279404,
     "sha256": "3bdc2db45be42fcee6c33f7906d5787314dfb38dd97a544f681f9b5bec73b6d6",
     "programMapping": [
+      "grade=0; table=5; strand=listening; category=instruments; stage=additional; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=instruments; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=instruments; stage=extended; codes=2.1.1.18",
       "grade=3; table=11; strand=listening; category=instruments; stage=standard; codes=3.1.1.18",
       "grade=4; table=13; strand=listening; category=instruments; stage=standard; codes=4.1.1.18"
@@ -9931,7 +9959,9 @@
     "sha256": "2a53b646d309c6f257aa7e23bf2a3d472b3405aae7edceeda9324026a27990d2",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=nature; stage=standard; codes=0.1.1.12",
+      "grade=0; table=5; strand=listening; category=nature; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=nature; stage=standard; codes=1.1.1.12",
+      "grade=1; table=7; strand=listening; category=nature; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=nature; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=nature; stage=standard; codes=3.1.1.5",
       "grade=4; table=13; strand=listening; category=nature; stage=standard; codes=mapping pending"
@@ -9966,6 +9996,8 @@
     "bytes": 58344,
     "sha256": "52edcbae8383aa1519faad6bd5e2c8b0b68635fba0524e4f2750bd61d886dc76",
     "programMapping": [
+      "grade=0; table=5; strand=listening; category=nature; stage=additional; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=nature; stage=additional; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=nature; stage=standard; codes=3.1.1.5",
       "grade=4; table=13; strand=listening; category=nature; stage=standard; codes=mapping pending"
     ],
@@ -10004,6 +10036,8 @@
     "bytes": 133999,
     "sha256": "7d00685e60f25deb0bca4193054dc4e85b2304a2b52eaf62ee828608b60e4191",
     "programMapping": [
+      "grade=0; table=5; strand=listening; category=nature; stage=additional; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=nature; stage=additional; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=nature; stage=standard; codes=3.1.1.5",
       "grade=4; table=13; strand=listening; category=nature; stage=standard; codes=mapping pending"
     ],
@@ -10043,7 +10077,9 @@
     "sha256": "8970244c835d6e43bf4dbec631d224ecd914cd020a33908a16ec768021952ecd",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=nature; stage=standard; codes=0.1.1.12",
+      "grade=0; table=5; strand=listening; category=nature; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=nature; stage=standard; codes=1.1.1.12",
+      "grade=1; table=7; strand=listening; category=nature; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=nature; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=nature; stage=standard; codes=3.1.1.5",
       "grade=4; table=13; strand=listening; category=nature; stage=standard; codes=mapping pending"
@@ -10169,7 +10205,9 @@
     "sha256": "b69f39500cc09f39d5efad0a2cb78e1600bddb7104da5c9c97d0c06e68e1df63",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=nature; stage=standard; codes=0.1.1.12",
+      "grade=0; table=5; strand=listening; category=nature; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=nature; stage=standard; codes=1.1.1.12",
+      "grade=1; table=7; strand=listening; category=nature; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=nature; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=nature; stage=standard; codes=3.1.1.5",
       "grade=4; table=13; strand=listening; category=nature; stage=standard; codes=mapping pending"
@@ -10250,7 +10288,9 @@
     "sha256": "5fcbd791c06028e8df9e2e6abd02bd9329ba4e135a37989a1f01be7f3e82c616",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=nature; stage=standard; codes=0.1.1.12",
+      "grade=0; table=5; strand=listening; category=nature; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=nature; stage=standard; codes=1.1.1.12",
+      "grade=1; table=7; strand=listening; category=nature; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=nature; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=nature; stage=standard; codes=3.1.1.5",
       "grade=4; table=13; strand=listening; category=nature; stage=standard; codes=mapping pending"
@@ -10323,6 +10363,7 @@
     "sha256": "737e589b9331d45ae85e1da695d84e2be053d63897834f1dd8434fd0e8ec27d4",
     "programMapping": [
       "grade=1; table=7; strand=listening; category=nature; stage=standard; codes=1.1.1.12",
+      "grade=1; table=7; strand=listening; category=nature; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=nature; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=nature; stage=standard; codes=3.1.1.5",
       "grade=4; table=13; strand=listening; category=nature; stage=standard; codes=mapping pending"
@@ -15908,6 +15949,8 @@
     "bytes": 186559,
     "sha256": "ea8f9c6fc0039dc77672cea801b5552e2a70b3a78a676a6af67eae06ea856d52",
     "programMapping": [
+      "grade=0; table=5; strand=listening; category=technical; stage=standard; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=technical; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=household; stage=standard; codes=mapping pending"
     ],
     "rights": "existing asset; rights review pending",
@@ -16188,6 +16231,8 @@
     "bytes": 93222,
     "sha256": "f3bfb36a03f2d07928a463a92c6e90d51d82a179eef0eeb065e9725e620169c2",
     "programMapping": [
+      "grade=0; table=5; strand=listening; category=transport; stage=standard; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=transport; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=transport; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=transport; stage=standard; codes=mapping pending"
     ],
@@ -16366,6 +16411,8 @@
     "bytes": 74648,
     "sha256": "5257568ef5c8f04aaa5954a8b8ece9e738b305eaeb978eda6754ecef401b5498",
     "programMapping": [
+      "grade=0; table=5; strand=listening; category=transport; stage=standard; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=transport; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=transport; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=transport; stage=standard; codes=mapping pending"
     ],
@@ -16589,7 +16636,9 @@
     "sha256": "51721433fd310d8271270a0d6e34a27bf935f02701e0dfdee1e37361fc3484cc",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=wild; stage=standard; codes=mapping pending",
+      "grade=0; table=5; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=wild; stage=standard; codes=1.1.1.9",
+      "grade=1; table=7; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=wild; stage=standard; codes=mapping pending"
@@ -16658,6 +16707,7 @@
     "sha256": "3b37d33c6fd04f881d891162c04611eaaa8d1e0e65745351c478755abb035420",
     "programMapping": [
       "grade=1; table=7; strand=listening; category=wild; stage=standard; codes=1.1.1.9",
+      "grade=1; table=7; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=wild; stage=standard; codes=mapping pending"
@@ -16692,7 +16742,9 @@
     "sha256": "87d025e156211085ac5c3102881e1a1ada8cb04a272040526ccea8da3c95e777",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=wild; stage=standard; codes=mapping pending",
+      "grade=0; table=5; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=wild; stage=standard; codes=1.1.1.9",
+      "grade=1; table=7; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=wild; stage=standard; codes=mapping pending"
@@ -16764,6 +16816,8 @@
     "bytes": 116673,
     "sha256": "7e8c8eaf600b2ed843df57f42e54a37c287912e4a1b02ee963e3040ea9803e1c",
     "programMapping": [
+      "grade=0; table=5; strand=listening; category=wild; stage=additional; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=wild; stage=standard; codes=mapping pending"
     ],
@@ -16802,6 +16856,8 @@
     "bytes": 19792,
     "sha256": "4ea424412abc6fcf631e71b085433707d96581d1be8245622ac4a9061dbbdc93",
     "programMapping": [
+      "grade=0; table=5; strand=listening; category=wild; stage=additional; codes=mapping pending",
+      "grade=1; table=7; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=wild; stage=standard; codes=mapping pending"
     ],
@@ -16841,7 +16897,9 @@
     "sha256": "1c7de9dcdfa35d2ad05426c7e89bfdc3505364d72cd67f27cfa47eb55da24744",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=wild; stage=standard; codes=mapping pending",
+      "grade=0; table=5; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=wild; stage=standard; codes=1.1.1.9",
+      "grade=1; table=7; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=wild; stage=standard; codes=mapping pending"
@@ -16929,7 +16987,9 @@
     "sha256": "a3185a66ffdb7123db16b5ab286c9098beb51f5f849ea0e145b409ceb6dbaa8e",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=wild; stage=standard; codes=mapping pending",
+      "grade=0; table=5; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=wild; stage=standard; codes=1.1.1.9",
+      "grade=1; table=7; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=wild; stage=standard; codes=mapping pending"

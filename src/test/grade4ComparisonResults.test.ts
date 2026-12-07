@@ -41,7 +41,7 @@ describe('Trello #15 comparison results', () => {
     expect(session.state.records[0]).toMatchObject({ step: 'operation-0', attempts: 2, assessment: 'choice' });
   });
   it('does not expose the card-specific report for other curricula', () => {
-    for (const id of ['g2-comparison', 'g4-times-2']) {
+    for (const id of ['g4-times-2', 'g4-division']) {
       expect(engine.create(lessons.find(l => l.id === id)!).comparisonResults).toBeNull();
     }
   });

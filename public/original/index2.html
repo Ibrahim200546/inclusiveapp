@@ -8,6 +8,7 @@
   <title>🎧 Сиқырлы Дыбыстар Әлемі</title>
   <link rel="stylesheet" href="index2.css?v=2033">
   <link rel="stylesheet" href="practice-settings.css?v=3">
+  <link rel="stylesheet" href="grade4-reading.css?v=1">
   <link rel="stylesheet" href="singer-voices.css?v=1">
   <link rel="stylesheet" href="alippe.css?v=2031">
   <link rel="stylesheet" href="train-model-preload.css?v=2">
@@ -4371,16 +4372,22 @@
             <h2>📚 Мәтін оқу</h2>
             <p class="instruction">Мәтінді дауыстап оқып, жазып алыңыз!</p>
 
-            <div
-              style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 20px; margin: 30px 0; color: white;">
-              <p id="readingText" style="font-size: 22px; line-height: 1.8; text-align: center;">
+            <div class="g4-reading-passage">
+              <p id="readingText" class="g4-reading-text">
                 Мен мектепке барамын. <br>
                 Мектепте достарыммен ойнаймын. <br>
                 Біз бірге оқимыз және жазамыз.
               </p>
+              <p id="g4PoemText" class="g4-reading-text" hidden data-i18n-managed="true"></p>
             </div>
 
-            <div class="learning-actions">
+            <div id="g4PoemLines" class="learning-actions" hidden data-i18n-managed="true">
+              <button type="button" id="g4PoemBack" class="btn btn-secondary" onclick="moveReadingLine(-1)">Алдыңғы жол</button>
+              <span id="g4PoemPosition" role="status"></span>
+              <button type="button" id="g4PoemNext" class="btn btn-secondary" onclick="moveReadingLine(1)">Келесі жол</button>
+            </div>
+            <div class="learning-actions g4-reading-controls">
+              <button type="button" class="btn btn-secondary" onclick="openReadingMaterial()" id="g4MaterialBtn" data-i18n-managed="true">Өлең қосу</button>
               <button type="button" class="btn btn-success" onclick="startReading()" id="readBtn">🎙️ Оқуды жазу</button>
               <button type="button" class="btn btn-secondary" onclick="stopReading(true)" id="stopReadBtn" disabled>⏹️ Тоқтату</button>
             </div>
@@ -4391,6 +4398,24 @@
               <p id="g4ReadingLiveHint">Мәтінді педагогке дауыстап оқыңыз. Бұл жол микрофонды қажет етпейді.</p>
               <button type="button" class="btn btn-secondary" id="g4ReadingOfflineHelp" onclick="explainOfflineReading()">Жазбасыз бағалау туралы</button>
             </details>
+            <dialog id="g4ReadingMaterial" class="modal-content" aria-labelledby="g4ReadingMaterialTitle" data-i18n-managed="true">
+              <form id="g4ReadingMaterialForm">
+                <h2 id="g4ReadingMaterialTitle">Өлең оқу</h2>
+                <p id="g4ReadingMaterialHint">Педагог таңдаған қысқа өлеңді енгізіңіз. Мәтін тек осы экранда қалады.</p>
+                <label id="g4ReadingPoemLabel" for="g4ReadingPoem">Өлең жолдары</label>
+                <textarea id="g4ReadingPoem" rows="5" maxlength="480" aria-describedby="g4ReadingMaterialHint"></textarea>
+                <label id="g4ReadingModeLabel" for="g4ReadingMode">Оқу тәсілі</label>
+                <select id="g4ReadingMode">
+                  <option id="g4ReadingModeLines" value="lines">Жол-жолымен</option>
+                  <option id="g4ReadingModeWhole" value="whole">Бүтін өлең</option>
+                </select>
+                <p id="g4ReadingMaterialError" role="status"></p>
+                <div class="learning-actions">
+                  <button type="submit" class="btn btn-primary" id="g4ReadingMaterialApply">Өлеңді ашу</button>
+                  <button type="button" class="btn btn-secondary" id="g4ReadingMaterialCancel" onclick="closeReadingMaterial()">Бас тарту</button>
+                </div>
+              </form>
+            </dialog>
             <div id="g4t3Feedback" class="feedback" role="status" data-i18n-managed="true"></div>
             <button class="btn btn-secondary" onclick="showScreen('grade4Menu')"
               style="margin-top: 20px;">⬅️ Артқа</button>
@@ -4986,7 +5011,7 @@
   <script src="js/kk-human-voice-map.js?v=1"></script>
   <script src="js/audio-preload-manifest.js?v=3"></script>
   <script src="scroll-header.js?v=3"></script>
-  <script src="grade234-functions.js?v=13"></script>
+  <script src="grade234-functions.js?v=14"></script>
   <script src="articulation-circles.js"></script>
   <script src="js/app-audio.js?v=9"></script>
 

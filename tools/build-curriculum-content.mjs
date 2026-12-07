@@ -87,7 +87,11 @@ for (const item of source.texts) for (const grade of item.grades || [item.grade]
       orderItems: item.sentences.map((text, index) => ({ value: String(index), label: text })), initialOrder: item.ordering.shuffledSentenceIndices.map(String),
       expectedOrder: item.ordering.correctSentenceIndices.map(String), supportText: stimulus }] });
   if (item.pictureSequence) add({ id: item.id + '-pictures', grade, table: item.table, strand: item.strand,
-    objectiveCodes: ['2.3.1.4'], category: 'comprehension', title: item.title + ' · Суреттер', card: item.card,
+    // Table 9 pp. 34–35 specifies answering questions based on 1–4 story pictures.
+    // Reordering is related practice but does not itself elicit those answers.
+    objectiveCodes: [], progressObjectiveCodes: ['2.3.1.4'], conditionalObjectiveCodes: ['2.3.1.4'],
+    sourceMappingPending: true, objectivePracticeScope: 'four-scene picture ordering; answering questions about the pictured scenes requires a separate task',
+    category: 'comprehension', title: item.title + ' · Суреттер', card: item.card,
     steps: [{ id: 'pictures', kind: 'order', prompt: 'Суреттерді оқиға ретімен орналастырыңыз.', stimulus, audio: clip(stimulus), expectedOrder: ['0', '1', '2', '3'], initialOrder: ['2', '0', '3', '1'],
       orderItems: [ { value: '0', label: 'Құстар қарлы аулада', scene: 'winter' }, { value: '1', label: 'Әкесі мен Айша жемсауыт жасады', scene: 'build' },
         { value: '2', label: 'Айша дән салды', scene: 'seed' }, { value: '3', label: 'Құстар жемсауытқа келді', scene: 'birds' } ], supportText: stimulus }] });
@@ -133,7 +137,14 @@ add({ id: 'g3-sentence-choice', grade: 3, table: 11, strand: 'speech-comprehensi
 for (const item of source.dialogues) for (const grade of item.grades || [item.grade]) {
   const stimulus = item.turns.map(turn => turn.text).join(' ');
   const wrong = item.id === 'g01-pencil' ? ['Доп', 'Кітап'] : item.id === 'g2-library' ? ['Спорт туралы кітап', 'Ғарыш туралы кітап'] : ['Жүз теңге', 'Үш жүз теңге'];
-  add({ id: item.id, grade, table: item.table || (grade === 0 ? 5 : 7), strand: 'speech-comprehension', objectiveCodes: [], category: 'comprehension', title: 'Диалог · ' + (grade < 2 ? 'Қалам' : grade === 2 ? 'Кітапхана' : 'Дүкен'), card: item.card, ...card10Mapping(grade, item.id),
+  // Table 9, p. 34: hearing and recognizing vocabulary in dialogue. The
+  // model + teacher-marked role echo does not measure independent turn-taking.
+  const grade2Library = grade === 2 && item.id === 'g2-library' ? {
+    objectiveCodes: ['2.2.1.16'],
+    progressObjectiveCodes: [],
+    objectivePracticeScope: 'recognizing familiar vocabulary from the model dialogue; role repeats are marked by a teacher, not scored as independent dialogue',
+  } : {};
+  add({ id: item.id, grade, table: item.table || (grade === 0 ? 5 : 7), strand: 'speech-comprehension', objectiveCodes: [], category: 'comprehension', title: 'Диалог · ' + (grade < 2 ? 'Қалам' : grade === 2 ? 'Кітапхана' : 'Дүкен'), card: item.card, ...card10Mapping(grade, item.id), ...grade2Library,
     steps: [choice('understand', item.question, stimulus, [item.answer, ...wrong], item.answer, { supportText: item.turns.map(t => t.speaker + ': ' + t.text).join('\n'), questionAudio: clip(item.question) }),
       ...item.turns.map((turn, i) => oral('role-' + i, turn.text, { prompt: turn.speaker + ' рөлінде айтыңыз.', speaker: turn.speaker }))] });
 }

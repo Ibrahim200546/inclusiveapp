@@ -34,6 +34,44 @@ describe('reconstructed local practice', () => {
     a.switchLearner(); expect(a.w.CorexTaskState.current()).toBe(false);
     a.close(); b.close(); c.close();
   });
+  it('keeps three-row rehearsal and its review separate from legacy full-length records', () => {
+    const a = task('bir_tinispen_oku');
+    const doc = a.w.document;
+    const rows = doc.getElementById('breathRows') as HTMLSelectElement;
+    const review = doc.getElementById('teacherBtn') as HTMLButtonElement;
+    const advance = doc.getElementById('goBtn') as HTMLButtonElement;
+    const change = (value: string) => {
+      rows.value = value;
+      rows.dispatchEvent(new a.w.Event('change', { bubbles: true }));
+    };
+    advance.click();
+    change('3');
+    expect(doc.getElementById('prog')!.textContent).toBe('0 / 3');
+    expect(doc.querySelectorAll('#pyr .lvl')).toHaveLength(3);
+    for (let i = 0; i < 3; i++) {
+      expect(review.disabled).toBe(true);
+      advance.click();
+    }
+    const store = a.w.CorexTaskState;
+    expect(store.load('one-breath-reading')).toMatchObject({
+      levels: 3, shortViewed: { 'ТА': true }, shortReviewed: {}, viewed: {}, reviewed: {},
+    });
+    expect(review.disabled).toBe(false);
+    review.click();
+    const b = task('bir_tinispen_oku', a.snapshot());
+    expect(b.w.document.getElementById('prog')!.textContent).toBe('3 / 3');
+    expect((b.w.document.getElementById('teacherBtn') as HTMLButtonElement).disabled).toBe(true);
+    change('6');
+    expect(doc.getElementById('prog')!.textContent).toBe('0 / 6');
+    for (let i = 0; i < 6; i++) advance.click();
+    expect(review.disabled).toBe(false);
+    review.click();
+    expect(store.load('one-breath-reading')).toMatchObject({
+      levels: 6, shortReviewed: { 'ТА': { assessment: 'teacher' } },
+      reviewed: { 'ТА': { assessment: 'teacher' } },
+    });
+    a.close(); b.close();
+  });
   it('allows retrying a teacher observation that could not be stored', () => {
     const a = task('bir_tinispen_oku');
     const advance = a.w.document.getElementById('goBtn') as HTMLButtonElement;
