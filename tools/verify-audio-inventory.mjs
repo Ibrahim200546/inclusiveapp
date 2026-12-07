@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { verifyAudioStream } from './audio-stream-decode.mjs';
+import { gradeSoundMappings } from './grade-sound-mappings.mjs';
 
 const base = 'public/original';
 const audit = 'docs/trello-verification';
@@ -48,22 +49,7 @@ for (const row of inventory) {
   }
 }
 
-const assignments = new Map();
-let profiles = 0;
-for (let grade = 0; grade <= 4; grade++) {
-  for (const category of Object.keys(sounds.categories)) {
-    for (const stage of sounds.stages(grade, category)) {
-      const profile = sounds.profile(grade, category, stage);
-      const codes = profile.objectiveCodes.join(',') || 'mapping pending';
-      const mapping = `grade=${grade}; table=${profile.table}; strand=listening; category=${category}; stage=${stage}; codes=${codes}`;
-      for (const item of profile.items) {
-        if (!assignments.has(item.audio)) assignments.set(item.audio, []);
-        assignments.get(item.audio).push(mapping);
-      }
-      profiles++;
-    }
-  }
-}
+const { assignments, profiles } = gradeSoundMappings(sounds);
 for (const [category, group] of Object.entries(sounds.categories)) {
   for (const [firstGrade, id, kk, ru, pictogram, audio] of group.sounds) {
     const row = byPath.get(audio);
@@ -102,11 +88,7 @@ for (const [firstGrade, id, kk, ru, pictogram, audio] of sounds.supplementalReco
   }, audio);
   assert.equal(typeof row.gradeSound.teacherApproved, 'boolean', audio);
   assert.ok(row.source && row.rights, audio);
-  const profiles = [0, 1].map(grade => sounds.profile(grade, 'emotion', 'additional'));
-  for (const profile of profiles) assert.ok(profile.items.some(item => item.audio === audio), audio);
-  const mappings = profiles.map(({ grade, table }) => `grade=${grade}; table=${table}; strand=listening; category=emotion; stage=additional; codes=mapping pending`);
-  assert.deepEqual(row.programMapping, mappings, audio);
-  assignments.set(audio, mappings);
+  assert.deepEqual(row.programMapping, assignments.get(audio), audio);
 }
 const active = inventory.filter(row => row.gradeSound);
 assert.deepEqual(new Set(active.map(row => row.path)), new Set(assignments.keys()), 'Stale grade sound assignment');

@@ -494,6 +494,68 @@ function checkStoryAnswer(answer) {
 
 // ТАПСЫРМА 3: Мәтін оқу
 let readingRecorder = null, readingRevision = 0, readingPreviewUrl = '', readingHeard = false;
+let readingMaterial = null, readingMaterialLine = 0;
+function readingElement(id) { return document.getElementById(id); }
+function openReadingMaterial() {
+  const dialog = readingElement('g4ReadingMaterial');
+  if (!readingElement('g4Task3').classList.contains('active') || readingElement('readBtn').disabled || dialog.open) return;
+  readingElement('g4ReadingPoem').value = readingMaterial?.lines.join('\n') || '';
+  readingElement('g4ReadingMode').value = readingMaterial?.mode || 'lines';
+  readingElement('g4ReadingMaterialError').textContent = '';
+  dialog.showModal();
+  readingElement('g4ReadingPoem').focus();
+}
+function closeReadingMaterial() {
+  const dialog = readingElement('g4ReadingMaterial');
+  if (dialog.open) dialog.close();
+  readingElement('g4ReadingPoem').value = '';
+}
+function applyReadingMaterial(event) {
+  event.preventDefault();
+  if (!readingElement('g4ReadingMaterial').open || !readingElement('g4Task3').classList.contains('active')
+    || readingElement('readBtn').disabled) return;
+  const mode = readingElement('g4ReadingMode').value;
+  const lines = readingElement('g4ReadingPoem').value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  if (lines.length < 2 || lines.length > 8 || lines.some(line => line.length > 60) || !['whole', 'lines'].includes(mode)) {
+    readingElement('g4ReadingMaterialError').textContent = readingText(
+      '2–8 жол енгізіңіз. Бір жолда 60 таңбадан аспасын.', 'Введите 2–8 строк, не более 60 символов в строке.');
+    return;
+  }
+  stopReading();
+  readingMaterial = { lines, mode };
+  readingMaterialLine = 0;
+  closeReadingMaterial();
+  updateReadingMaterial();
+  readingElement('readBtn').focus();
+}
+function updateReadingMaterial() {
+  const text = readingElement('g4PoemText');
+  const lineMode = readingMaterial?.mode === 'lines';
+  readingElement('readingText').hidden = Boolean(readingMaterial);
+  text.hidden = !readingMaterial;
+  text.textContent = readingMaterial ? (lineMode ? readingMaterial.lines[readingMaterialLine] : readingMaterial.lines.join('\n')) : '';
+  readingElement('g4PoemLines').hidden = !lineMode;
+  readingElement('g4PoemPosition').textContent = lineMode ? (readingMaterialLine + 1) + ' / ' + readingMaterial.lines.length : '';
+  readingElement('g4PoemBack').disabled = !lineMode || readingMaterialLine === 0 || readingElement('readBtn').disabled;
+  readingElement('g4PoemNext').disabled = !lineMode || readingMaterialLine === readingMaterial.lines.length - 1 || readingElement('readBtn').disabled;
+}
+function moveReadingLine(delta) {
+  if (!readingElement('g4Task3').classList.contains('active') || readingElement('readBtn').disabled
+    || readingMaterial?.mode !== 'lines' || ![-1, 1].includes(delta)) return;
+  const next = readingMaterialLine + delta;
+  if (next < 0 || next >= readingMaterial.lines.length) return;
+  stopReading();
+  readingMaterialLine = next;
+  updateReadingMaterial();
+}
+function resetReadingMaterial() {
+  if (readingMaterial || readingElement('g4ReadingMaterial').open) {
+    closeReadingMaterial();
+    readingMaterial = null;
+    readingMaterialLine = 0;
+    updateReadingMaterial();
+  }
+}
 
 function readingText(kk, ru) {
   return window.getProfileLang?.() === 'ru' ? ru : kk;
@@ -515,6 +577,8 @@ async function startReading() {
   const revision = readingRevision, feedback = document.getElementById('g4t3Feedback');
   document.getElementById('g4ReadingOfflineHelp').disabled = true;
   start.disabled = true;
+  readingElement('g4MaterialBtn').disabled = true;
+  updateReadingMaterial();
   let stream;
   try {
     if (!window.MediaRecorder) throw new Error('Recording unavailable');
@@ -533,6 +597,8 @@ async function startReading() {
       stream.getTracks().forEach(track => track.stop());
       if (revision !== readingRevision || !screen.classList.contains('active')) return;
       readingRecorder = null; start.disabled = false;
+      readingElement('g4MaterialBtn').disabled = false;
+      updateReadingMaterial();
       document.getElementById('g4ReadingOfflineHelp').disabled = false;
       document.getElementById('stopReadBtn').disabled = true;
       if (!chunks.length) {
@@ -575,6 +641,8 @@ function stopReading(keepSample = false) {
   }
   clearReadingSample();
   document.getElementById('readBtn').disabled = false;
+  readingElement('g4MaterialBtn').disabled = false;
+  updateReadingMaterial();
   document.getElementById('stopReadBtn').disabled = true;
   document.getElementById('g4ReadingLive').open = false;
   document.getElementById('g4ReadingOfflineHelp').disabled = false;
@@ -591,7 +659,27 @@ function explainOfflineReading() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const screen = readingElement('g4Task3');
+  if (!screen) return;
+  readingElement('g4ReadingMaterialForm').addEventListener('submit', applyReadingMaterial);
+  readingElement('g4ReadingMaterial').addEventListener('close', () => { readingElement('g4ReadingPoem').value = ''; });
+  new MutationObserver(() => {
+    if (!screen.classList.contains('active')) resetReadingMaterial();
+  }).observe(screen, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('pagehide', resetReadingMaterial);
   const labels = [
+    ['g4MaterialBtn', 'Өлең қосу', 'Добавить стихотворение'],
+    ['g4PoemBack', 'Алдыңғы жол', 'Предыдущая строка'],
+    ['g4PoemNext', 'Келесі жол', 'Следующая строка'],
+    ['g4ReadingMaterialTitle', 'Өлең оқу', 'Чтение стихотворения'],
+    ['g4ReadingMaterialHint', 'Педагог таңдаған қысқа өлеңді енгізіңіз. Мәтін тек осы экранда қалады.',
+      'Введите короткое стихотворение, выбранное педагогом. Текст останется только на этом экране.'],
+    ['g4ReadingPoemLabel', 'Өлең жолдары', 'Строки стихотворения'],
+    ['g4ReadingModeLabel', 'Оқу тәсілі', 'Режим чтения'],
+    ['g4ReadingModeLines', 'Жол-жолымен', 'По строкам'],
+    ['g4ReadingModeWhole', 'Бүтін өлең', 'Целиком'],
+    ['g4ReadingMaterialApply', 'Өлеңді ашу', 'Открыть стихотворение'],
+    ['g4ReadingMaterialCancel', 'Бас тарту', 'Отмена'],
     ['g4ReadingLiveSummary', 'Микрофонсыз оқу', 'Чтение без микрофона'],
     ['g4ReadingLiveHint', 'Мәтінді педагогке дауыстап оқыңыз. Бұл жол микрофонды қажет етпейді.',
       'Прочитайте текст вслух педагогу. Для этого микрофон не нужен.'],
@@ -2144,7 +2232,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // A decodable file can be silent. Look for a varying waveform in at least
   // one channel; a constant DC offset is not a playable sample of speech.
   // This is a technical check only, not validation of a speaker or recording.
-  function hasDialogueSignal(audio) {
+  function hasRecordedSignal(audio) {
     for (let channel = 0; channel < audio.numberOfChannels; channel++) {
       const samples = audio.getChannelData(channel);
       let low = Infinity, high = -Infinity;
@@ -2199,9 +2287,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const screen = root.closest('.screen'), grade = Number(root.dataset.speechListening);
     const mode = root.dataset.mode || (grade === 4 ? 'dialog' : 'intonation');
     const isDialog = mode === 'dialog', activity = activities[mode], choices = activity.choices;
+    const isIntonation = grade === 3 && mode === 'intonation';
     for (const choice of choices) if (choice.seconds) choice.src = toneFile(choice);
     const strings = [], samples = new Map();
     let session, player, playbackTimeout, ready = false, notice, validator;
+    let sourceRevision = 0;
 
     function element(tag, parent, labels, className) {
       const node = document.createElement(tag);
@@ -2216,21 +2306,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     element('h2', root, activity.title);
     element('p', root, activity.prompt);
-    if (isDialog) {
+    if (isDialog || isIntonation) {
       const setup = element('details', root);
-      setup.open = true;
+      setup.open = isDialog;
+      if (isIntonation) setup.dataset.intonationSetup = '';
       element('summary', setup, ['Педагогке: үлгілерді таңдау', 'Педагогу. Выбрать образцы']);
-      element('p', setup, ['Үш бөлек аудиожазбаны таңдаңыз: бала, ересек және олардың диалогі. Әр үлгі 30 секундқа дейін. Жазбалар осы бетте ғана қолданылады.',
-        'Выберите три отдельные аудиозаписи длиной до 30 секунд. В первой говорит ребёнок, во второй взрослый, в третьей звучит их диалог. Файлы используются только на этой странице.']);
+      element('p', setup, isDialog
+        ? ['Үш бөлек аудиожазбаны таңдаңыз: бала, ересек және олардың диалогі. Әр үлгі 30 секундқа дейін. Жазбалар осы бетте ғана қолданылады.',
+          'Выберите три отдельные аудиозаписи длиной до 30 секунд. В первой говорит ребёнок, во второй взрослый, в третьей звучит их диалог. Файлы используются только на этой странице.']
+        : ['Мүмкін болса, бір сөйлемді үш түрлі интонациямен жазыңыз. Үш жазба да таңдалғанда ғана жаңа жинақ қолданылады. Әр жазба 30 секундқа дейін. Файлдар ешқайда жіберілмейді.',
+          'По возможности запишите одно предложение с тремя разными интонациями. Новый набор применяется только после выбора всех трёх записей. Каждая запись до 30 секунд. Файлы никуда не отправляются.']);
       for (const choice of choices) {
         const row = element('p', setup), label = element('label', row);
         element('span', label, choice.labels);
         const input = element('input', label);
-        input.type = 'file'; input.accept = 'audio/*'; input.dataset.speaker = choice.id;
+        input.type = 'file'; input.accept = 'audio/*';
+        if (isDialog) input.dataset.speaker = choice.id;
+        else input.dataset.intonationSample = choice.id;
         input.style.cssText = 'display:block;max-width:100%;min-height:44px;';
         let revision = 0;
         input.addEventListener('change', async () => {
-          const token = ++revision;
+          const token = ++revision, batch = sourceRevision;
           const old = samples.get(choice.id);
           samples.delete(choice.id);
           reset();
@@ -2244,20 +2340,40 @@ document.addEventListener('DOMContentLoaded', () => {
             const fingerprint = Array.from(new Uint8Array(digest)).join('-');
             validator ||= new (window.AudioContext || window.webkitAudioContext)();
             const decoded = await validator.decodeAudioData(buffer);
-            if (revision !== token) return;
+            if (revision !== token || batch !== sourceRevision) return;
             if (!decoded.length || !(decoded.duration > 0 && decoded.duration <= 30)) throw new Error('duration');
-            if (!hasDialogueSignal(decoded)) throw new Error('silence');
+            if (!hasRecordedSignal(decoded)) throw new Error('silence');
             if ([...samples.values()].some(sample => sample.fingerprint === fingerprint)) throw new Error('duplicate');
             samples.set(choice.id, { src: URL.createObjectURL(file), fingerprint });
             reset();
-            if (samples.size === choices.length) setup.open = false;
+            if (samples.size === choices.length) {
+              setup.open = false;
+              if (isIntonation) setNotice(['Педагогтің үш жазбасы дайын. Алдымен тыңда.', 'Три записи педагога готовы. Сначала послушай.']);
+            } else if (isIntonation) {
+              const count = samples.size + '/' + choices.length;
+              setNotice([count + ' жазба қабылданды. Қалған жазбаларды таңдаңыз.', 'Принято записей: ' + count + '. Выберите оставшиеся записи.']);
+            }
           } catch (error) {
-            if (revision !== token) return;
+            if (revision !== token || batch !== sourceRevision) return;
             input.value = '';
             setNotice(error.message === 'duplicate' ? ['Осы файл таңдалған. Басқа жазбаны таңдаңыз.', 'Этот файл уже выбран. Нужна другая запись.']
               : error.message === 'silence' ? ['Жазбада дыбыс жоқ. Басқа жазбаны таңдаңыз.', 'В записи нет звука. Выберите другую запись.']
               : ['Файл ашылмады. 30 секундтан аспайтын аудиожазбаны таңдаңыз.', 'Не удалось принять файл. Выберите аудиозапись длиной до 30 секунд.']);
           }
+        });
+      }
+      if (isIntonation) {
+        const useDefault = element('button', setup, ['Бастапқы жазбаларға оралу', 'Вернуть исходные записи'], 'btn btn-secondary');
+        useDefault.dataset.intonationDefault = '';
+        useDefault.addEventListener('click', () => {
+          ++sourceRevision;
+          for (const input of setup.querySelectorAll('input[type=file]')) input.value = '';
+          const retired = [...samples.values()];
+          samples.clear(); reset();
+          for (const sample of retired) URL.revokeObjectURL(sample.src);
+          setNotice(['Бастапқы жазбалар таңдалды.', 'Выбраны исходные записи.']);
+          setup.open = false;
+          listen.focus();
         });
       }
     }
@@ -2285,8 +2401,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (grade === 2) window.CorexGrades?.recordListening(mode === 'claps' ? '2.1.1.19' : '2.1.1.4:' + mode, progress, { grade: 2, program: 'legacy-grade-two' });
         // Table 12 phonetics shares objective numbers with Table 11 listening.
         // Persist a full round only, so re-entry cannot replace it with a partial record.
-        if (grade === 3 && mode === 'intonation' && results.length === total) {
-          window.CorexGrades?.recordListening('3.1.1.2', progress, { grade: 3, table: 12 });
+        if (isIntonation && results.length === total) {
+          const objective = samples.size === choices.length ? '3.1.1.2:teacher' : '3.1.1.2';
+          window.CorexGrades?.recordListening(objective, progress, { grade: 3, table: 12 });
         }
         window.showReward?.(advanceRound);
       });
@@ -2330,8 +2447,11 @@ document.addEventListener('DOMContentLoaded', () => {
         : ['Педагог үш үлгіні таңдаған соң бастауға болады.', 'Можно начать, когда педагог выберет три образца.']);
     }
     function reset() {
-      session = isDialog && samples.size !== choices.length ? null :
-        window.CorexLearning.create(choices.map(choice => ({ id: choice.id, answer: choice.id, src: choice.src || samples.get(choice.id).src })));
+      const useTeacherSamples = (isIntonation || isDialog) && samples.size === choices.length;
+      session = isDialog && !useTeacherSamples ? null :
+        window.CorexLearning.create(choices.map(choice => ({
+          id: choice.id, answer: choice.id, src: useTeacherSamples ? samples.get(choice.id).src : choice.src,
+        })));
       prepareRound();
     }
     listen.addEventListener('click', () => {
@@ -2388,6 +2508,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('pagehide', event => {
       stop();
       if (!event.persisted) {
+        ++sourceRevision;
         for (const sample of samples.values()) URL.revokeObjectURL(sample.src);
         for (const choice of choices) if (choice.seconds) URL.revokeObjectURL(choice.src);
         validator?.close().catch(() => {});

@@ -67,3 +67,67 @@ test('junior breathing menu shows only the paced contiguous rows and keeps teach
   await page.locator('#g0TynysByOneBreath button').click();
   await expect(page.locator('#curriculumCatalog')).toHaveClass(/active/);
 });
+
+test('breathing can use a shorter preset without carrying a teacher mark to another length', async ({ page }, info) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.addInitScript(() => localStorage.setItem('profileLang', 'kk'));
+  await page.goto('/original/index2.html');
+  const menu = await openGrade(page, 0);
+  await openModule(page, menu, 'breathing');
+  await page.locator('#curriculum-lessons [data-activity]').click();
+  const frame = page.frameLocator('#g0TynysByOneBreath iframe');
+  const rows = frame.getByLabel('Жол саны');
+  const review = frame.locator('#teacherBtn');
+  await rows.selectOption('3');
+  await expect(frame.locator('#prog')).toHaveText('0 / 3');
+  for (const row of ['ТА', 'ТАТА', 'ТАТАТА']) {
+    await expect(review).toBeDisabled();
+    await frame.locator('#goBtn').click();
+    await expect(frame.locator('[aria-current="step"]')).toHaveText(row);
+  }
+  await expect(review).toBeEnabled();
+  expect(await frame.locator('html').evaluate(root => root.scrollWidth)).toBeLessThanOrEqual(361);
+  await page.screenshot({ path: info.outputPath('junior-breathing-three-rows.png') });
+  await review.click();
+  await expect(review).toBeDisabled();
+  await rows.selectOption('6');
+  await expect(frame.locator('#prog')).toHaveText('0 / 6');
+  for (let i = 0; i < 6; i++) await frame.locator('#goBtn').click();
+  await expect(review).toBeEnabled();
+});
+
+test('materials opens breathing directly and retains the legacy six-row teacher timestamp', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  const legacyMark = { assessment: 'teacher', at: '2026-11-01T06:15:00.000Z' };
+  const key = 'eduCorex.task.v1:' + JSON.stringify(['guest', '0-1', 'one-breath-reading']);
+  await page.addInitScript(() => {
+    localStorage.setItem('locale', 'ru');
+    localStorage.setItem('profileLang', 'ru');
+  });
+  await page.goto('/materials');
+  await page.evaluate(({ key, legacyMark }) => localStorage.setItem(key, JSON.stringify({
+    syllable: 'ТА', step: 6, viewed: { 'ТА': true }, reviewed: { 'ТА': legacyMark },
+  })), { key, legacyMark });
+  await page.getByRole('link', { name: 'Чтение на одном выдохе', exact: true }).click();
+  await expect(page).toHaveURL(/\/original\/tasks\/bir_tinispen_oku\.html$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
+  const rows = page.getByLabel('Количество строк');
+  const review = page.locator('#teacherBtn');
+  await expect(rows).toHaveValue('6');
+  await expect(page.locator('#prog')).toHaveText('6 / 6');
+  await expect(review).toBeDisabled();
+  await rows.selectOption('3');
+  for (let i = 0; i < 3; i++) await page.locator('#goBtn').click();
+  await expect(review).toBeEnabled();
+  await review.click();
+  await rows.selectOption('6');
+  await expect(page.locator('#prog')).toHaveText('0 / 6');
+  await expect(review).toHaveText('✓ Отметка педагога сохранена');
+  await page.reload();
+  await expect(rows).toHaveValue('6');
+  await expect(review).toBeDisabled();
+  const state = await page.evaluate(key => JSON.parse(localStorage.getItem(key) || '{}'), key);
+  expect(state.reviewed).toEqual({ 'ТА': legacyMark });
+  expect(state.shortReviewed['ТА']).toMatchObject({ assessment: 'teacher' });
+  expect(state.shortReviewed['ТА'].at).not.toBe(legacyMark.at);
+});

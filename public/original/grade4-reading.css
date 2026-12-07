@@ -1,0 +1,31 @@
+/* A short teacher-supplied poem may need vertical room on a small screen. */
+#g4Task3 .task-content-wrapper { display: block !important; overflow-y: auto; min-width: 0; }
+#g4Task3 .task-box { margin-inline: auto; }
+#g4Task3 .g4-reading-text { font-size: clamp(1rem, 5vw, 1.375rem); line-height: 1.5; text-align: center; overflow-wrap: anywhere; max-height: min(30vh, 12em); overflow-y: auto; }
+#g4PoemLines[hidden], #g4Task3 .g4-reading-text[hidden] { display: none !important; }
+#g4PoemLines { align-items: center; justify-content: center; flex-wrap: wrap; }
+#g4ReadingMaterial { width: min(460px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; }
+#g4ReadingMaterial form { display: grid; gap: 0.5rem; text-align: start; }
+#g4ReadingMaterial h2, #g4ReadingMaterial p { margin: 0; }
+#g4ReadingMaterial textarea, #g4ReadingMaterial select {
+  width: 100%; min-width: 0; padding: 0.5rem; font: inherit;
+  color: FieldText; background: Field; border: 1px solid currentColor;
+}
+#g4ReadingMaterial textarea { resize: vertical; }
+#g4ReadingMaterial #g4ReadingMaterialError:empty { display: none; }
+#g4ReadingMaterial :focus-visible, #g4PoemLines :focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
+}
+#g4PoemText { white-space: pre-line; }
+#g4Task3 .g4-reading-passage {
+  background: #f7f5ff; color: #231745; border: 1px solid #aba0cf;
+  border-radius: 14px; padding: 0.65rem; margin: 0.5rem auto;
+}
+#g4Task3 .g4-reading-passage .g4-reading-text { color: #231745; text-shadow: none; margin: 0; }
+#g4Task3 .g4-reading-controls { display: flex; flex-flow: row wrap; justify-content: center; gap: 0.35rem; }
+@media (max-width: 620px) {
+  #g4Task3 .task-box { padding-bottom: 82px; }
+  #g4Task3 .g4-reading-controls .btn, #g4PoemLines .btn {
+    width: fit-content; min-height: 44px; margin: 0; padding: 0.35rem 0.55rem;
+  }
+}
