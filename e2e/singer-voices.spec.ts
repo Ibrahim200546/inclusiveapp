@@ -79,8 +79,7 @@ test('grade 3 singer voices: local approved files, sound failure, replay, choice
     await exercise.getByLabel('Дыбыс файлы ' + (i + 1)).setInputFiles(fixture(200 + 100 * i));
   }
   await setup.click();
-  await expect(exercise.getByRole('heading', { name: 'Дауыстармен танысу' })).toBeVisible();
-  await exercise.getByRole('button', { name: 'Тапсырманы бастау' }).click();
+  await expect(exercise.getByRole('heading', { name: /Кім ән айтты\? · 1 \/ 3/ })).toBeVisible();
   const listen = exercise.getByRole('button', { name: '🔊 Тыңдау / қайталау' });
   await expectOrbit(exercise);
   const reward = page.locator('#rewardModal');
@@ -123,7 +122,8 @@ test('grade 3 singer voices: local approved files, sound failure, replay, choice
   await exercise.getByRole('button', { name: '← Артқа' }).click();
   await expect(page.locator('#curriculumCatalog.active')).toBeVisible();
   await (await findRadialEntry(page, 'data-activity', 'g3SingerVoices')).click();
-  await expect(exercise.getByRole('button', { name: 'Тапсырманы бастау' })).toBeVisible();
+  await expect(exercise.getByRole('heading', { name: /Кім ән айтты\? · 1 \/ 3/ })).toBeVisible();
+  await expect(exercise.getByRole('heading', { name: 'Дауыстармен танысу' })).toHaveCount(0);
   await exercise.getByRole('button', { name: 'Педагогке: өз жазбаларын таңдау' }).click();
   await expect(exercise.getByLabel('Әншінің есімі 1')).toHaveValue('');
 });
@@ -143,9 +143,9 @@ test('built-in singer voices play from the same origin and complete all three qu
   await openModule(page, 'grade3Menu', 'listening');
   await (await findRadialEntry(page, 'data-activity', 'g3SingerVoices')).click();
   const exercise = page.locator('#g3SingerVoices.active');
-  await expect(exercise.getByRole('heading', { name: 'Знакомство с голосами' })).toBeVisible();
+  await expect(exercise.getByRole('heading', { name: /Кто пел\? · 1 \/ 3/ })).toBeVisible();
+  await expect(exercise.getByRole('heading', { name: 'Знакомство с голосами' })).toHaveCount(0);
   await expect(exercise.locator('input[type=file]').first()).toBeHidden();
-  await exercise.getByRole('button', { name: 'Начать задание', exact: true }).click();
   await expectOrbit(exercise);
   const reward = page.locator('#rewardModal');
   for (const [index, name] of ['Кайрат Нуртас', 'Димаш Кудайберген', 'Роза Рымбаева'].entries()) {
