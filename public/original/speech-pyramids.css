@@ -1,0 +1,44 @@
+#speechPyramids {
+  box-sizing:border-box;
+  padding:clamp(12px,3vw,32px);
+  color:#183153;
+}
+#speechPyramids .sentence-pyramid-panel {
+  width:min(100%, 660px);
+  min-width:0;
+  margin-inline:auto;
+  padding-inline:clamp(4px,2vw,18px);
+  text-align:center;
+  box-sizing:border-box;
+}
+.sentence-pyramid-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+#speechPyramids .sentence-pyramid-actions .btn { min-height:44px; margin:0; padding:8px 12px; }
+#speechPyramids .sentence-pyramid-panel h2 { margin:8px auto 2px; font-size:clamp(22px,4vw,34px); }
+#speechPyramids .sentence-pyramid-panel p { margin:4px 0; line-height:1.4; }
+#speechPyramids .sentence-pyramid-orbit.radial-menu-container {
+  box-sizing:border-box; width:min(100%,320px) !important; height:auto !important;
+  aspect-ratio:1; margin:8px auto !important;
+}
+#speechPyramids .sentence-pyramid-orbit > button.radial-item {
+  width:25cqw !important; height:25cqw !important; padding:2px !important; overflow-wrap:normal;
+}
+#speechPyramids .sentence-pyramid-orbit > .radial-center-btn { padding:4px !important; }
+#speechPyramids .sentence-pyramid-orbit > .radial-center-btn:disabled { opacity:.7; }
+.sentence-pyramid-status { min-height:1.4em; color:inherit; }
+.sentence-pyramid-rows { display:grid; justify-items:center; gap:5px; margin:8px 0 12px; padding:0; list-style:none; }
+.sentence-pyramid-rows > li { max-width:100%; }
+#speechPyramids .sentence-pyramid-row {
+  display:flex; flex-wrap:wrap; justify-content:center; gap:4px; min-height:44px;
+  margin:0; padding:6px 10px; border:2px solid #6675cf; border-radius:12px;
+  color:inherit; background:#f3f5ff; font:inherit; font-weight:600; cursor:pointer;
+}
+#speechPyramids .sentence-pyramid-row.is-speaking { box-shadow:0 0 0 3px #6575cd5c; }
+#speechPyramids button:focus-visible { outline:3px solid #426ad9; outline-offset:2px; }
+#speechPyramids mark { padding:0 3px; border-radius:4px; background:#ffde83; color:#252a45; font-weight:700; }
+body.theme-dark #speechPyramids { color:#eef4ff; }
+body.theme-dark #speechPyramids .sentence-pyramid-row { background:#202c4c; }
+@media(max-width:600px) {
+  #speechPyramids { padding:8px 70px 18px 6px; }
+  #speechPyramids .sentence-pyramid-panel { padding-inline:0; }
+  #speechPyramids .sentence-pyramid-orbit > .radial-center-btn { font-size:13px !important; }
+}
