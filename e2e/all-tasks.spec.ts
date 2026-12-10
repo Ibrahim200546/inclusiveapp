@@ -19,6 +19,8 @@ for (const locale of ['kk','ru']) test(`modules are on the class panel and prese
         .filter((x:any)=>!(g===0&&(x.id==='one-breath'||(x.grade===1&&x.id==='voice-strength'))))
         .map((x:any)=>g===0&&x.id==='voice-strength'?'dybys-azhyratu':g===0&&x.grade===1&&lessons.some((y:any)=>y.grade===0&&y.id===x.id)?x.id+'-variant-1':x.id);
     },grade);
+    if (grade === 0) expected.push('speech-pyramids');
+    if (grade === 2) expected.push('g2-punctuation');
     const found:string[]=[];
     for(const module of ['math','listening','breathing','phonetics','speech','comprehension','sentence','spatial']){
       await page.evaluate(({grade,module})=>(window as any).CorexCurriculumUI.open(grade,'grade'+(grade<2?0:grade)+'Menu',module),{grade,module});
@@ -42,7 +44,7 @@ for (const locale of ['kk','ru']) test(`modules are on the class panel and prese
 for (const [locale, viewport] of [
   ['kk', { width: 390, height: 844 }],
   ['ru', { width: 1440, height: 900 }]
-] as const) test(`grade 2 exposes exactly the shared junior program in ${locale}`, async ({ page }) => {
+] as const) test(`grade 2 preserves the shared junior program plus its separate speech exercise in ${locale}`, async ({ page }) => {
   test.setTimeout(120_000);
   await page.setViewportSize(viewport);
   await page.addInitScript(lang => {
@@ -79,7 +81,12 @@ for (const [locale, viewport] of [
     return catalog;
   }
   const junior = await collect(0), grade2 = await collect(2);
-  expect(grade2).toEqual(junior);
+  expect(junior.speech).toContain('speech-pyramids');
+  expect(junior.speech).not.toContain('g2-punctuation');
+  expect(grade2).toEqual({
+    ...junior,
+    speech: [...junior.speech.filter(id => id !== 'speech-pyramids'), 'g2-punctuation'].sort(),
+  });
   const ids = Object.values(grade2).flat();
   // g2VerbModule is a shared 0–1 activity despite its historical name.
   for (const archived of [

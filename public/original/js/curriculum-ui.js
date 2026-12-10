@@ -357,7 +357,14 @@
     return 'speech';
   }
   function lessonsForGrade(value) {
-    if (value === 2) return lessonsForGrade(programGrade(value)).map(gradeTwoCopy);
+    if (value === 2) return [
+      ...lessonsForGrade(programGrade(value)).map(gradeTwoCopy),
+      { id: 'g2-punctuation', grade: 2, category: 'speech', icon: '❓', title: tr('Тыныс белгілерін тап!', 'Найди знак препинания!'),
+        open: () => window.CorexGrade2Punctuation.open(() => {
+          window.showScreen('curriculumCatalog'); renderCatalog(); top();
+          grid.querySelector('[data-lesson="g2-punctuation"]')?.focus({ preventScroll: true });
+        }) },
+    ];
     return content.lessons.filter(item => value < 2 ? item.grade < 2 : item.grade === value)
       .filter(item => !(value < 2 && item.id === 'one-breath'))
       .map(item => item.grade === 1 && content.lessons.some(other => other.grade === 0 && other.id === item.id)
@@ -366,6 +373,16 @@
       // 1-деңгей (grades 0–1): «Дыбыс ажырату» standalone lesson replaces «Дауыс күші».
       .map(item => value < 2 && item.id === 'voice-strength' ? { id: 'dybys-azhyratu', grade: value, category: 'speech', title: 'Дыбыс ажырату', icon: '🎧',
         embed: { screen: 'g0TaskDybysAzhyratu', src: 'tasks/dybys_azhyratu.html?v=2' } } : item);
+  }
+  function visibleLessons(value) {
+    const lessons = lessonsForGrade(value);
+    // Card #46 has no grade in its source. Keep the provisional 0–1
+    // placement separate from the reused 2nd-grade program.
+    if (value < 2) lessons.push({
+      id: 'speech-pyramids', grade: value, category: 'speech', icon: '🧩',
+      title: tr('Сөйлем құрау', 'Составляем предложения'), custom: true
+    });
+    return lessons;
   }
   function topicPath(item) {
     const id = item.id, title = item.title.split(' · ')[0];
@@ -401,6 +418,8 @@
       return [kind, [title.split(' · ')[0],title.split(' · ')[0],title.split(' · ')[0],lessonIcon(item)]];
     }
     if (category === 'speech') {
+      if (id === 'g2-punctuation') return [['punctuation','Тыныс белгілері','Знаки препинания','❓']];
+      if (id === 'speech-pyramids') return [['speech-pyramids','Сөйлемдер','Предложения','🧩']];
       if (/Frog|g0Task2|DShak/.test(id)) return [['games','Дауыс ойындары','Игры с голосом','🎲']];
       if (/stress|g3Task[35]|syntagm/.test(id)) return [['words','Сөздер мен екпін','Слова и ударение','🗣️']];
       return [['voice','Дауыс пен интонация','Голос и интонация','🎤']];
@@ -430,7 +449,7 @@
     const activities = activityIndex().map(item => ({ ...item, title: item.id === 'g0Task2' ? tr('Пойыз', 'Поезд') : item.id === 'g3SingerVoices' ? tr('Әншілердің дауысы', 'Голоса певцов') : isJuniorVoiceReading(item)
       ? tr('Буындап оқу (Дауыс)', 'Чтение по слогам (Голос)')
       : window.translateProfileText?.(item.title, language) || item.title }));
-    const available = [...lessonsForGrade(grade), ...activities];
+    const available = [...visibleLessons(grade), ...activities];
     tabs.replaceChildren(); grid.replaceChildren(); catalogLegend.replaceChildren();
     catalogSearch.hidden = true; catalogCount.hidden = true;
     grid.removeAttribute('aria-labelledby'); grid.setAttribute('role', 'group');
@@ -454,8 +473,15 @@
     } else for (const item of branch.leaves) {
       const card = button('', () => {
         if (item.source) { stop(); active = false; legacyReturn = null; window.showScreen(item.sourceScreen); if (item.originalAction) item.originalAction.call(item.source, new MouseEvent('click')); else if (window.CorexInteractionSounds?.forwardClick) window.CorexInteractionSounds.forwardClick(item.source); else item.source.click(); legacyReturn = item.sourceScreen; }
+        else if (item.open) { stop(); active = false; item.open(); }
         else if (item.embed) { stop(); active = false; window.openEmbeddedTask(item.embed.screen, item.embed.src); }
-        else openLesson(item);
+        else if (item.custom) {
+          stop(); active = false;
+          window.CorexSpeechPyramids.open(() => {
+            window.showScreen('curriculumCatalog'); renderCatalog(); top();
+            grid.querySelector('[data-lesson="speech-pyramids"]')?.focus({ preventScroll: true });
+          });
+        } else openLesson(item);
       }, 'curriculum-task-tile');
       if (item.source) {
         card.dataset.activity = item.id;
@@ -463,7 +489,7 @@
       } else card.dataset.lesson = item.navigationId || item.id;
       card.setAttribute('aria-label', item.title); card.title = item.title;
       illustrate(card, item.icon || lessonIcon(item), item.title);
-      const saved = item.source || item.embed ? null : progress[engine.identity(item)];
+      const saved = item.source || item.open || item.embed || item.custom ? null : progress[engine.identity(item)];
       if (saved?.completed || saved?.everCompleted) card.append(node('span', '✓', 'curriculum-completed'));
       orbit.append(card);
     }
@@ -644,7 +670,7 @@
     };
     for (const [id, value] of [['grade0Menu', 0], ['grade2Menu', 2], ['grade3Menu', 3], ['grade4Menu', 4]]) {
       const menu = document.querySelector('#' + id + ' .radial-menu-container'); if (!menu) continue;
-      const available = [...lessonsForGrade(value), ...activityRegistry.get(programGrade(value))];
+      const available = [...visibleLessons(value), ...activityRegistry.get(programGrade(value))];
       menu.querySelector('[data-catalog-target="learningHubScreen"]')?.remove();
       for (const [key, module] of Object.entries(modules)) {
         if (!available.some(item => moduleFor(item) === key)) continue;
