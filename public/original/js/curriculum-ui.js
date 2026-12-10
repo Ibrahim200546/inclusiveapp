@@ -365,7 +365,10 @@
       .filter(item => !(value < 2 && item.grade === 1 && item.id === 'voice-strength'))
       // 1-деңгей (grades 0–1): «Дыбыс ажырату» standalone lesson replaces «Дауыс күші».
       .map(item => value < 2 && item.id === 'voice-strength' ? { id: 'dybys-azhyratu', grade: value, category: 'speech', title: 'Дыбыс ажырату', icon: '🎧',
-        embed: { screen: 'g0TaskDybysAzhyratu', src: 'tasks/dybys_azhyratu.html?v=2' } } : item);
+        embed: { screen: 'g0TaskDybysAzhyratu', src: 'tasks/dybys_azhyratu.html?v=2' } } : item)
+      // 3-сынып «Математика»: standalone drag-and-drop arithmetic examples.
+      .concat(value === 3 ? [{ id: 'math-examples', grade: 3, category: 'math', title: 'Математика мысалдары', icon: '🧮',
+        embed: { screen: 'g3TaskMathExamples', src: 'tasks/matematika_misaldar.html?v=1' } }] : []);
   }
   function topicPath(item) {
     const id = item.id, title = item.title.split(' · ')[0];

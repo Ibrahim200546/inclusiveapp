@@ -20,7 +20,7 @@
     return copy;
   };
   let player, timer, paths = [], bank = [], order = [], round = 0, heard = false, correct = false;
-  let previewMode = false, active = false, selectedPack = false, revision = 0;
+  let active = false, selectedPack = false, revision = 0;
   let ui, displayedLanguage, pending = false;
 
   function add(parent, tag, text = '') {
@@ -77,7 +77,7 @@
       src: new URL('sounds/singer-voices/' + item.sample + '.mp3', document.baseURI).href,
     })) : [];
     present();
-    if (usePack) preview();
+    if (usePack) start();
   }
 
   async function validateClip(file, decoder, fingerprints) {
@@ -133,7 +133,8 @@
         return { name, src };
       });
       ui.setup.hidden = true;
-      preview();
+      start();
+      ui.listen?.focus();
     } catch (error) {
       if (token !== revision) return;
       revokePaths();
@@ -184,29 +185,13 @@
     timer = setTimeout(failed, 36000);
     try { Promise.resolve(current.play()).catch(failed); } catch (_) { failed(); }
   }
-  function preview() {
-    stop();
-    previewMode = true;
-    ui.listen = ui.next = null;
-    ui.feedback.textContent = '';
-    ui.panel.replaceChildren();
-    ui.answers.replaceChildren();
-    ui.answers.hidden = true;
-    ui.actions.replaceChildren();
-    add(ui.panel, 'h2', tr('Дауыстармен танысу', 'Знакомство с голосами'));
-    for (const clip of bank) {
-      button(ui.panel, '🔊 ' + clip.name, () => play(clip, false)).setAttribute('data-no-ru-voiceover', '');
-    }
-    button(ui.panel, tr('Тапсырманы бастау', 'Начать задание'), () => {
-      order = shuffle(bank);
-      round = 0;
-      question();
-      ui.listen.focus();
-    });
+  function start() {
+    order = shuffle(bank);
+    round = 0;
+    question();
   }
   function question() {
     stop();
-    previewMode = false;
     heard = correct = false;
     ui.panel.replaceChildren();
     ui.answers.replaceChildren();
@@ -216,7 +201,7 @@
     if (round === order.length) {
       add(ui.panel, 'h2', tr('Аяқталды: 3 / 3', 'Завершено: 3 / 3'));
       announce('Барлық дауысты таптыңыз!', 'Вы узнали все голоса!');
-      button(ui.panel, tr('Қайта бастау', 'Начать заново'), preview).focus();
+      button(ui.panel, tr('Қайта бастау', 'Начать заново'), () => { start(); ui.listen?.focus(); }).focus();
       return;
     }
     const target = order[round];
@@ -319,7 +304,6 @@
   window.addEventListener('profile-language-change', () => {
     if (!active || displayedLanguage === (ru() ? 'ru' : 'kk')) return;
     const hasBank = bank.length > 0;
-    const showPreview = previewMode;
     if (selectedPack) for (const clip of bank) clip.name = tr(clip.item.kk, clip.item.ru);
     revision++;
     pending = false;
@@ -327,7 +311,7 @@
     present();
     if (hasBank) {
       ui.setup.hidden = true;
-      if (showPreview) preview(); else question();
+      question();
     }
   });
   document.addEventListener('visibilitychange', () => {

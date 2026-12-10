@@ -120,7 +120,9 @@ test('all curriculum lessons remain readable in direct radial modules', async ({
       const content = (window as unknown as { CorexCurriculumContent: { lessons: {id:string;grade:number}[] } }).CorexCurriculumContent;
       return content.lessons.filter(item => item.grade === grade || (grade === 0 && item.grade === 1))
         .filter(item => !(grade === 0 && (item.id === 'one-breath' || (item.grade === 1 && item.id === 'voice-strength'))))
-        .map(item => grade === 0 && item.id === 'voice-strength' ? 'dybys-azhyratu' : grade === 0 && item.grade === 1 && content.lessons.some(other => other.grade === 0 && other.id === item.id) ? item.id + '-variant-1' : item.id);
+        .map(item => grade === 0 && item.id === 'voice-strength' ? 'dybys-azhyratu' : grade === 0 && item.grade === 1 && content.lessons.some(other => other.grade === 0 && other.id === item.id) ? item.id + '-variant-1' : item.id)
+        // Grade 3 math also has the embedded standalone examples lesson.
+        .concat(grade === 3 ? ['math-examples'] : []);
     }, programGrade);
     const found: string[] = [];
     for (const module of ['math','listening','breathing','phonetics','speech','comprehension','sentence','spatial']) {
