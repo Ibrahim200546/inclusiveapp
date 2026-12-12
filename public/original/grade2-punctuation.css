@@ -1,0 +1,71 @@
+#g2Punctuation .g2-punctuation-panel {
+  text-align: center;
+}
+
+#g2Punctuation .g2-punctuation-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  font-weight: 700;
+}
+
+#g2Punctuation .g2-punctuation-progress {
+  width: min(90%, 420px);
+}
+
+#g2Punctuation .g2-punctuation-orbit:not([hidden]) {
+  width: min(100%, 430px);
+  margin: .65rem auto 0;
+  display: grid;
+  grid-template: auto auto auto / repeat(6, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: clamp(.35rem, 2vw, .75rem);
+}
+
+#g2Punctuation .g2-punctuation-sentence {
+  grid-area: 2 / 1 / 3 / 7;
+  margin: 0;
+  width: min(100%, 370px);
+  padding: .55rem .8rem;
+  border-radius: 1rem;
+  background: #fbe3ee;
+  color: #342147;
+  font-size: clamp(1.1rem, 5vw, 1.55rem);
+  font-weight: 750;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+#g2Punctuation .g2-punctuation-choice {
+  min-width: 48px;
+  min-height: 48px;
+  width: clamp(48px, 15vw, 74px);
+  aspect-ratio: 1;
+  border: 2px solid #6d5b94;
+  border-radius: 50%;
+  color: white;
+  background: #4f337b;
+  font: 750 clamp(1.4rem, 6vw, 2rem)/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+#g2Punctuation .g2-punctuation-choice[data-position="0"] { grid-area: 1 / 3 / 2 / 5; }
+#g2Punctuation .g2-punctuation-choice[data-position="1"] { grid-area: 3 / 5 / 4 / 7; }
+#g2Punctuation .g2-punctuation-choice[data-position="2"] { grid-area: 3 / 1 / 4 / 3; }
+
+#g2Punctuation .g2-punctuation-choice:disabled {
+  opacity: .65;
+  cursor: default;
+}
+
+#g2Punctuation .g2-punctuation-choice.g2-punctuation-correct {
+  background: #23643f;
+  opacity: 1;
+}
+
+#g2Punctuation .g2-punctuation-choice:focus-visible {
+  outline: 3px solid white;
+  outline-offset: -6px;
+}
