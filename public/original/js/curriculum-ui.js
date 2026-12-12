@@ -357,7 +357,10 @@
     return 'speech';
   }
   function lessonsForGrade(value) {
-    if (value === 2) return lessonsForGrade(programGrade(value)).map(gradeTwoCopy);
+    // 2-сынып «Математика»: standalone «Математика мысалдары» drag-and-drop lesson.
+    if (value === 2) return [...lessonsForGrade(programGrade(value)).map(gradeTwoCopy),
+      { id: 'math-misaldary', grade: 2, category: 'math', title: tr('Математика мысалдары', 'Математические примеры'), icon: '🧮',
+        embed: { screen: 'g2MathMisaldary', src: 'tasks/matematika_misaldary.html?v=1' } }];
     return content.lessons.filter(item => value < 2 ? item.grade < 2 : item.grade === value)
       .filter(item => !(value < 2 && item.id === 'one-breath'))
       .map(item => item.grade === 1 && content.lessons.some(other => other.grade === 0 && other.id === item.id)

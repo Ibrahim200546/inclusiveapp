@@ -17,6 +17,7 @@
   const grades = window.CorexGrades = {
     select(value) { if (Number.isInteger(value) && value >= 0 && value <= 4) selectGrade(value); },
     recordListening(objective, detail, scope) { return record(objective, detail, 'listening', scope); },
+    recordRecognition(objective, detail) { return record(objective, detail, 'recognition'); },
     get current() { return grade; },
     get parent() { return 'grade' + (grade < 2 ? 0 : grade) + 'Menu'; },
   };
@@ -397,6 +398,12 @@
         startPractice('dance'); return result;
       }
       if (destination?.classList.contains('recognition-screen')) {
+        // Grade 3 «Аспаптар» uses the «Әншілердің дауысы» layout (js/g3-instruments.js).
+        if (window.CorexG3Instruments?.handles(grade, destination.dataset.category)) {
+          wrap.remove(); profile = null; const result = previousShow(id);
+          window.CorexG3Instruments.start(destination); return result;
+        }
+        window.CorexG3Instruments?.unmount();
         destination.append(wrap); const result = previousShow(id);
         startRecognition(destination.dataset.category); return result;
       }

@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="index2.css?v=2033">
   <link rel="stylesheet" href="practice-settings.css?v=3">
   <link rel="stylesheet" href="grade4-reading.css?v=1">
-  <link rel="stylesheet" href="singer-voices.css?v=1">
+  <link rel="stylesheet" href="singer-voices.css?v=3">
   <link rel="stylesheet" href="alippe.css?v=2031">
   <link rel="stylesheet" href="train-model-preload.css?v=2">
   <style>
@@ -3633,6 +3633,7 @@
       #g0TaskRepeatRhythm.screen,
       #g0TynysByOneBreath.screen,
       #g0TaskDybysAzhyratu.screen,
+      #g2MathMisaldary.screen,
       #g0SentenceEkpin.screen { contain: none; content-visibility: visible; animation: none; }
       .screen .embed-fullscreen { position: fixed; inset: 0; z-index: 50; }
       /* The task owns its header; host profile controls must not cover replay. */
@@ -3660,6 +3661,13 @@
       <div class="embed-fullscreen">
         <iframe title="Дыбыс ажырату" allow="autoplay" style="width:100%;height:100%;border:0;"></iframe>
         <button class="btn btn-secondary" onclick="closeEmbeddedTask('g0TaskDybysAzhyratu','curriculumCatalog')"
+          style="position:fixed;bottom:20px;left:20px;z-index:1000;">⬅️ Артқа</button>
+      </div>
+    </div>
+    <div id="g2MathMisaldary" class="screen">
+      <div class="embed-fullscreen">
+        <iframe title="Математика мысалдары" allow="autoplay" style="width:100%;height:100%;border:0;"></iframe>
+        <button class="btn btn-secondary" onclick="closeEmbeddedTask('g2MathMisaldary','curriculumCatalog')"
           style="position:fixed;bottom:20px;left:20px;z-index:1000;">⬅️ Артқа</button>
       </div>
     </div>
@@ -6498,7 +6506,8 @@
   <script src="js/grade-sounds.js?v=7"></script>
   <script src="js/learning-session.js?v=2"></script>
   <script src="js/exercise-orbit-ui.js?v=3"></script>
-  <script src="js/learning-work-ui.js?v=16"></script>
+  <script src="js/learning-work-ui.js?v=17"></script>
+  <script src="js/g3-instruments.js?v=1"></script>
   <script src="js/extra-learning-content.js?v=2"></script>
   <script src="js/extra-learning-ui.js?v=3"></script>
   <script src="js/train-voice-session.js?v=1"></script>
@@ -6506,7 +6515,7 @@
   <script src="js/curriculum-session.js?v=4"></script>
   <script src="js/grade-menu.js?v=2"></script>
   <script src="js/curriculum-ui.js?v=16"></script>
-  <script src="js/singer-voices.js?v=7"></script>
+  <script src="js/singer-voices.js?v=8"></script>
   <script src="js/voice-presence.js?v=6"></script>
   <script src="js/train-model-transport.js?v=3"></script>
   <script src="js/train-phoneme-session.js?v=19"></script>
