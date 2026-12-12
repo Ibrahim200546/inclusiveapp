@@ -17,7 +17,8 @@ for (const locale of ['kk','ru']) test(`modules are on the class panel and prese
       const lessons=(window as any).CorexCurriculumContent.lessons;
       return lessons.filter((x:any)=>x.grade===g||(g===0&&x.grade===1))
         .filter((x:any)=>!(g===0&&(x.id==='one-breath'||(x.grade===1&&x.id==='voice-strength'))))
-        .map((x:any)=>g===0&&x.id==='voice-strength'?'dybys-azhyratu':g===0&&x.grade===1&&lessons.some((y:any)=>y.grade===0&&y.id===x.id)?x.id+'-variant-1':x.id);
+        .map((x:any)=>g===0&&x.id==='voice-strength'?'dybys-azhyratu':g===0&&x.grade===1&&lessons.some((y:any)=>y.grade===0&&y.id===x.id)?x.id+'-variant-1':x.id)
+        .concat(destination===2?['math-misaldary']:[]);
     },grade);
     if (grade === 0) expected.push('speech-pyramids');
     if (grade === 2) expected.push('g2-punctuation');
@@ -81,10 +82,12 @@ for (const [locale, viewport] of [
     return catalog;
   }
   const junior = await collect(0), grade2 = await collect(2);
+  // 2-сынып swaps the pyramids for punctuation and adds one math lesson to the shared junior program.
   expect(junior.speech).toContain('speech-pyramids');
   expect(junior.speech).not.toContain('g2-punctuation');
   expect(grade2).toEqual({
     ...junior,
+    math: [...junior.math, 'math-misaldary'].sort(),
     speech: [...junior.speech.filter(id => id !== 'speech-pyramids'), 'g2-punctuation'].sort(),
   });
   const ids = Object.values(grade2).flat();

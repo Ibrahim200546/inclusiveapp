@@ -114,7 +114,7 @@ test('all curriculum lessons remain readable in direct radial modules', async ({
   test.setTimeout(90000); await page.setViewportSize({ width: 320, height: 568 });
   await page.goto('/original/index2.html', { waitUntil: 'domcontentloaded' });
   for (const grade of [0, 2, 3, 4]) {
-    // Grade 2 reuses the junior program, except for the two scoped speech leaves.
+    // Grade 2 reuses the junior program, except for the scoped speech leaves and math examples.
     const programGrade = grade === 2 ? 0 : grade;
     const expected = await page.evaluate(grade => {
       const content = (window as unknown as { CorexCurriculumContent: { lessons: {id:string;grade:number}[] } }).CorexCurriculumContent;
@@ -123,7 +123,7 @@ test('all curriculum lessons remain readable in direct radial modules', async ({
         .map(item => grade === 0 && item.id === 'voice-strength' ? 'dybys-azhyratu' : grade === 0 && item.grade === 1 && content.lessons.some(other => other.grade === 0 && other.id === item.id) ? item.id + '-variant-1' : item.id);
     }, programGrade);
     if (grade === 0) expected.push('speech-pyramids');
-    if (grade === 2) expected.push('g2-punctuation');
+    if (grade === 2) expected.push('g2-punctuation', 'math-misaldary');
     const found: string[] = [];
     for (const module of ['math','listening','breathing','phonetics','speech','comprehension','sentence','spatial']) {
       await page.evaluate(({grade,module}) => (window as unknown as { CorexCurriculumUI:{open(g:number,p:string,m:string):void} }).CorexCurriculumUI.open(grade,'grade0Menu',module),{grade,module});

@@ -1,62 +1,485 @@
-/* The same three-point answer orbit as Musical Rhythm, kept radial on phones. */
-#g3SingerVoices .singer-voices-orbit:not([hidden]) {
-  display: grid;
-  grid-template: auto auto auto / repeat(6, minmax(0, 1fr));
-  align-items: center;
-  justify-items: center;
-  gap: clamp(4px, 1vw, 10px);
-  width: min(100%, 440px);
-  margin: 12px auto;
-}
-
-#g3SingerVoices .singer-voices-orbit > button {
+/* Grade 3 "Singers' voices": player card, three portrait answers, explicit submit.
+   The same layout serves grade 3 «Аспаптар», rendered inside #g0Task3 by js/g3-instruments.js. */
+:is(#g3SingerVoices, #g0Task3) .singer-voices {
+  --sv-ink: #2f2a4a;
+  --sv-violet: #a46ef0;
+  --sv-violet-deep: #8a4fe0;
+  --sv-pink: #f6a6d8;
+  --sv-card: rgba(255, 255, 255, .86);
+  --sv-shadow: 0 10px 30px rgba(120, 90, 170, .16);
   box-sizing: border-box;
-  padding: 8px;
-  border: 3px solid rgba(255, 255, 255, .4);
-  color: #fff;
-  font-family: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-#g3SingerVoices .singer-voices-listen {
-  grid-area: 2 / 3 / 3 / 5;
-  width: min(100%, 112px);
-  aspect-ratio: 1;
-  min-height: 56px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ffca4d, #f5a623);
-  color: #302000;
-  box-shadow: 0 6px 18px #b278183d;
-  font-size: clamp(22px, 6vw, 36px);
-}
-
-#g3SingerVoices .singer-voices-choice {
-  width: min(100%, 142px);
-  min-height: clamp(62px, 17vw, 102px);
-  border-radius: 20px;
-  background: linear-gradient(135deg, #465ab7, #654191);
-  box-shadow: 0 4px 12px #4d369140;
-  font-size: clamp(12px, 3.4vw, 17px);
-  line-height: 1.15;
+  width: min(100%, 980px);
+  max-height: 100dvh;
+  margin: 0 auto;
+  padding: 16px 16px 110px;
+  overflow: auto;
   overflow-wrap: anywhere;
+  color: var(--sv-ink);
+  text-align: center;
+  scroll-padding-block: 16px 110px;
 }
 
-#g3SingerVoices .singer-voices-choice[data-position="0"] { grid-area: 1 / 2 / 2 / 6; }
-#g3SingerVoices .singer-voices-choice[data-position="1"] { grid-area: 3 / 4 / 4 / 7; }
-#g3SingerVoices .singer-voices-choice[data-position="2"] { grid-area: 3 / 1 / 4 / 4; }
+:is(#g3SingerVoices, #g0Task3) .singer-voices svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
-#g3SingerVoices .singer-voices-orbit > button:disabled {
-  opacity: .7;
+/* Header: back pill on the left, title centred on the page. */
+:is(#g3SingerVoices, #g0Task3) .singer-voices-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-back {
+  justify-self: start;
+  min-height: 44px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-header h1 {
+  margin: 0;
+  font-size: clamp(22px, 3.4vw, 34px);
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--sv-ink);
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  margin: 0 auto 18px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #dcc7fb, #f9c9e8);
+  box-shadow: 0 6px 18px rgba(164, 110, 240, .22);
+  font-size: clamp(14px, 1.9vw, 19px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-hint svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 22px);
+}
+
+/* Progress pill. */
+:is(#g3SingerVoices, #g0Task3) .singer-voices-progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(100%, 330px);
+  box-sizing: border-box;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: var(--sv-card);
+  box-shadow: var(--sv-shadow);
+  color: var(--sv-violet-deep);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-track {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: #ece8f4;
+  overflow: hidden;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--sv-violet), #c58af5);
+  transition: width .4s ease;
+}
+
+/* Audio player card with sparkle rays on both sides. */
+:is(#g3SingerVoices, #g0Task3) .singer-voices-player-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 2vw, 20px);
+  width: 100%;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-rays {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 70px;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-rays svg {
+  width: 100%;
+  height: 100%;
+  stroke: #ffc93a;
+  stroke-width: 2.6;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-rays.is-end svg { transform: scaleX(-1); }
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-player {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2.2vw, 26px);
+  flex: 0 1 660px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: clamp(12px, 2vw, 20px) clamp(14px, 3vw, 40px);
+  border-radius: 999px;
+  background: var(--sv-card);
+  box-shadow: var(--sv-shadow);
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-listen {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(52px, 7vw, 72px);
+  height: clamp(52px, 7vw, 72px);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b98af7, var(--sv-violet-deep));
+  box-shadow: 0 8px 18px rgba(138, 79, 224, .38);
+  color: #fff;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-listen svg {
+  width: 46%;
+  height: 46%;
+  fill: currentColor;
+  stroke: none;
+  transform: translateX(6%);
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-listen:hover:not(:disabled) { transform: scale(1.06); }
+:is(#g3SingerVoices, #g0Task3) .singer-voices-listen:disabled { opacity: .55; cursor: default; }
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-player.is-playing .singer-voices-listen {
+  animation: sv-pulse 1.4s ease-in-out infinite;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-wave {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+  height: clamp(36px, 5vw, 54px);
+  overflow: hidden;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-wave > span {
+  flex: 0 1 4px;
+  min-width: 1px;
+  height: var(--h);
+  border-radius: 4px;
+  background: #d9c4f6;
+  transition: background-color .2s ease;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-wave > span.is-played { background: var(--sv-violet); }
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-player.is-playing .singer-voices-wave > span {
+  animation: sv-bar .9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -.13s);
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-time {
+  flex: none;
+  min-width: 3ch;
+  color: var(--sv-violet);
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Portrait answer cards. */
+:is(#g3SingerVoices, #g0Task3) .singer-voices-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 4vw, 56px);
+  width: min(100%, 980px);
+  margin-top: clamp(4px, 2vw, 22px);
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: clamp(8px, 1.4vw, 14px) clamp(6px, 1.4vw, 14px);
+  border: 3px solid transparent;
+  border-radius: clamp(18px, 3vw, 30px);
+  background: var(--sv-card);
+  box-shadow: var(--sv-shadow);
+  color: var(--sv-ink);
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-choice:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(120, 90, 170, .24);
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-choice:disabled {
   cursor: not-allowed;
+  opacity: .72;
 }
 
-#g3SingerVoices .singer-voices-orbit > .singer-voices-correct {
-  background: #235b39;
+:is(#g3SingerVoices, #g0Task3) .singer-voices-portrait {
+  display: grid;
+  place-items: center;
+  width: min(100%, 176px);
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border: 3px solid #c9a7f3;
+  border-radius: 50%;
+  background: radial-gradient(circle at 70% 30%, #f9c9e8, #d9c6fb);
+  overflow: hidden;
+  color: #fff;
+  font-size: clamp(28px, 6vw, 64px);
+  font-weight: 800;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-name {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 8px;
+  border-radius: 999px;
+  background: rgba(244, 240, 250, .9);
+  font-size: clamp(12px, 1.9vw, 19px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-mark {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--sv-violet-deep);
+  color: #fff;
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-mark svg { width: 18px; height: 18px; stroke-width: 3; }
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-choice.is-selected {
+  border-color: var(--sv-violet);
+  box-shadow: 0 0 0 4px rgba(164, 110, 240, .22), var(--sv-shadow);
+  transform: translateY(-4px);
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-choice.is-selected .singer-voices-mark,
+:is(#g3SingerVoices, #g0Task3) .singer-voices-choice.singer-voices-correct .singer-voices-mark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-choice.singer-voices-correct {
+  border-color: #3bb273;
   opacity: 1;
 }
 
-#g3SingerVoices .singer-voices-orbit > button:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: -6px;
+:is(#g3SingerVoices, #g0Task3) .singer-voices-choice.singer-voices-correct .singer-voices-mark { background: #3bb273; }
+:is(#g3SingerVoices, #g0Task3) .singer-voices-choice.singer-voices-correct .singer-voices-portrait { border-color: #3bb273; }
+:is(#g3SingerVoices, #g0Task3) .singer-voices-choice.is-wrong { animation: sv-shake .5s ease; }
+
+/* Submit pill. */
+:is(#g3SingerVoices, #g0Task3) .singer-voices-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 56px;
+  min-width: min(100%, 300px);
+  margin-top: clamp(4px, 2vw, 24px);
+  padding: 12px 40px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b98af7, #f3a8d9);
+  box-shadow: 0 10px 24px rgba(164, 110, 240, .32);
+  color: #fff;
+  font-family: inherit;
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .15s ease, opacity .15s ease;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-submit svg { width: 26px; height: 26px; stroke-width: 2.4; }
+:is(#g3SingerVoices, #g0Task3) .singer-voices-submit:hover:not(:disabled) { transform: translateY(-2px); }
+:is(#g3SingerVoices, #g0Task3) .singer-voices-submit:disabled { opacity: .5; cursor: not-allowed; }
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices :is(button, a, summary, input):focus-visible {
+  outline: 3px solid var(--sv-violet-deep);
+  outline-offset: 3px;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-feedback {
+  min-height: 1.4em;
+  margin: 14px 0 0;
+  font-weight: 600;
+  color: #5b4a85;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 28px clamp(20px, 6vw, 60px);
+  border-radius: 30px;
+  background: var(--sv-card);
+  box-shadow: var(--sv-shadow);
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-done > div { font-size: 54px; }
+:is(#g3SingerVoices, #g0Task3) .singer-voices-done h2 { margin: 0; }
+
+/* Teacher's own-recordings option, kept quiet below the quiz. */
+:is(#g3SingerVoices, #g0Task3) .singer-voices-teacher {
+  margin-top: 18px;
+  text-align: start;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-link {
+  display: block;
+  min-height: 44px;
+  margin: 0 auto;
+  padding: 8px 14px;
+  border: 0;
+  background: none;
+  color: #6c5a96;
+  font-family: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-teacher fieldset {
+  min-inline-size: 0;
+  margin: 10px auto 0;
+  max-width: 680px;
+  padding: 14px;
+  border: 1px solid #d8cdea;
+  border-radius: 18px;
+  background: var(--sv-card);
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-teacher input:not([type=checkbox]) {
+  display: block;
+  max-width: 100%;
+  min-height: 44px;
+  color: #111;
+  background: #fff;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-teacher .btn {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Instrument illustrations: whole drawing on a light disc instead of a cropped photo. */
+:is(#g3SingerVoices, #g0Task3) .singer-voices-portrait.is-illustration {
+  background: radial-gradient(circle at 70% 30%, #fff4fb, #ece3fb);
+  font-size: clamp(34px, 7vw, 72px);
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-portrait.is-illustration img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+  transition: transform .25s ease;
+}
+
+:is(#g3SingerVoices, #g0Task3) .singer-voices-choice:is(:hover:not(:disabled), .is-selected) .is-illustration img {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+#g0Task3 .g3-instruments-summary { margin: 0; color: #5b4a85; font-weight: 600; }
+
+@keyframes sv-pulse {
+  50% { box-shadow: 0 0 0 10px rgba(164, 110, 240, .18), 0 8px 18px rgba(138, 79, 224, .38); }
+}
+
+@keyframes sv-bar {
+  from { transform: scaleY(.55); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes sv-shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+@media (max-width: 640px) {
+  :is(#g3SingerVoices, #g0Task3) .singer-voices { padding-inline: 10px; }
+  :is(#g3SingerVoices, #g0Task3) .singer-voices-header { grid-template-columns: auto 1fr; }
+  :is(#g3SingerVoices, #g0Task3) .singer-voices-header h1 { text-align: start; }
+  :is(#g3SingerVoices, #g0Task3) .singer-voices-hint { padding: 10px 16px; border-radius: 22px; text-align: start; }
+  :is(#g3SingerVoices, #g0Task3) .singer-voices-rays { display: none; }
+  :is(#g3SingerVoices, #g0Task3) .singer-voices-portrait { border-width: 2px; }
+  :is(#g3SingerVoices, #g0Task3) .singer-voices-mark { top: 4px; right: 4px; width: 24px; height: 24px; }
+}
+
+/* Phones: one card per row so full names never break mid-word. */
+@media (max-width: 520px) {
+  :is(#g3SingerVoices, #g0Task3) .singer-voices-cards { grid-template-columns: 1fr; gap: 10px; margin-top: 0; }
+  :is(#g3SingerVoices, #g0Task3) .singer-voices-choice { flex-direction: row; gap: 14px; padding: 8px 40px 8px 10px; border-radius: 22px; }
+  :is(#g3SingerVoices, #g0Task3) .singer-voices-portrait { flex: none; width: 64px; font-size: 26px; }
+  :is(#g3SingerVoices, #g0Task3) .singer-voices-name { padding: 0; background: none; font-size: 17px; text-align: start; overflow-wrap: normal; }
+  :is(#g3SingerVoices, #g0Task3) .singer-voices-mark { top: 50%; right: 10px; margin-top: -12px; }
+  :is(#g3SingerVoices, #g0Task3) .singer-voices-choice.is-selected,
+  :is(#g3SingerVoices, #g0Task3) .singer-voices-choice:hover:not(:disabled) { transform: none; }
+  :is(#g3SingerVoices, #g0Task3) .singer-voices-wave > span:nth-child(2n) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(#g3SingerVoices, #g0Task3) .singer-voices * { animation: none !important; transition: none !important; }
 }

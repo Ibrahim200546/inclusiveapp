@@ -33,7 +33,8 @@ test('the drum recording reaches the end without a browser decoding error', asyn
   expect(result).toEqual({ ended: true, error: null });
 });
 
-for (const grade of [0, 1, 2, 3, 4]) test('instrument recognition from the grade ' + grade + ' orbit', async ({ page }, info) => {
+// Grade 3 uses the «Әншілердің дауысы» layout instead of the orbit: see g3-instruments.spec.ts.
+for (const grade of [0, 1, 2, 4]) test('instrument recognition from the grade ' + grade + ' orbit', async ({ page }, info) => {
   test.setTimeout(110_000);
   const lang = grade % 2 ? 'kk' : 'ru';
   const mobile = grade === 0 || grade === 3;

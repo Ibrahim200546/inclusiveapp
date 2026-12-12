@@ -359,6 +359,9 @@
   function lessonsForGrade(value) {
     if (value === 2) return [
       ...lessonsForGrade(programGrade(value)).map(gradeTwoCopy),
+      // 2-сынып «Математика»: standalone «Математика мысалдары» drag-and-drop lesson.
+      { id: 'math-misaldary', grade: 2, category: 'math', title: tr('Математика мысалдары', 'Математические примеры'), icon: '🧮',
+        embed: { screen: 'g2MathMisaldary', src: 'tasks/matematika_misaldary.html?v=1' } },
       { id: 'g2-punctuation', grade: 2, category: 'speech', icon: '❓', title: tr('Тыныс белгілерін тап!', 'Найди знак препинания!'),
         open: () => window.CorexGrade2Punctuation.open(() => {
           window.showScreen('curriculumCatalog'); renderCatalog(); top();
