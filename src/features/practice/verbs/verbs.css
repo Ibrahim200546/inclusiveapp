@@ -1,0 +1,47 @@
+/* Parts of the verb tasks that the exercise frame (exercise/exercise.css) does not have. */
+html body:not(#sv-a):not(#sv-b) {
+  /* The pictures are drawn on white, so their frame stays white in the dark theme. */
+  & .verb-frame { position: relative; display: block; flex: none; height: var(--art); aspect-ratio: 1; overflow: hidden; border-radius: 12px; background: #fff; }
+  & .verb-direct-image { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+  & .verb-sheet-crop { position: absolute; inset: 0; overflow: hidden; }
+  & .verb-sheet-crop img { position: absolute; display: block; max-width: none; pointer-events: none; }
+  & .exercise .verb-task-switcher button[aria-selected="true"] { border-color: var(--sv-wave); background: var(--sv-wave); color: var(--sv-surface); }
+
+  & .exercise.verb-exercise .exercise-answers.verb-card-grid { --height: clamp(92px, 31cqh, 210px); --art: calc(var(--height) - 52px); }
+  & .exercise button.verb-picto-card { font-size: 1.125rem; line-height: 1.25; }
+  & .exercise button.verb-picto-card.speaking { border-color: var(--sv-wave); background: var(--sv-wave-soft); }
+
+  & #g2VerbPaneDrag { --art: clamp(44px, 12cqh, 84px); gap: 12px; }
+  & .verb-drop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 720px; margin: 0 auto; }
+  & .exercise button.verb-drop-slot { position: relative; display: grid; place-items: center; min-width: 0; min-height: calc(var(--art) + 48px); padding: 6px; border: 3px dashed var(--sv-wave); border-radius: 20px; background: var(--sv-wave-soft); color: var(--sv-ink); font: 700 1.0625rem/1.25 var(--sv-font-text); }
+  & .exercise button.verb-drop-slot:disabled:not(.is-filled) { border-color: var(--sv-line-strong); background: none; color: var(--sv-ink-soft); }
+  & .exercise button.verb-drop-slot.is-filled { border: 2px solid var(--sv-wave); background: var(--sv-surface); }
+  & .exercise button.verb-drop-slot.hovered { border-style: solid; }
+  & .exercise button.verb-drop-slot[data-tone="correct"] { border-color: var(--sv-mint); background: var(--sv-mint-fill); color: var(--sv-mint); }
+  & .verb-drop-card { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+  & .verb-bank-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+  & .exercise button.verb-bank-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; padding: 6px 4px; border: 2px solid var(--sv-line); border-radius: 18px; background: var(--sv-surface); color: var(--sv-ink); cursor: grab; font: 700 1rem/1.2 var(--sv-font-text); }
+  & .exercise button.verb-bank-card:not(:disabled):hover { border-color: var(--sv-wave); }
+  & .exercise button.verb-bank-card[aria-pressed="true"] { border-color: var(--sv-wave); background: var(--sv-wave-soft); }
+  & .exercise button.verb-bank-card:disabled { background: var(--sv-paper); color: var(--sv-ink-soft); cursor: default; }
+  & .verb-bank-card:disabled .verb-frame { opacity: .45; }
+  & .verb-bank-card.dragging { opacity: .5; }
+
+  @media (max-width: 640px) {
+    & .exercise.verb-exercise .exercise-answers.verb-card-grid { --height: clamp(92px, 21cqh, 170px); }
+    & .exercise button.verb-picto-card { font-size: 1rem; }
+    & #g2VerbPaneDrag { --art: clamp(40px, 9.5cqh, 72px); gap: 10px; }
+    & .verb-drop-grid { gap: 8px; }
+    & .verb-bank-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    & .exercise button.verb-bank-card { border-radius: 14px; font-size: .875rem; }
+    & .exercise button.verb-drop-slot { font-size: .9375rem; }
+  }
+  @media (max-height: 560px) and (min-width: 560px) {
+    & .exercise .exercise-main:has(> #g2VerbPaneDrag) > .exercise-choices { flex-grow: 1.9; }
+    & .exercise.verb-exercise .exercise-answers.verb-card-grid { --height: clamp(92px, 44cqh, 130px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    & #g2VerbPaneDrag { --art: 40px; gap: 8px; }
+    & .exercise button.verb-drop-slot { min-height: 72px; }
+    & .exercise button.verb-bank-card { padding: 3px; font-size: .875rem; }
+    & .verb-bank-grid { gap: 6px; }
+  }
+}

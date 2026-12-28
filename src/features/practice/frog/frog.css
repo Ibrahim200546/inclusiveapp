@@ -1,0 +1,25 @@
+/* «Оқы және белгіле»: the pond with one word; the rest is the exercise frame (exercise/exercise.css). */
+html body:not(#sv-a):not(#sv-b) {
+  & .exercise.frog-practice .frog-pond {
+    --frog: clamp(64px, 20cqh, 120px); --letters: clamp(2rem, min(12.5cqw, 22cqh), 6rem);
+    position: relative; display: grid; place-items: end center; width: 100%; max-width: 800px; margin: 0 auto; box-sizing: border-box;
+    padding: calc(var(--frog) + 20px) 12px calc(var(--letters) * .3 + 44px);
+  }
+  & .exercise.frog-practice .frog-card { grid-area: 1 / 1; display: flex; align-items: baseline; justify-content: center; white-space: nowrap; visibility: hidden; font: 700 var(--letters)/1.15 var(--sv-font-text); }
+  & .exercise.frog-practice .frog-card.active-word { visibility: visible; }
+  & .exercise.frog-practice .frog-syllable { position: relative; }
+  & .exercise.frog-practice .frog-separator { margin-inline: .12em; color: var(--sv-ink-soft); }
+  /* The colours of the teaching method, not of the brand. */
+  & .exercise.frog-practice .frog-vowel { color: #c62828; }
+  & .exercise.frog-practice .frog-consonant { color: #1565c0; }
+  &.theme-dark .exercise.frog-practice .frog-vowel { color: #ff9292; }
+  &.theme-dark .exercise.frog-practice .frog-consonant { color: #8ec5ff; }
+  & .exercise.frog-practice .frog-syllable-drop { position: absolute; top: calc(100% + 6px); left: 50%; --drop: clamp(26px, calc(var(--letters) * .4), 38px); width: var(--drop); height: var(--drop); margin-left: calc(var(--drop) / -2); opacity: 0; transform: scale(0); transition: opacity .2s, transform .2s; }
+  & .exercise.frog-practice .frog-syllable-drop.visible { opacity: 1; transform: scale(1); }
+  & .exercise.frog-practice .frog-syllable-drop svg { display: block; fill: #039be5; }
+  & .exercise.frog-practice #frog-character { position: absolute; top: 0; left: 0; z-index: 3; width: var(--frog); height: var(--frog); pointer-events: none; filter: drop-shadow(0 6px 4px #0003); }
+  & .exercise.frog-practice #frogStatus { margin-top: 12px; }
+  /* Two lines are kept on a phone, so the pond stays still when the text changes. */
+  @media (max-width: 640px), (max-height: 560px) { & .exercise.frog-practice #frogStatus { min-height: 2.9em; } }
+  @media (prefers-reduced-motion: reduce) { & .exercise.frog-practice .frog-syllable-drop { transition: none !important; } }
+}

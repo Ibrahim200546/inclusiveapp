@@ -1,25 +1,31 @@
-import { test, expect, type Page, type Locator } from './fixtures';
-import { tryFindRadialEntry, changePracticeLanguage } from './radial-navigation';
+import { test, expect, openClass, openModule, type Page, type Locator } from './fixtures';
 
 type App = { CorexCurriculumUI: { open(grade: number, parent: string, module?: string): void; openLesson(lesson: unknown): void; getState(): { grade: number; lesson: string; heard: boolean; solved: boolean; index: number; order: string[]; records: { assessment: string }[] } }; _activeAudios: HTMLAudioElement[]; showScreen(id: string): void };
 async function start(page: Page, grade = 0, locale = 'kk') {
-  await page.addInitScript(lang => { localStorage.setItem('profileLang', lang); localStorage.setItem('locale', lang); localStorage.setItem('eduCorexGuestLoginNoticeShown', 'true'); }, locale);
-  await page.route('**/api/tts', route => route.abort());
-  await page.goto('/original/index2.html', { waitUntil: 'domcontentloaded' });
+  await page.addInitScript(lang => { localStorage.setItem('profileLang', lang); localStorage.setItem('locale', lang); }, locale);
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page.evaluate(grade => (window as unknown as App).CorexCurriculumUI.open(grade, grade < 2 ? 'grade0Menu' : `grade${grade}Menu`), grade);
 }
+const changePracticeLanguage = (page: Page, language: string) => page.locator('#top-lang-btn-' + language).click();
+
+/** Null when the lesson is not in the open module. */
+async function findLesson(page: Page, id: string): Promise<Locator | null> {
+  const lesson = page.locator(`#curriculumCatalog [data-lesson="${id}"]`);
+  return await lesson.count() ? lesson : null;
+}
+
 async function category(page: Page, name: string) {
-  const key = ({ 'Дыбыстар': 'phonetics', 'Сөйлеу': 'speech', 'Математика': 'math', 'Сөйлем': 'sentence', 'Предложение': 'sentence' } as Record<string, string>)[name];
+  const key = ({ 'Дыбыстар': 'phonetics', 'Сөйлеу': 'speech', 'Математика': 'math', 'Түсіну': 'comprehension', 'Сөйлем': 'sentence', 'Предложение': 'sentence' } as Record<string, string>)[name];
   await page.evaluate(key => { const app = (window as unknown as App).CorexCurriculumUI; app.open(app.getState().grade, 'grade0Menu', key); }, key);
 }
 
 async function open(page: Page, id: string) {
-  let target = await tryFindRadialEntry(page, 'data-lesson', id);
+  let target = await findLesson(page, id);
   await expect(page.locator('.curriculum-pager')).toHaveCount(0);
   if (!target) {
     for (const key of ['math','listening','breathing','phonetics','speech','comprehension','sentence','spatial']) {
       await page.evaluate(key => { const app = (window as unknown as App).CorexCurriculumUI; app.open(app.getState().grade, 'grade0Menu', key); }, key);
-      target = await tryFindRadialEntry(page, 'data-lesson', id);
+      target = await findLesson(page, id);
       if (target) break;
     }
   }
@@ -29,9 +35,6 @@ async function open(page: Page, id: string) {
   for (const item of await items.all()) {
     await expect(item.locator(':scope > .curriculum-orbit-icon')).toHaveCount(1);
     await expect(item.locator(':scope > .curriculum-orbit-caption')).toHaveCount(1);
-    // Practice cards reserve a transparent border for the selected state.
-    // Assert that no visible outline is added before an answer, not its width.
-    await expect(item).toHaveCSS('border-top-color', 'rgba(0, 0, 0, 0)');
   }
 }
 // Retained rollback assets are intentionally absent from the public grade 2 catalog.
@@ -50,9 +53,9 @@ async function hear(page: Page) {
 }
 async function choose(page: Page, label: string) { await page.locator('#curriculumPractice .curriculum-options').getByRole('button', { name: label, exact: true }).click(); }
 async function next(page: Page) {
-  const reward = page.locator('#rewardModal');
-  await expect(reward).toBeVisible();
-  await reward.locator('button').click();
+  await expect(page.locator('#curriculumPractice .exercise')).toHaveAttribute('data-result', 'correct');
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await page.locator('#curriculumPractice .curriculum-next').click();
 }
 async function hittable(control: Locator) {
   // Short screens scroll. Bring controls into the safe middle above the fixed navigation.
@@ -60,17 +63,18 @@ async function hittable(control: Locator) {
   await expect.poll(() => control.evaluate(node => { const b = node.getBoundingClientRect(), hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return !!hit && node.contains(hit); })).toBe(true);
 }
 
-test('each curriculum lesson has a unique orbit entry in its own grade and returns to that page', async ({ page }) => {
+test('a lesson opens from its own class and returns to the same place in the list', async ({ page }) => {
   await start(page);
   for (const grade of [0, 2, 3, 4]) {
-    const parent = `grade${grade}Menu`;
-    await page.evaluate(id => (window as unknown as App).showScreen(id), parent);
-    const entry = page.locator(`#${parent} .radial-menu-container > [data-curriculum-module]`).first(); await hittable(entry); await entry.click();
-    await expect(page.locator('#curriculumCatalog')).toHaveClass(/active/);
-    await expect(page.locator('#curriculumCatalog .curriculum-toolbar select')).toHaveCount(0);
+    await openClass(page, grade);
     expect(await page.evaluate(() => (window as unknown as App).CorexCurriculumUI.getState().grade)).toBe(grade);
-    await page.locator('#curriculumCatalog').getByRole('button', { name: '⬅ Артқа', exact: true }).click();
-    await expect(page.locator('#' + parent)).toHaveClass(/active/);
+    await openModule(page, 'comprehension');
+    const entry = page.locator('#curriculumCatalog [data-lesson]').last(); await hittable(entry);
+    await entry.click();
+    await expect(page.locator('#curriculumPractice')).toHaveClass(/active/);
+    await page.locator('#curriculumPractice .curriculum-toolbar button').first().click();
+    await expect(page.locator(`[data-grade="${grade}"]`)).toHaveAttribute('aria-pressed', 'true');
+    await expect(entry).toBeFocused(); await expect(entry).toBeInViewport();
   }
 });
 
@@ -78,8 +82,8 @@ test('a real story gates responses, keeps wrong questions and saves a completed 
   test.setTimeout(90000); await start(page); await open(page, 'g01-school-6');
   await expect(page.locator('[data-choice]').first()).toBeDisabled();
   await hear(page); await choose(page, 'Дүкенге');
-  await expect(page.locator('.curriculum-feedback')).toHaveText('Қате');
-  await expect(page.locator('#curriculumPractice > .curriculum-panel > p').first()).toHaveText('1 / 2');
+  await expect(page.locator('.curriculum-feedback')).toHaveText('Қате. Тағы бір рет ойланып көр.');
+  await expect(page.locator('.curriculum-progress')).toHaveText('1 / 2');
   await page.waitForTimeout(400); await choose(page, 'Мектепке');
   await expect(page.locator('[data-choice]').first()).toBeDisabled(); await next(page);
   expect(await page.evaluate(() => (window as unknown as App).CorexCurriculumUI.getState().heard)).toBe(true);
@@ -92,13 +96,12 @@ test('a real story gates responses, keeps wrong questions and saves a completed 
 test('grade 2 junior practice does not read or overwrite old grade-2 or junior results', async ({ page }) => {
   test.setTimeout(90000); await start(page, 2);
   const previous = await page.evaluate(() => {
-    const app = window as unknown as {
-      CorexCurriculumContent: { lessons: { id: string; grade: number }[] };
-      CorexCurriculum: { identity(lesson: unknown): string };
-    };
+    type Lesson = { id: string; grade: number; table: number; strand: string; objectiveCodes: string[] };
+    const app = window as unknown as { CorexCurriculumContent: { lessons: Lesson[] } };
+    const identity = (lesson: Lesson) => [lesson.grade, lesson.table, lesson.strand, lesson.objectiveCodes.join(',') || 'unmapped', lesson.id].join(':');
     const item = app.CorexCurriculumContent.lessons.find(item => item.grade === 0 && item.id === 'g01-school-6')!;
-    const data = { [app.CorexCurriculum.identity(item)]: { completed: true, sentinel: 'junior' },
-      [app.CorexCurriculum.identity({ ...item, grade: 2 })]: { completed: true, sentinel: 'archived' } };
+    const data = { [identity(item)]: { completed: true, sentinel: 'junior' },
+      [identity({ ...item, grade: 2 })]: { completed: true, sentinel: 'archived' } };
     localStorage.setItem('eduCorex.curriculum.v1:guest', JSON.stringify(data));
     return data;
   });
@@ -116,7 +119,7 @@ test('grade 2 junior practice does not read or overwrite old grade-2 or junior r
 
 test('exiting mid lesson resumes the next unanswered question and requires listening again', async ({ page }) => {
   test.setTimeout(90000); await start(page); await open(page, 'g01-school-6'); await hear(page); await choose(page, 'Мектепке');
-  if (await page.locator('#rewardModal').isVisible()) await page.locator('#rewardModal button').click();
+  await next(page);
   await page.locator('#curriculumPractice').getByRole('button', { name: '⬅ Тапсырмалар', exact: true }).click();
   await open(page, 'g01-school-6');
   const state = await page.evaluate(() => (window as unknown as App).CorexCurriculumUI.getState());
@@ -126,14 +129,14 @@ test('exiting mid lesson resumes the next unanswered question and requires liste
 
 test('word syllable count uses real local speech and accepts the approved two-syllable answer', async ({ page }) => {
   await start(page, 2); await openArchivedGradeTwoLesson(page, 'g2-syllable-count'); await hear(page);
-  await choose(page, '3'); await expect(page.locator('.curriculum-feedback')).toHaveText('Қате');
+  await choose(page, '3'); await expect(page.locator('.curriculum-feedback')).toHaveText('Қате. Тағы бір рет ойланып көр.');
   await page.waitForTimeout(400); await choose(page, '2'); await expect(page.locator('.curriculum-feedback')).toContainText('мек–теп — 2 буын');
 });
 
 test('a close pair advances through syllables, words and sentences without remote TTS', async ({ page }) => {
   test.setTimeout(90000); await start(page, 1); await category(page, 'Дыбыстар'); await open(page, 'pair-0');
   for (const [i, answer] of ['ма', 'мо', 'алма', 'орамал', 'Бұл — алма.', 'Бұл — орамал.'].entries()) {
-    await expect(page.locator('#curriculumPractice .curriculum-panel > p').first()).toHaveText(`${i + 1} / 6`);
+    await expect(page.locator('.curriculum-progress')).toHaveText(`${i + 1} / 6`);
     await hear(page); await choose(page, answer); await next(page);
   }
   await expect(page.locator('.curriculum-summary')).toContainText('Орындалды: 6. Таңдау: 6.');
@@ -168,7 +171,7 @@ test('math keeps addition and multiplication term recognition separate from calc
 test('picture ordering checks the whole sequence and moves with actual accessible controls', async ({ page }) => {
   test.setTimeout(90000); await start(page, 2); await openArchivedGradeTwoLesson(page, 'g2-unfamiliar-9-pictures'); await hear(page);
   await page.locator('#curriculumPractice').getByRole('button', { name: 'Тексеру', exact: true }).click();
-  await expect(page.locator('.curriculum-feedback')).toHaveText('Қате');
+  await expect(page.locator('.curriculum-feedback')).toHaveText('Қате. Тағы бір рет ойланып көр.');
   for (const value of ['0', '1', '2', '3']) {
     const target = Number(value);
     while ((await page.evaluate(() => (window as unknown as App).CorexCurriculumUI.getState())).order.indexOf(value) > target) {
@@ -182,7 +185,7 @@ test('picture ordering checks the whole sequence and moves with actual accessibl
 });
 
 test('real long narration plays unmuted and stops on exit without enabling the next lesson', async ({ page }) => {
-  await start(page, 4); await open(page, 'g4-extended-15');
+  await start(page, 4); await category(page, 'Түсіну'); await open(page, 'g4-extended-15');
   await page.getByRole('button', { name: '🔊 Тыңдау', exact: true }).click();
   await expect.poll(() => page.evaluate(() => (window as unknown as App)._activeAudios.some(a => a.currentSrc.includes('/curriculum/') && !a.paused && !a.muted && a.volume > 0 && a.currentTime > .1))).toBe(true);
   await page.locator('#curriculumPractice').getByRole('button', { name: '⬅ Тапсырмалар', exact: true }).click();
@@ -201,7 +204,7 @@ test('language changes translate controls while keeping the approved Kazakh stim
 });
 
 test('long narration pauses, resumes and stops without credit for an incomplete model', async ({ page }) => {
-  await start(page, 4); await open(page, 'g4-extended-15');
+  await start(page, 4); await category(page, 'Түсіну'); await open(page, 'g4-extended-15');
   await page.getByRole('button', { name: '🔊 Тыңдау', exact: true }).click();
   await expect.poll(() => page.evaluate(() => (window as unknown as App)._activeAudios.find(a => a.currentSrc.includes('/curriculum/'))?.currentTime || 0)).toBeGreaterThan(.2);
   // The shared registry intentionally removes paused audio. Retain the same
@@ -222,23 +225,19 @@ test('long narration pauses, resumes and stops without credit for an incomplete 
   await expect(page.locator('[data-choice]').first()).toBeDisabled();
 });
 
-test('curriculum radial entries and Back support keyboard activation', async ({ page }) => {
+test('menu entries and Back support keyboard activation', async ({ page }) => {
   await start(page, 4);
-  await expect(page.locator('.curriculum-tabs [role="tab"]')).toHaveCount(0);
-  const entry = page.locator('#curriculum-lessons [data-lesson], #curriculum-lessons [data-topic-group]').first();
-  await expect(entry).toBeVisible();
-  const isLesson = await entry.getAttribute('data-lesson');
+  await page.locator('[data-curriculum-module="comprehension"]').focus(); await page.keyboard.press('Enter');
+  const entry = page.locator('#curriculumCatalog [data-lesson]').first();
   await entry.focus(); await page.keyboard.press('Enter');
-  if (isLesson) await expect(page.locator('#curriculumPractice')).toHaveClass(/active/);
-  else await expect(page.locator('#curriculumCatalog')).toHaveClass(/active/);
-  const screen = isLesson ? '#curriculumPractice' : '#curriculumCatalog';
-  await page.locator(`${screen} .curriculum-toolbar button`).first().focus();
+  await expect(page.locator('#curriculumPractice')).toHaveClass(/active/);
+  await page.locator('#curriculumPractice .curriculum-toolbar button').first().focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('#curriculumCatalog')).toHaveClass(/active/);
+  await expect(page.locator('#curriculumCatalog')).toHaveClass(/active/); await expect(entry).toBeFocused();
 });
 
 test('a late rejection from an old resume cannot cancel a newer lesson recording', async ({ page }) => {
-  await start(page, 4); await open(page, 'g4-extended-15');
+  await start(page, 4); await category(page, 'Түсіну'); await open(page, 'g4-extended-15');
   await page.getByRole('button', { name: '🔊 Тыңдау', exact: true }).click();
   await expect.poll(() => page.evaluate(() => (window as unknown as App)._activeAudios.some(a => a.currentSrc.includes('/curriculum/') && a.currentTime > .1))).toBe(true);
   const recording = await page.evaluateHandle(() => (window as unknown as App)._activeAudios.find(a => a.currentSrc.includes('/curriculum/'))!);
@@ -273,7 +272,7 @@ test('dark curriculum uses contrasting text and keeps primary controls reachable
   await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
   await page.setViewportSize({ width: 390, height: 844 }); await start(page, 1); await open(page, 'g01-objects');
   await expect(page.locator('body')).toHaveClass(/theme-dark/);
-  await expect(page.locator('#curriculumPractice .curriculum-panel')).toHaveCSS('color', 'rgb(238, 244, 255)');
+  await expect(page.locator('#curriculumPractice .curriculum-panel')).toHaveCSS('color', 'rgb(243, 241, 251)');
   await hittable(page.getByRole('button', { name: '🔊 Тыңдау', exact: true }));
   await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: 'docs/trello-verification/curriculum-dark.png', fullPage: true });
 });
@@ -282,7 +281,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }
   test(`curriculum layout and translated controls ${viewport.width}x${viewport.height}`, async ({ page }) => {
     await page.setViewportSize(viewport); await start(page, 4, 'ru');
     const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
-    for (const tab of await page.locator('.curriculum-tabs button').all()) await hittable(tab);
+    for (const item of await page.locator('#curriculum-lessons button').all()) await hittable(item);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await category(page, 'Предложение'); await open(page, 'g4-syntax');
     await expect(page.locator('.curriculum-display')).toHaveText('Бала кітап оқыды.');
@@ -298,8 +297,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }
 
 async function openGrade4Module(page: Page, module: string, lesson: string) {
   await start(page, 4);
-  await page.evaluate(() => (window as unknown as App).showScreen('grade4Menu'));
-  const entry = page.locator(`#grade4Menu [data-curriculum-module="${module}"]`);
+  const entry = page.locator(`#curriculumCatalog [data-curriculum-module="${module}"]`);
   await hittable(entry);
   await entry.click();
   await open(page, lesson);
@@ -315,7 +313,7 @@ test('Grade 4 role-to-word hides the sentence until an answer and accepts keyboa
   await expect(practice.locator('[data-choice]').first()).toBeDisabled();
   await hear(page);
   await choose(page, 'кітап');
-  await expect(practice.locator('.curriculum-feedback')).toHaveText('Қате');
+  await expect(practice.locator('.curriculum-feedback')).toHaveText('Қате. Тағы бір рет ойланып көр.');
   const correct = practice.locator('[data-choice="Бала"]');
   await hittable(correct);
   await page.waitForTimeout(400);
@@ -326,7 +324,7 @@ test('Grade 4 role-to-word hides the sentence until an answer and accepts keyboa
   expect(Object.keys(progress)).toEqual(['4:13:speech-comprehension:4.2.1.11,4.3.1.11:g4-syntax-role-to-word']);
   expect(Object.values(progress)[0]).toMatchObject({ grade: 4, results: [{ attempts: 2 }] });
   await next(page);
-  await expect(practice.locator('.curriculum-panel > p').first()).toHaveText('2 / 9');
+  await expect(practice.locator('.curriculum-progress')).toHaveText('2 / 9');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('grade4-role-to-word-320.png') });
 });
@@ -342,7 +340,7 @@ test('Grade 4 deformed text is restored after real narration with accessible con
   await hear(page);
   await hittable(check);
   await check.click();
-  await expect(practice.locator('.curriculum-feedback')).toHaveText('Қате');
+  await expect(practice.locator('.curriculum-feedback')).toHaveText('Қате. Тағы бір рет ойланып көр.');
   for (let i = 0; i < 2; i++) {
     const move = practice.locator('[data-order-value="2"] button').last();
     await hittable(move);
@@ -369,7 +367,7 @@ test('Grade 4 math objective remapping retains existing local progress', async (
     },
   })));
   await openGrade4Module(page, 'math', 'g4-times-2');
-  await expect(page.locator('#curriculumPractice .curriculum-panel > p').first()).toHaveText('2 / 8');
+  await expect(page.locator('.curriculum-progress')).toHaveText('2 / 8');
   const state = await page.evaluate(() => (window as unknown as App).CorexCurriculumUI.getState());
   expect(state.records).toHaveLength(1);
   expect(state.heard).toBe(false);

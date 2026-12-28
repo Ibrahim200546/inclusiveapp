@@ -1,0 +1,8 @@
+.alippe-item:focus-visible { outline:3px solid var(--sv-wave); outline-offset:3px; }
+.alippe-item { font:inherit; padding:4px; gap:2px; }
+.alippe-item-icon { font-size:24px; line-height:1.2; }
+.alippe-item-letter { font-size:18px; font-weight:bold; color:var(--sv-ink); }
+.alippe-word { font-size:10px; color:var(--sv-ink-soft); margin-top:0; }
+.alippe-audio-error { font-size:14px; color:var(--sv-berry); text-align:center; }
+.alippe-popup-word svg, .alippe-popup-actions svg { flex:none; width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.alippe-popup-actions { display:flex; align-items:center; justify-content:center; gap:8px; margin-top:20px; }

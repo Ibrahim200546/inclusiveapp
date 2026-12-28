@@ -1,0 +1,61 @@
+/*
+ * «Аспаптар»: the instrument cards of the listening task and of the grade 3 quiz.
+ * A wide card shows the drawing, a thin divider and the name in a row; a narrow one stacks them.
+ * `.exercise.exercise` beats the common answer styles, whatever the order of the files.
+ */
+html body:not(#sv-a):not(#sv-b) {
+  & .exercise.exercise button.instrument-card {
+    --hue: #7c66e0; --card: var(--sv-surface); --edge: color-mix(in srgb, var(--sv-wave) 20%, var(--sv-line));
+    container: instrument / inline-size; position: relative; display: block; min-width: 0; min-height: var(--height); padding: 0;
+    border: 2px solid var(--edge); border-radius: 28px; background: var(--card);
+    box-shadow: 0 2px 0 var(--edge), 0 12px 24px -14px color-mix(in srgb, #26263f 30%, transparent);
+  }
+  & .exercise.exercise button.instrument-card:has([data-instrument="guitar"], [data-instrument="drum"], [data-instrument="violin"]) { --hue: #f26a8d; }
+  & .exercise.exercise button.instrument-card:has([data-instrument="asatayak"], [data-instrument="sybyzgy"], [data-instrument="kobyz"]) { --hue: #2fa57a; }
+  & .exercise.exercise button.instrument-card:has([data-instrument="trumpet"], [data-instrument="zhetigen"]) { --hue: #3f8fe0; }
+  & .exercise.exercise button.instrument-card:not(:disabled):hover { --edge: var(--sv-wave); }
+  & .exercise.exercise button.instrument-card:disabled { --card: var(--sv-paper); --edge: var(--sv-line); box-shadow: none; }
+  & .exercise.exercise button.instrument-card[aria-pressed="true"] { --card: var(--sv-wave-soft); --edge: var(--sv-wave); }
+  & .exercise.exercise button.instrument-card:is([data-tone="correct"], .is-correct) { --hue: var(--sv-mint); --card: var(--sv-mint-fill); --edge: var(--sv-mint); }
+  & .exercise.exercise button.instrument-card:is([data-tone="wrong"], .is-wrong) { --hue: var(--sv-berry); --card: var(--sv-berry-fill); --edge: var(--sv-berry); }
+
+  & .exercise.exercise .instrument-face {
+    --art: calc(var(--height) * .66);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: calc(var(--height) - 4px); padding: 4px 8px 6px; box-sizing: border-box;
+  }
+  /* The wave in the corner; it keeps inside the round corners while a drawing may leave the card. */
+  & .exercise.exercise .instrument-wave { position: absolute; inset: 0; overflow: hidden; border-radius: 26px; pointer-events: none; }
+  & .exercise.exercise .instrument-wave svg { position: absolute; right: 0; bottom: 0; width: 32%; height: 46%; fill: color-mix(in srgb, var(--sv-wave) 9%, transparent); }
+  & .exercise.exercise .instrument-card:is([data-tone], .is-correct, .is-wrong) .instrument-wave svg { fill: color-mix(in srgb, var(--hue) 10%, transparent); }
+
+  & .exercise.exercise .instrument-picture { position: relative; display: grid; place-items: center; flex: none; width: calc(var(--art) * 1.75); max-width: 100%; height: var(--art); font-size: calc(var(--art) * .7); }
+  & .exercise.exercise .instrument-picture::before { content: ''; position: absolute; inset: 10% 14% 4%; border-radius: 50%; background: color-mix(in srgb, var(--hue) 17%, var(--card)); }
+  & .exercise.exercise .instrument-picture img { position: relative; display: block; width: auto; max-width: none; height: calc(var(--art) * 1.04); transition: transform .2s ease; }
+  & .exercise.exercise button.instrument-card:not(:disabled):hover .instrument-picture img { transform: translateY(-2px) rotate(-2deg); }
+  & .exercise.exercise button.instrument-card:disabled:not([data-tone], .is-correct, .is-wrong) .instrument-picture { opacity: .5; }
+  & .exercise.exercise .instrument-note { position: absolute; width: calc(var(--art) * .19); height: auto; fill: color-mix(in srgb, var(--hue) 55%, var(--card)); }
+  & .exercise.exercise .instrument-note path { fill: none; stroke: color-mix(in srgb, var(--hue) 55%, var(--card)); stroke-width: 2; stroke-linejoin: round; }
+  & .exercise.exercise .instrument-note path.is-beam { stroke-width: 3.5; }
+  & .exercise.exercise .instrument-note:first-child { top: 12%; left: 2%; }
+  & .exercise.exercise .instrument-note:nth-child(2) { right: 2%; bottom: 14%; }
+  & .exercise.exercise .instrument-name { position: relative; min-width: 0; max-width: 100%; font: 700 1.125rem/1.25 var(--sv-font-text); overflow-wrap: break-word; }
+
+  & .exercise.exercise .sound-quiz-cards:has(.instrument-card) { --height: clamp(60px, 27cqh, 160px); }
+  @media (max-width: 640px) { & .exercise.exercise .sound-quiz-cards:has(.instrument-card) { --height: clamp(60px, 14cqh, 116px); } }
+
+  @container instrument (min-width: 270px) {
+    & .exercise.exercise .instrument-face { --art: calc(var(--height) * .94); flex-direction: row; justify-content: flex-start; gap: 0; padding: 0 12px 0 3%; }
+    & .exercise.exercise .instrument-picture { width: min(47%, calc(var(--art) * 1.75)); margin-left: calc((47% - min(47%, var(--art) * 1.75)) / 2); margin-right: calc((47% - min(47%, var(--art) * 1.75)) / 2); }
+    & .exercise.exercise .instrument-picture::before { inset: 14% 13% 8%; }
+    & .exercise.exercise .instrument-picture img { height: min(var(--art) * 1.1, 37cqw); margin-top: calc(var(--art) * -.12); }
+    & .exercise.exercise .instrument-note { width: clamp(12px, 4.8cqw, 26px); }
+    & .exercise.exercise .instrument-note:first-child { top: 20%; left: 0; }
+    & .exercise.exercise .instrument-note:nth-child(2) { right: 0; bottom: 20%; }
+    & .exercise.exercise .instrument-name { flex: 1; margin-left: 4%; padding-left: 5%; font-size: clamp(1.125rem, 6cqw, 1.625rem); text-align: left; }
+    & .exercise.exercise .instrument-name::before {
+      content: ''; position: absolute; left: 0; top: 50%; width: 2px; height: calc(var(--height) * .4); border-radius: 1px;
+      background: color-mix(in srgb, var(--sv-wave) 24%, var(--sv-line)); transform: translateY(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { & .exercise.exercise .instrument-picture img { transition: none; transform: none !important; } }
+}

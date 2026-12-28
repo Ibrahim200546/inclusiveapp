@@ -1,0 +1,20 @@
+/* Parts of the voice modes that the exercise frame (exercise/exercise.css) does not have. */
+html body:not(#sv-a):not(#sv-b) {
+  & .exercise.voice-mode-practice .exercise-answers.dv-cards { --height: clamp(100px, 40cqh, 260px); }
+  & .dv-card { display: grid; min-width: 0; }
+  & .exercise .dv-card > button { gap: 6px; }
+  & .exercise .dv-card > button[aria-pressed="true"] { border-color: var(--sv-wave); background: var(--sv-wave-soft); }
+  & .dv-animal-frame { display: block; width: 100%; height: calc(var(--height) * .52); }
+  & .dv-animal-frame img { display: block; width: auto; margin: 0 auto; max-width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+  & .dv-listen { color: var(--sv-wave-ink); font: 700 .9375rem/1.3 var(--sv-font-display); }
+  /* The picture shows the strength of the voice, and only while the voice sounds. */
+  & .dv-shake { animation: dv-shake-anim .6s infinite; }
+  & .dv-pulse { animation: dv-pulse-anim 1.4s ease-in-out infinite; }
+  & .dv-float { animation: dv-float-anim 2s ease-in-out infinite; }
+  @media (max-width: 640px) { & .exercise.voice-mode-practice .exercise-answers.dv-cards { --height: clamp(104px, 27cqh, 190px); } }
+  @media (max-height: 560px) and (min-width: 560px) { & .exercise.voice-mode-practice .exercise-answers.dv-cards { --height: clamp(100px, 42cqh, 150px); } }
+  @media (prefers-reduced-motion: reduce) { & .dv-animal-frame { animation: none !important; } }
+}
+@keyframes dv-shake-anim { 0%,100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes dv-pulse-anim { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes dv-float-anim { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }

@@ -1,41 +1,16 @@
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
-import { createReadStream, readFileSync, statSync } from "node:fs";
+import { createReadStream, statSync } from "node:fs";
 
-function liveExercisePreview(): Plugin {
-  function isPractice(pathname: string) {
-    return ["/practice", "/practice/", "/practice/index.html"].includes(pathname);
-  }
+function liveExercisePreview() {
   return {
     name: "live-exercise-preview",
-    generateBundle() {
-      this.emitFile({ type: "asset", fileName: "practice/index.html",
-        source: readFileSync(path.resolve("public/original/index2.html"), "utf8") });
-    },
-    configurePreviewServer(server: import("vite").PreviewServer) {
-      server.middlewares.use((req, _res, next) => {
-        const url = new URL(req.url || "/", "http://localhost");
-        if (isPractice(url.pathname)) req.url = "/practice/index.html" + url.search;
-        next();
-      });
-    },
     configureServer(server: import("vite").ViteDevServer) {
       const folder = path.join(server.config.publicDir, "original");
-      const entry = path.join(folder, "index2.html");
-      server.middlewares.use((req, res, next) => {
-        const url = new URL(req.url || "/", "http://localhost");
-        if (url.pathname !== "/original/index2.html" && !isPractice(url.pathname)) return next();
-        if (!["GET", "HEAD"].includes(req.method || "")) return next();
-        const client = '<script type="module">import { createHotContext } from "/@vite/client"; createHotContext("/original/index2.html").on("exercise-change", () => location.reload());</script>';
-        res.setHeader("Content-Type", "text/html; charset=utf-8");
-        res.setHeader("Cache-Control", "no-store");
-        if (req.method === "HEAD") { res.end(); return; }
-        res.end(readFileSync(entry, "utf8").replace("</head>", client + "</head>"));
-      });
       server.watcher.on("change", (file) => {
         if (path.resolve(file).startsWith(folder + path.sep)) {
-          server.ws.send({ type: "custom", event: "exercise-change" });
+          server.ws.send({ type: "full-reload", path: "/index.html" });
         }
       });
     },
@@ -74,20 +49,6 @@ function localVoiceBinaryPlugin() {
   };
 }
 
-function noApplicationApi() {
-  const deny = (req: import("node:http").IncomingMessage, res: import("node:http").ServerResponse, next: () => void) => {
-    if (!/^\/api(?:[/?]|$)/.test(req.url || "")) return next();
-    res.statusCode = 404;
-    res.end();
-  };
-  return {
-    name: "no-application-api",
-    configureServer(server: import("vite").ViteDevServer) { server.middlewares.use(deny); },
-    configurePreviewServer(server: import("vite").PreviewServer) { server.middlewares.use(deny); },
-  };
-}
-
-// https://vitejs.dev/config/
 export default defineConfig(() => {
   return {
     server: {
@@ -100,7 +61,7 @@ export default defineConfig(() => {
         ignored: ["**/android/**", "**/ios/**", "**/release*/**", "**/docs/experiments/**", "**/test-results*/**", "**/playwright-report/**", "**/docs/trello-verification/**"],
       },
     },
-    plugins: [noApplicationApi(), liveExercisePreview(), react(), localVoiceBinaryPlugin()],
+    plugins: [liveExercisePreview(), react(), localVoiceBinaryPlugin()],
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),
@@ -108,8 +69,11 @@ export default defineConfig(() => {
     },
     build: {
       rollupOptions: {
+        input: path.resolve(__dirname, "index.html"),
         output: {
           manualChunks(id) {
+            if (id.includes('/features/practice/data/curriculum.json')) return 'curriculum-content';
+            if (id.includes('/features/practice/data/') && /(?:voice-map|voiceover-map|audioPreload)/.test(id)) return 'practice-audio-data';
             if (!id.includes("node_modules")) {
               return undefined;
             }

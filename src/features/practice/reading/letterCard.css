@@ -1,0 +1,38 @@
+/* A letter of the alphabet: a card over the menu or over a task. */
+html body:not(#sv-a):not(#sv-b) {
+  & :is(.exercise, .menu-main, .task-content-wrapper) > #alippeWordDisplay {
+    display: grid; grid-template-columns: auto auto; align-content: center; justify-content: center; place-items: center; gap: 12px 24px;
+    width: auto; min-width: 0; max-width: 560px; height: fit-content; box-sizing: border-box; margin: auto; padding: 24px; overflow: auto;
+    border: 1px solid var(--sv-line-strong); border-radius: 24px; background: var(--sv-surface); color: var(--sv-ink);
+  }
+  & .exercise > #alippeWordDisplay { position: absolute; z-index: 30; inset: calc(var(--bar) + 8px) 16px 8px; max-height: calc(100% - var(--bar) - 16px); box-shadow: var(--sv-shadow); }
+  /* The menu and «Лягушка» scroll, so their card stays in the window; the shade covers the letters behind it. */
+  & :is(.menu-main, .task-content-wrapper) > #alippeWordDisplay { position: fixed; z-index: 100; inset: 8px 16px; max-height: calc(100dvh - 16px); box-shadow: 0 0 0 100vmax rgba(22, 20, 42, .5); }
+  /* An old screen would clip the shade. */
+  & .task-content-wrapper > #alippeWordDisplay { box-shadow: var(--sv-shadow); }
+  & :is(.exercise, .menu-main, .task-content-wrapper) > #alippeWordDisplay {
+    &::before, &::after { display: none; }
+    & > :is(img, div, h1) { position: static; margin: 0; }
+    & .alippe-popup-icon { grid-area: 1 / 1; font-size: 4rem; line-height: 1.1; }
+    & #alippeWordLetter { grid-area: 1 / 2; font-size: 5.5rem; }
+    & .alippe-mouth { grid-area: 2 / 1 / 3 / -1; width: 118px; height: 84px; border: 1px solid var(--sv-line); box-shadow: none; }
+    & .alippe-popup-words { grid-area: 3 / 1 / 4 / -1; display: grid; gap: 8px; }
+    & .alippe-popup-word { width: 280px; max-width: 100%; min-height: 52px; margin: 0 !important; padding: 6px 18px; border: 1px solid var(--sv-line-strong); border-radius: 16px; background: var(--sv-surface); color: var(--sv-ink) !important; box-shadow: none !important; transform: none; font: 700 1.375rem/1.3 var(--sv-font-text); }
+    & .alippe-popup-word:hover { border-color: var(--sv-wave); background: var(--sv-wave-soft) !important; }
+    & .alippe-popup-word svg { color: var(--sv-wave); }
+    & .alippe-popup-actions { grid-area: 4 / 1 / 5 / -1; }
+    & .alippe-popup-actions .btn { display: grid; place-items: center; min-width: 52px; min-height: 48px; margin: 0; padding: 8px 12px; border: 1px solid var(--sv-line-strong); border-radius: 14px; background: var(--sv-surface); color: var(--sv-ink); box-shadow: none; font: 700 1rem/1.3 var(--sv-font-display); }
+    & .alippe-popup-actions .btn:hover { border-color: var(--sv-wave); }
+    & .alippe-popup-actions .alippe-popup-close { padding-inline: 24px; }
+    & button:focus-visible { outline: 3px solid var(--sv-wave); outline-offset: 2px; }
+  }
+  /* A phone on its side: the words stand beside the letter. */
+  @media (max-height: 560px) and (min-width: 560px) {
+    & :is(.exercise, .menu-main, .task-content-wrapper) > #alippeWordDisplay {
+      grid-template-columns: auto auto auto; max-width: 640px; padding: 12px 20px; gap: 6px 24px;
+      & .alippe-mouth { grid-area: 2 / 1 / 3 / 3; }
+      & .alippe-popup-words { grid-area: 1 / 3 / 3 / 4; }
+      & .alippe-popup-actions { grid-area: 3 / 1 / 4 / -1; }
+    }
+  }
+}

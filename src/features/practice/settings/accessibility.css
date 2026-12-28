@@ -1,0 +1,43 @@
+/*
+ * Accessibility preferences, switched from the home screen settings menu.
+ * Classes live on <html> (see accessibility.ts) and apply to every screen.
+ */
+
+/* Large text: everything sized in rem grows, including the home screen. */
+html.sv-large-text {
+  font-size: 118%;
+}
+
+/* High contrast: secondary text becomes full ink, borders and rings darken.
+   body-level tokens win over the :root and body.theme-dark definitions. */
+html.sv-high-contrast body:not(.theme-dark) {
+  --sv-ink: #0b1238;
+  --sv-ink-soft: #0b1238;
+  --sv-line: #4a5486;
+  --sv-line-strong: #1b2559;
+  --sv-wave: #1f45c9;
+  --sv-ring: rgba(27, 37, 89, .38);
+  --sv-surface-2: #dfe6ff;
+}
+
+html.sv-high-contrast body.theme-dark {
+  --sv-ink: #ffffff;
+  --sv-ink-soft: #ffffff;
+  --sv-paper: #070c24;
+  --sv-surface: #121a42;
+  --sv-line: #b4bde6;
+  --sv-line-strong: #ffffff;
+  --sv-wave: #b3c6ff;
+  --sv-ring: rgba(200, 214, 255, .4);
+}
+
+/* Calm motion: no looping or decorative movement anywhere. */
+html.sv-calm-motion *,
+html.sv-calm-motion *::before,
+html.sv-calm-motion *::after {
+  animation-duration: .01ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0s !important;
+  transition-duration: .01ms !important;
+  scroll-behavior: auto !important;
+}

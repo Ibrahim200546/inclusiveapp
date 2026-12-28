@@ -1,0 +1,35 @@
+/* Reading into the microphone: the text, the recording and the teacher's poem; the rest is the exercise frame. */
+html body:not(#sv-a):not(#sv-b) {
+  & .exercise.text-recording .exercise-choices { align-items: center; gap: 12px; }
+  /* Only a long poem scrolls: the task around it keeps its size. */
+  & .exercise.text-recording .g4-reading-passage { display: block; width: 100%; max-height: 56cqh; padding: clamp(14px, 5cqh, 36px) 20px; box-sizing: border-box; overflow-y: auto; }
+  & .exercise.text-recording .g4-reading-text { margin: 0; color: var(--sv-ink); font: 400 clamp(1.25rem, min(5cqh, 5.4cqw), 2rem)/1.6 var(--sv-font-text); text-align: center; overflow-wrap: anywhere; white-space: pre-line; }
+  & .exercise.text-recording .g4-reading-passage[tabindex] .g4-reading-text { font-size: clamp(1.125rem, min(4cqh, 4.6cqw), 1.75rem); line-height: 1.5; }
+  & .exercise.text-recording[data-phase="recording"] .g4-reading-passage { border-color: var(--sv-wave); box-shadow: 0 0 0 2px var(--sv-wave); }
+  & .exercise.text-recording[data-phase="recording"] #g4t3Feedback::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 10px; border-radius: 50%; background: var(--sv-berry); animation: text-recording-dot 1.2s ease-in-out infinite; }
+  & .exercise.text-recording #g4PoemLines { display: flex; align-items: center; justify-content: center; gap: 12px; }
+  & .exercise.text-recording #g4PoemPosition { min-width: 3em; font: 700 1rem/1.4 var(--sv-font-display); font-variant-numeric: tabular-nums; }
+  & .exercise.text-recording #g4ReadingPreview { width: 100%; max-width: 480px; height: 48px; }
+  & .exercise.text-recording .exercise-foot .btn:not(.btn-secondary):disabled { opacity: 1; }
+
+  & #g4ReadingMaterial { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: 24px; box-sizing: border-box; overflow-y: auto; border: 1px solid var(--sv-line); border-radius: 24px; background: var(--sv-surface); color: var(--sv-ink); text-align: left; }
+  & #g4ReadingMaterial::backdrop { background: rgba(22, 20, 42, .5); }
+  & #g4ReadingMaterial form { display: grid; gap: 8px; }
+  & #g4ReadingMaterial :is(h2, p) { margin: 0; text-align: left; }
+  & #g4ReadingMaterial h2 { font-size: 1.5rem; }
+  & #g4ReadingMaterialHint { color: var(--sv-ink-soft); }
+  & #g4ReadingMaterial label { margin-top: 6px; font: 700 1rem/1.4 var(--sv-font-display); }
+  & #g4ReadingMaterial :is(textarea, select) { width: 100%; min-width: 0; min-height: 48px; margin: 0; padding: 10px 14px; box-sizing: border-box; border: 1px solid var(--sv-line-strong); border-radius: 14px; background: var(--sv-surface); color: var(--sv-ink); font: 400 1.125rem/1.5 var(--sv-font-text); }
+  & #g4ReadingMaterial textarea { resize: vertical; }
+  & #g4ReadingMaterial option { color: CanvasText; background: Canvas; }
+  & #g4ReadingMaterialError { color: var(--sv-berry); font-weight: 700; }
+  & #g4ReadingMaterialError:empty { display: none; }
+  & #g4ReadingMaterial .learning-actions { flex-wrap: wrap; justify-content: flex-start; gap: 10px; margin-top: 8px; }
+  & .exercise.text-recording :is(button, textarea, select, .g4-reading-passage):focus-visible { outline: 3px solid var(--sv-wave); outline-offset: 2px; }
+
+  @media (max-height: 560px) and (min-width: 560px) {
+    & .exercise.text-recording .g4-reading-passage { max-height: 62cqh; }
+  }
+}
+@keyframes text-recording-dot { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .text-recording #g4t3Feedback::before { animation: none !important; } }

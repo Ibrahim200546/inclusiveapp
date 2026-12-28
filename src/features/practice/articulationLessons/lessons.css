@@ -1,0 +1,163 @@
+/* «Артикуляция», «Жоғалған Қ», «Күзгі оқиға». The frame is exercise/exercise.css; below it are the pictures and their movement. */
+html body:not(#sv-a):not(#sv-b) {
+  /* ---------- the movement lesson ---------- */
+  & .exercise.movement-lesson .movement-stage { gap: 8px; padding: 14px; }
+  & #artModuleStage { display: grid; place-items: center; width: 100%; }
+  & #artModuleStage .art-vector-lesson { width: min(100%, calc(var(--stage) * 1.4286)); }
+  & .exercise.movement-lesson { --stage: calc(100cqh - 170px); }
+  & .movement-time { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 560px; }
+  & .movement-time label:first-child { flex: 1; min-width: 0; }
+  & .movement-time input { display: block; width: 100%; min-height: calc(44px / var(--fit, 1)); margin: 0; accent-color: var(--sv-wave); cursor: pointer; }
+  & .movement-time select { min-height: calc(44px / var(--fit, 1)); }
+  & .movement-steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: step; text-align: left; font-size: 1.0625rem; line-height: 1.45; }
+  & .movement-steps li { position: relative; padding-left: 44px; min-height: 32px; align-content: center; counter-increment: step; }
+  & .movement-steps li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--sv-wave-soft); color: var(--sv-wave-ink); font: 800 .9375rem/1 var(--sv-font-display); }
+  & .exercise.movement-lesson .movement-guide { align-items: stretch; gap: 14px; padding: 20px 24px; }
+  & .exercise.movement-lesson .movement-guide h3 { margin: 0; color: var(--sv-ink); font: 700 1.125rem/1.3 var(--sv-font-display); text-align: left; }
+  & .exercise.movement-lesson input:focus-visible { outline: 3px solid var(--sv-wave); outline-offset: 2px; }
+
+  @media (min-width: 1001px) and (min-height: 561px) {
+    & .exercise.movement-lesson .exercise-main { flex-direction: row; align-items: safe center; gap: 28px; }
+    & .exercise.movement-lesson .exercise-lead { flex: 1 1 0; }
+    & .exercise.movement-lesson .exercise-choices { flex: 1.4 1 0; }
+    & .exercise.movement-lesson .movement-help { display: none; }
+  }
+  @media not all and (min-width: 1001px) and (min-height: 561px) {
+    & .exercise.movement-lesson .movement-guide { display: none; }
+  }
+  @media (max-width: 1000px) and (min-height: 561px), (max-width: 559px) {
+    & .exercise.movement-lesson { --stage: calc(100cqh - 330px); }
+  }
+  @media (max-width: 640px) and (max-height: 640px) {
+    & .exercise.movement-lesson .instruction { display: none; }
+    & .exercise.movement-lesson { --stage: 130px; }
+    & .exercise.movement-lesson .movement-stage { flex-direction: column; padding: 8px; gap: 4px; }
+    & .exercise.movement-lesson .movement-stage .learning-feedback { flex: none; }
+  }
+  @media (max-height: 560px) and (min-width: 560px) {
+    & .exercise.movement-lesson { --stage: calc(100cqh - 100px); }
+    & .movement-stage .learning-feedback { font-size: 1rem; }
+  }
+
+  /* ---------- the picture games ---------- */
+  & .exercise.picture-game .game-card { flex-direction: row; gap: 24px; padding: 16px; }
+  & .game-scene { flex: none; height: clamp(110px, 38cqh, 300px); aspect-ratio: 560 / 320; margin: 0; overflow: hidden; border-radius: 18px; }
+  & .asg-root .game-scene { aspect-ratio: 540 / 320; }
+  & .game-scene svg { display: block; width: 100%; height: 100%; }
+  & .game-task { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 0; }
+  & .exercise.picture-game button.exercise-source { --size: clamp(60px, 13cqh, 96px); --ring: clamp(6px, 1.6cqh, 12px); }
+  & .qsa-word { display: flex; justify-content: center; gap: 4px; font: 700 clamp(1.75rem, 7cqh, 3rem)/1.3 var(--sv-font-text); }
+  & .qsa-word .qsa-missing { min-width: 1.1em; border-bottom: 3px solid var(--sv-wave); border-radius: 10px 10px 4px 4px; background: var(--sv-wave-soft); color: var(--sv-wave-ink); }
+  & .qsa-word .qsa-revealed { border-color: var(--sv-mint); background: var(--sv-mint-fill); color: var(--sv-mint); }
+  & .exercise .asg-sentence { margin: 0; color: var(--sv-ink); font: 700 clamp(1.25rem, 5cqh, 2rem)/1.3 var(--sv-font-text); }
+  & .exercise.asg-root .exercise-answers { --height: clamp(56px, 30cqh, 230px); }
+  & .game-answer svg:not(.exercise-mark) { flex: 1 1 0; min-height: 0; width: auto; max-width: 100%; border-radius: 12px; }
+  & .exercise.picture-game button.game-answer { height: var(--height); }
+  & .exercise.picture-game button.game-answer:disabled:not([data-tone]) svg { opacity: .5; }
+  & .exercise.picture-game button.game-answer .exercise-mark { padding: 3px; border-radius: 50%; background: var(--sv-surface); }
+  & .game-badge { display: block; width: clamp(110px, 34cqh, 200px); height: auto; margin: 12px auto; }
+
+  /* Small screens: picture answers are rows, so their words keep one line. */
+  @media (max-width: 640px), (max-height: 560px) {
+    & .exercise.picture-game .game-card { gap: 8px; padding: 8px; }
+    & .game-scene { flex: 0 1 auto; height: auto; width: 50%; max-height: 40cqh; }
+    & .qsa-word { gap: 2px; font-size: clamp(1.25rem, 6.4vw, 1.75rem); }
+    & .exercise .asg-sentence { font-size: 1.125rem; }
+    & .exercise.asg-root .exercise-answers:not(.learning-number-grid) { --height: clamp(56px, 16cqh, 96px); grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    & .exercise.picture-game button.game-answer { flex-direction: row; justify-content: flex-start; gap: 14px; padding: 4px 44px 4px 6px; text-align: left; }
+    & .exercise.picture-game button.game-answer svg:not(.exercise-mark) { flex: none; height: 100%; }
+    & .exercise.picture-game button.game-answer .exercise-mark { top: calc(50% - 16px); }
+    & .exercise.picture-game .game-card .learning-feedback { font-size: .875rem; line-height: 1.25; }
+  }
+  @media (max-width: 640px) and (max-height: 640px) {
+    & .exercise.picture-game .instruction { display: none; }
+  }
+  @media (max-height: 560px) and (min-width: 560px) {
+    & .exercise.asg-root .exercise-answers:not(.learning-number-grid) { --height: clamp(56px, 24cqh, 80px); }
+    & .exercise.picture-game:not([data-result]) .instruction { display: none; }
+  }
+}
+
+.art-vector-lesson {
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  isolation: isolate;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f0f5fc;
+  line-height: 0;
+}
+.art-vector-lesson .art-lesson-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 10 / 7;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+.art-vector-lesson .art-phase-dots {
+  opacity: .9;
+}
+@media (prefers-contrast: more) {
+  .art-vector-lesson {
+    outline: 2px solid var(--sv-wave);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art-vector-lesson *,
+  .art-vector-lesson *::before,
+  .art-vector-lesson *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.qsa-root .qsa-rabbit-body { transform-origin:280px 249px; animation:qsa-rabbit-breathe 3s ease-in-out infinite; }
+.qsa-root .qsa-ear-left { transform-origin:258px 173px; animation:qsa-ear 4.2s ease-in-out infinite; }
+.qsa-root .qsa-ear-right { transform-origin:294px 170px; animation:qsa-ear 4.2s 1s ease-in-out infinite; }
+.qsa-root .qsa-wolf-chest { transform-origin:287px 218px; animation:qsa-wolf-breathe 4s ease-in-out infinite; }
+.qsa-root .qsa-blink { transform-box:fill-box; transform-origin:center; animation:qsa-blink 5s infinite; }
+.qsa-root .qsa-star { transform-box:fill-box; transform-origin:center; animation:qsa-star 3s ease-in-out infinite alternate; }
+.qsa-root .qsa-tortoise-head { transform-origin:376px 226px; animation:qsa-nod 3.2s ease-in-out infinite; }
+.qsa-root[data-solved="true"] .qsa-rabbit-body { animation:qsa-rabbit-hop .95s ease-in-out 3; }
+.qsa-root[data-solved="true"] .qsa-wolf-head { transform-origin:270px 160px; animation:qsa-wolf-howl 2.2s ease-in-out 2; }
+.qsa-root[data-solved="true"] .qsa-howl-ring { animation:qsa-howl 2.2s ease-out 2; }
+.qsa-root[data-solved="true"] .qsa-tortoise-body { animation:qsa-walk 3s ease-in-out forwards; }
+.qsa-root[data-solved="true"] .qsa-tortoise-leg { transform-box:fill-box; transform-origin:top; animation:qsa-leg .6s ease-in-out 5 alternate; }
+.qsa-root[data-solved="true"] .qsa-tortoise-leg.qsa-leg-back { animation-delay:.3s; }
+@keyframes qsa-rabbit-breathe { 0%,100% { transform:scale(1); } 50% { transform:scale(1.014,.994); } }
+@keyframes qsa-wolf-breathe { 0%,100% { transform:scale(1); } 50% { transform:scale(1.012,1.015); } }
+@keyframes qsa-ear { 0%,80%,100% { transform:rotate(0deg); } 88% { transform:rotate(-5deg); } 95% { transform:rotate(4deg); } }
+@keyframes qsa-blink { 0%,44%,48%,100% { transform:scaleY(1); } 46% { transform:scaleY(.12); } }
+@keyframes qsa-star { from { opacity:.4; transform:scale(.8); } to { opacity:1; transform:scale(1.1); } }
+@keyframes qsa-nod { 0%,100% { transform:rotate(-2deg); } 50% { transform:rotate(3deg); } }
+@keyframes qsa-rabbit-hop { 0%,100% { transform:translateY(0) scale(1); } 18% { transform:translateY(3px) scale(1.025,.97); } 48% { transform:translateY(-30px) scale(.985,1.03); } 80% { transform:translateY(0) scale(1.04,.96); } }
+@keyframes qsa-wolf-howl { 0%,100% { transform:rotate(0deg); } 35%,65% { transform:rotate(-12deg); } }
+@keyframes qsa-howl { 0%,25%,100% { opacity:0; } 35% { opacity:.75; transform:translate(0,0); } 80% { opacity:0; transform:translate(-15px,-18px); } }
+@keyframes qsa-walk { 0% { transform:translateX(0); } 100% { transform:translateX(34px); } }
+@keyframes qsa-leg { from { transform:rotate(-12deg); } to { transform:rotate(12deg); } }
+@media(prefers-reduced-motion:reduce) { .qsa-root *, .qsa-root *::before, .qsa-root *::after { animation:none !important; transition:none !important; } }
+.asg-root .asg-leaf { transform-box:fill-box; transform-origin:center; animation:asg-leaf 5s ease-in-out infinite; }
+.asg-root .asg-leaf.asg-delay { animation-delay:-2.4s; }
+.asg-root .asg-child { transform-origin:290px 260px; animation:asg-breathe 3.5s ease-in-out infinite; }
+.asg-root .asg-scarf { transform-origin:304px 182px; animation:asg-scarf 1.8s ease-in-out infinite; }
+.asg-root .asg-wind { animation:asg-wind 3.2s ease-in-out infinite; }
+.asg-root .asg-rain-line { animation:asg-rain .85s linear infinite; }
+.asg-root .asg-rain-line.asg-delay { animation-delay:-.4s; }
+.asg-root .asg-eye { transform-box:fill-box; transform-origin:center; animation:asg-blink 5s infinite; }
+.asg-root .asg-snow { animation:asg-snow 5s linear infinite; }
+.asg-root .asg-butterfly { transform-origin:384px 170px; animation:asg-butterfly 2.8s ease-in-out infinite; }
+.asg-root[data-solved="true"] .asg-child { animation:asg-celebrate 1.4s ease-in-out 2; }
+@keyframes asg-leaf { 0% { transform:translate(-9px,-12px) rotate(-22deg); opacity:.2; } 15% { opacity:1; } 70% { opacity:1; } 100% { transform:translate(28px,68px) rotate(135deg); opacity:0; } }
+@keyframes asg-breathe { 0%,100% { transform:scale(1); } 50% { transform:scale(1.007,1.012); } }
+@keyframes asg-scarf { 0%,100% { transform:rotate(-4deg); } 50% { transform:rotate(9deg); } }
+@keyframes asg-wind { 0%,100% { opacity:.15; transform:translateX(-12px); } 50% { opacity:.7; transform:translateX(14px); } }
+@keyframes asg-rain { from { transform:translate(5px,-12px); } to { transform:translate(-8px,22px); } }
+@keyframes asg-blink { 0%,43%,48%,100% { transform:scaleY(1); } 46% { transform:scaleY(.1); } }
+@keyframes asg-snow { from { transform:translateY(-12px); } to { transform:translate(8px,27px); } }
+@keyframes asg-butterfly { 0%,100% { transform:translateY(-5px) rotate(-5deg); } 50% { transform:translate(7px,4px) rotate(7deg); } }
+@keyframes asg-celebrate { 0%,100% { transform:translateY(0) rotate(0); } 35% { transform:translateY(-6px) rotate(-2deg); } 70% { transform:translateY(-3px) rotate(2deg); } }
+@media(prefers-reduced-motion:reduce) { .asg-root *, .asg-root *::before, .asg-root *::after { animation:none !important; transition:none !important; } }
+.game-answer * { animation: none !important; }

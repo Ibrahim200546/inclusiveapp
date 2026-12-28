@@ -7,7 +7,7 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   await page.addInitScript(() => { Object.defineProperty(window, 'SharedWorker', { value: undefined, configurable: true }); localStorage.setItem('profileLang', 'kk'); localStorage.setItem('eduCorexGuestLoginNoticeShown', 'true'); });
   await page.route('**/js/phoneme-worker.js*', route => route.fulfill({ contentType: 'text/javascript', body: 'self.onmessage=({data})=>self.postMessage({id:data.id,ready:true});' }));
-  await page.goto('http://127.0.0.1:8322/original/index2.html', { waitUntil: 'domcontentloaded' });
+  await page.goto('http://127.0.0.1:8322/', { waitUntil: 'domcontentloaded' });
   await page.evaluate(() => window.showScreen('learningHubScreen'));
   await expect(page.locator('#learningHubScreen select')).toHaveCount(0);
   await page.locator('#learningHubScreen .radial-item').filter({ hasText: 'Санды тап' }).click();
@@ -26,7 +26,7 @@ try {
     const found = [...document.querySelectorAll('#learningPracticeScreen [data-number]')].map(n => n.getBoundingClientRect());
     return found.every(b => b.left >= 0 && b.right <= innerWidth) && document.documentElement.scrollWidth <= innerWidth;
   }); expect(layouts).toBe(true);
-  await page.evaluate(() => { window.initSpatialGame(); window.showScreen('grade0SpatialMatrixScreen'); });
+  await page.evaluate(() => { window.showScreen('grade0SpatialMatrixScreen'); });
   await expect(page.locator('.spatial-cell').first()).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   expect(errors).toEqual([]);
   const result = { passed: true, browserVersion: browser.version(), realLocalAudio: true, handwrittenDigits: 10, repeatedDropletCycles: 2, horizontalOverflow: false, transparentSpatialCells: true, pageErrors: errors, scope: 'New exercise UI and real bundled MP3; phoneme worker stubbed' };

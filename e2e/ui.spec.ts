@@ -19,64 +19,52 @@ const sizes = [
 ];
 
 for (const viewport of sizes) for (const locale of ['kk', 'ru']) for (const theme of ['light', 'dark']) {
-  test(`radial ${viewport.width}x${viewport.height} ${locale} ${theme}`, async ({ page }) => {
+  test(`menu ${viewport.width}x${viewport.height} ${locale} ${theme} fits`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.addInitScript(({ locale, theme }) => {
       localStorage.setItem('locale', locale);
       localStorage.setItem('theme', theme);
-      localStorage.setItem('eduCorexGuestLoginNoticeShown', 'true');
+     
     }, { locale, theme });
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto('/original/index2.html');
-    const menu = page.locator('#mainRadialMenu');
-    const center = menu.locator(':scope > .radial-center-btn');
-    const items = menu.locator(':scope > .radial-item');
-    await expect(items).toHaveCount(4);
-    for (let cycle = 0; cycle < 3; cycle++) {
-      await center.click();
-      await expect(menu).toHaveClass(/active/);
-      // Measure the final orbit. Scrolling during the droplet animation would
-      // align the starting position rather than the button's destination.
-      await expect.poll(() => menu.evaluate(element => element.getAnimations({ subtree: true })
-        .some(animation => animation.playState === 'running'
-          && animation.effect?.getTiming().iterations !== Infinity))).toBe(false);
-      for (const item of await items.all()) {
-        await expectHittable(item);
-        await expect.poll(() => item.evaluate(element => {
-          const a = element.getBoundingClientRect();
-          const b = element.parentElement!.querySelector('.radial-center-btn')!.getBoundingClientRect();
-          return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-        })).toBe(false);
-      }
-      await center.click();
-      await expect(menu).not.toHaveClass(/active/);
-      for (const item of await items.all()) await expect(item).toHaveCSS('pointer-events', 'none');
-    }
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.goto('/');
+    await expect(page.locator('[data-grade]')).toHaveCount(4);
+    const layout = await page.evaluate(() => ({
+      horizontal: document.documentElement.scrollWidth > innerWidth,
+      barFits: Array.from(document.querySelectorAll('.menu-bar > *')).every(element => element.getBoundingClientRect().right <= innerWidth),
+      cut: Array.from(document.querySelectorAll('.menu button')).filter(element => element.scrollWidth > element.clientWidth).map(element => element.textContent),
+    }));
+    expect(layout).toEqual({ horizontal: false, barFits: true, cut: [] });
+    for (const control of await page.locator('[data-grade], .menu-modules button').all()) await expectHittable(control);
+    await expectHittable(page.locator('#menuSettingsButton'));
+    await expectHittable(page.locator(`#top-lang-btn-${locale === 'kk' ? 'ru' : 'kk'}`));
+    await page.screenshot({ path: test.info().outputPath('menu.png') });
     expect(errors).toEqual([]);
   });
 }
 
-for (const viewport of sizes.filter(size => size.width < 1280)) {
-  test(`navigation ${viewport.width}x${viewport.height}`, async ({ page }) => {
-    await page.setViewportSize(viewport);
-    await page.addInitScript(() => localStorage.setItem('locale', 'kk'));
-    await page.goto('/about');
-    const button = page.getByRole('button', { name: 'Навигация мәзірі', exact: true });
-    await expect(button).toHaveAttribute('aria-controls', 'landing-mobile-menu');
-    await expect(button).toHaveAttribute('aria-expanded', 'false');
-    await expectHittable(button);
-    await button.click();
-    await expect(button).toHaveAttribute('aria-expanded', 'true');
-    const menu = page.locator('#landing-mobile-menu');
-    await expectHittable(menu.getByRole('link').last());
-    await page.keyboard.press('Escape');
-    await expect(menu).toHaveCount(0);
-    await expect(button).toHaveAttribute('aria-expanded', 'false');
-    await expect(button).toBeFocused();
-    const bottom = page.locator('nav.fixed');
-    for (const link of await bottom.getByRole('link').all()) await expectHittable(link);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+for (const theme of ['light', 'dark']) {
+  test(`first frame uses the ${theme} menu page colour`, async ({ page }) => {
+    await page.addInitScript(theme => localStorage.setItem('theme', theme), theme);
+    // Block the app script so the page is checked as it looks before React runs.
+    await page.route('**/src/features/practice/main.tsx*', route => route.abort());
+    await page.route('**/assets/*.js', route => route.abort());
+    await page.goto('/', { waitUntil: 'domcontentloaded' });
+    const paint = await page.evaluate(() => ({
+      html: getComputedStyle(document.documentElement).backgroundColor,
+      body: getComputedStyle(document.body).backgroundColor,
+      photo: getComputedStyle(document.body, '::before').backgroundImage,
+    }));
+    const paper = theme === 'dark' ? 'rgb(22, 20, 42)' : 'rgb(250, 249, 246)';
+    expect(paint).toEqual({ html: paper, body: paper, photo: 'none' });
   });
 }
+
+test('the old /original/index2.html address opens the menu at /', async ({ page }) => {
+  await page.goto('/original/index2.html?exercise=repeat-rhythm#x');
+  await page.waitForURL(url => url.pathname === '/' && url.search === '?exercise=repeat-rhythm' && url.hash === '#x');
+  await page.goto('/original/index2.html');
+  await page.waitForURL(url => url.pathname === '/');
+  await expect(page.locator('[data-grade]')).toHaveCount(4);
+});

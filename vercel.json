@@ -6,43 +6,7 @@
       "destination": "https://huggingface.co/qnighy/wav2vec2-xlsr-53-espeak-cv-ft-ONNX/resolve/d2987af7ae07d53eafee15dc7190479062faa1e8/onnx/model_q4.onnx"
     },
     {
-      "source": "/about",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/program",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/materials",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/methodology",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/results",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/contact",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/download",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/login",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/practice",
-      "destination": "/practice/index.html"
-    },
-    {
-      "source": "/practice-new",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ]

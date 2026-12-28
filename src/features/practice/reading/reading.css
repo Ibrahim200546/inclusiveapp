@@ -1,0 +1,51 @@
+/* Reading by syllables and the reading pyramids: parts that the exercise frame (exercise/exercise.css) does not have. */
+html body:not(#sv-a):not(#sv-b) {
+  & .reading .reading-form { display: flex; gap: 10px; width: 100%; max-width: 640px; margin: 0 auto; }
+  & .reading .reading-form input { flex: 1 1 0; min-width: 0; }
+  & .reading :is(.reading-form input, button):focus-visible { outline: 3px solid var(--sv-wave); outline-offset: 2px; }
+  & .reading .reading-form .btn { flex: none; min-height: calc(48px / var(--fit, 1)); color: var(--sv-wave); }
+
+  /* ---------- the text to read ---------- */
+  & .exercise.reading .reading-text { flex-flow: column nowrap; }
+  & .reading .reading-text { min-height: clamp(96px, 34cqh, 300px); gap: 10px; padding: 16px; box-sizing: border-box; }
+  /* Many rows: only the card scrolls, the rest of the task keeps its size. */
+  & .reading .reading-text[data-long] { justify-content: safe center; max-height: 50cqh; overflow-y: auto; }
+  & .reading .reading-text[data-long] > * { flex: none; }
+  & .reading .reading-empty { color: var(--sv-ink-soft); font-size: 1.125rem; }
+  & .reading .reading-row { display: flex; justify-content: center; gap: 10px; max-width: 100%; }
+  & .reading .reading-text button {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 8px; min-width: 64px; min-height: calc(44px / var(--fit, 1)); padding: 6px 18px; box-sizing: border-box;
+    border: 1px solid var(--sv-line-strong); border-radius: 16px; background: var(--sv-surface); color: var(--sv-ink); box-shadow: none; font: 700 1.75rem/1.25 var(--sv-font-text);
+  }
+  & .reading .reading-text button:hover { border-color: var(--sv-wave); }
+  & .reading .reading-text button.active { border-color: var(--sv-wave); background: var(--sv-wave-soft); color: var(--sv-wave-ink); box-shadow: 0 0 0 2px var(--sv-wave); }
+  /* The part that a row adds to the one above it. */
+  & .reading .reading-text span[data-new] { padding: 0 6px; border-radius: 8px; background: var(--sv-wave-soft); color: var(--sv-wave-ink); }
+  & .reading .reading-text button.active span[data-new] { background: var(--sv-surface); }
+
+  /* One word in syllables: an arc under each. */
+  & .reading #tynsbyDisplay { flex-flow: row wrap; gap: 8px 6px; }
+  & .reading .reading-text button.tynsby-syllable { flex-flow: column nowrap; gap: 2px; min-width: 56px; padding: 6px 10px; border-color: transparent; background: transparent; font-size: clamp(2rem, 13cqh, 4rem); line-height: 1.15; }
+  & .reading .reading-text button.tynsby-syllable:hover { border-color: var(--sv-line-strong); }
+  & .reading .reading-text button.tynsby-syllable.active { border-color: var(--sv-wave); background: var(--sv-wave-soft); }
+  & .reading .tynsby-syllable svg { width: 100%; height: 14px; overflow: visible; }
+  & .reading .tynsby-syllable path { fill: none; stroke: var(--sv-wave); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  & .reading .tynsby-space { width: 24px; }
+
+  & .exercise.reading .reading-status { margin-top: 10px; font-size: 1.0625rem; }
+  & .reading .reading-status p { margin: 0; }
+  & .reading .reading-status p:not(:empty) + .learning-context-progress { display: none; }
+
+  @media (max-width: 640px), (max-height: 560px) {
+    & .reading .reading-text { gap: 8px; padding: 10px; }
+    & .reading .reading-text button { font-size: 1.375rem; padding: 4px 14px; }
+    & .reading .reading-text button.tynsby-syllable { font-size: 2.25rem; }
+    & .reading .reading-form input { padding-inline: 12px; font-size: 1.125rem; }
+    & .reading .reading-form .btn { padding-inline: 14px; }
+  }
+  @media (max-height: 560px) and (min-width: 560px) {
+    & .reading .reading-text { min-height: 60cqh; }
+    & .reading .reading-text[data-long] { max-height: 78cqh; }
+    & .reading[data-mode="syllables"] .reading-text { flex-flow: row wrap; align-content: center; gap: 12px 28px; }
+  }
+}

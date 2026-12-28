@@ -1,0 +1,18 @@
+/* Parts of «Is there a voice?» that the exercise frame (exercise/exercise.css) does not have. */
+html body:not(#sv-a):not(#sv-b) {
+  & .exercise .voice-teacher { gap: 12px; width: 100%; max-width: 760px; margin: 0 auto; box-sizing: border-box; padding: 20px; }
+  & .voice-teacher label { font: 700 1.25rem/1.35 var(--sv-font-text); }
+  & .voice-teacher p { margin: 0; color: var(--sv-ink-soft); font-size: 1.0625rem; line-height: 1.45; }
+  & .voice-teacher input { width: 100%; max-width: 420px; min-width: 0; min-height: 48px; box-sizing: border-box; padding: 9px 12px; border: 1px solid var(--sv-line-strong); border-radius: 14px; color: var(--sv-ink); font: 600 1rem/1.4 var(--sv-font-display); }
+  & .voice-teacher input::file-selector-button { margin-right: 12px; padding: 5px 14px; border: 0; border-radius: 10px; background: var(--sv-wave-soft); color: var(--sv-wave-ink); font: inherit; font-weight: 700; cursor: pointer; }
+  & .voice-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  & .voice-presence video { display: block; width: auto; max-width: 100%; height: clamp(110px, 40cqh, 340px); margin: 0 auto; border-radius: 20px; object-fit: contain; background: #16142a; }
+  & .exercise .voice-teacher:not([hidden]) ~ video { height: clamp(100px, 30cqh, 260px); }
+  & .exercise .voice-teacher video { height: clamp(100px, 30cqh, 240px); }
+  & .voice-presence .learning-feedback:empty { display: none; }
+  @media (max-width: 640px), (max-height: 560px) {
+    & .exercise .voice-teacher { gap: 8px; padding: 12px; }
+    & .voice-teacher p { font-size: .9375rem; line-height: 1.35; }
+    & .voice-presence .exercise-actions .btn { padding-inline: 14px; font-size: .9375rem; line-height: 1.2; }
+  }
+}

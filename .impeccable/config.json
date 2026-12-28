@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/features/practice/exercise/exercise.css"
+        ],
+        "createdAt": "2026-12-24T15:44:56.055Z",
+        "reason": "Claude: false positive, the flagged full-width bottom bar has border-radius: 0"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "src/features/practice/articulationLessons/lessons.css"
+        ],
+        "createdAt": "2026-12-25T15:21:16.473Z",
+        "reason": "Claude decided: .qsa-missing is the fill-in-the-blank slot of a letter; the underline marks the gap, it is not a card accent"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+/*
+ * Desktop and laptop fit. The container keeps 20px above and below every screen,
+ * so a screen sized as the whole viewport always scrolled by 40px.
+ */
+@media (min-width: 769px) {
+  :root { --fit-height: calc(100dvh - 40px); }
+
+  .screen > .task-flex-container[style*="100vh"] { height: var(--fit-height) !important; }
+
+  .curriculum-screen {
+    min-height: var(--fit-height);
+    padding-block: 24px;
+  }
+  .curriculum-panel .curriculum-actions { margin-block: 12px; }
+  .curriculum-panel :is(.curriculum-support, .curriculum-feedback) { margin-block: 8px; }
+
+  /* These paddings clear the phone bar, which is hidden here. */
+  .learning-wrap,
+  .recognition-screen .learning-wrap { padding-bottom: 12px; }
+  .learning-wrap .learning-actions { margin-block: 10px; }
+
+  /* Orbits take the height that is left, not a fixed square. */
+  .screen .exercise-orbit.radial-menu-container {
+    max-width: min(540px, max(300px, calc(100dvh - 320px)));
+    margin: 12px auto !important;
+  }
+  .learning-wrap:has(> .learning-stages) > .exercise-orbit.radial-menu-container {
+    max-width: min(540px, max(300px, calc(100dvh - 395px)));
+  }
+  #g0TaskSyllables .task-content-wrapper { padding-block: 12px !important; }
+  #g0TaskSyllables .task-box { margin-block: 0 !important; }
+  #g0TaskSyllables .letter-circle-container {
+    max-width: min(650px, max(300px, calc(100dvh - 345px))) !important;
+    margin: 12px auto !important;
+  }
+}
+
+/* Short laptop screens: pictures follow the height of the window. */
+
+/* Picture games on short, wide screens: the picture beside the question. */

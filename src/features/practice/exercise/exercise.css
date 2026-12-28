@@ -1,0 +1,374 @@
+/*
+ * Answer exercises in the new design (Figma frames 13–24, 26, 27): listening tasks,
+ * the choice exercises, programme lessons and the sound quizzes. Markup: ExerciseFrame.tsx.
+ * Colours come from theme/edu-tokens.css. The `html body:not(#…)` prefix beats the legacy
+ * stylesheets in public/original/, as in the rest of the theme layer.
+ */
+html body:not(#sv-a):not(#sv-b) {
+  /* A task fills the screen exactly: bar, task, bottom bar. ExerciseMain sets --fit below 1
+     when a task is too long; its own scrolling is only the last resort. */
+  &:has(.screen.active .exercise) { height: auto; overflow: visible !important; }
+  & .container:has(> .screen.active .exercise) { max-width: none; height: auto; padding: 0; overflow: visible; }
+  & .screen.active:has(> .exercise) { contain: none; content-visibility: visible; animation: none; max-width: none; min-height: 0; height: auto !important; margin: 0; padding: 0 !important; overflow: visible !important; }
+
+  & .exercise {
+    --bar: 80px;
+    --gap: clamp(8px, 2.2vh, 20px);
+    position: relative; display: flex; flex-direction: column; width: 100%; max-width: none; height: 100dvh; min-height: 0; overflow: hidden; margin: 0; padding: 0;
+    border-radius: 0; background: var(--sv-paper) !important; color: var(--sv-ink); font-family: var(--sv-font-text); line-height: 1.35; text-align: center;
+  }
+  & .exercise [hidden] { display: none !important; }
+  & .exercise button { margin: 0; cursor: pointer; }
+  & .exercise button:disabled { cursor: default; }
+
+  /* ---------- bar ---------- */
+  & .exercise .exercise-bar {
+    position: relative; flex: none; display: flex; align-items: center; gap: 24px; height: var(--bar); margin: 0; padding: 12px 260px 12px 24px; box-sizing: border-box;
+    border-bottom: 1px solid var(--sv-line); background: var(--sv-surface); text-align: left;
+  }
+  & .exercise .exercise-back {
+    display: flex; align-items: center; gap: 8px; min-width: 48px; min-height: 48px; padding: 0 16px 0 12px; border: 1px solid transparent; border-radius: 14px;
+    background: transparent; color: var(--sv-wave); font: 700 1rem/1.2 var(--sv-font-display);
+  }
+  & .exercise .exercise-back:hover { border-color: var(--sv-line); background: var(--sv-wave-soft); }
+  & .exercise :is(.exercise-back, .exercise-source, .exercise-mark, .exercise-answers-label) svg,
+  & .exercise svg.exercise-mark { flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  & .exercise .exercise-back svg { width: 24px; height: 24px; }
+  & .exercise .exercise-note { color: var(--sv-ink-soft); font: 600 .9375rem/1.3 var(--sv-font-display); }
+  & .exercise .exercise-progress { position: absolute; left: 50%; top: 50%; width: min(352px, 34%); transform: translate(-50%, -50%); text-align: center; }
+  & .exercise .exercise-count { margin: 0 0 6px; white-space: nowrap; color: var(--sv-ink-soft); font: 700 .9375rem/1.3 var(--sv-font-display); }
+  & .exercise .exercise-steps { display: flex; gap: 6px; }
+  & .exercise .exercise-steps i { flex: 1; height: 8px; border-radius: 4px; background: var(--sv-line); }
+  & .exercise .exercise-steps i.is-done { background: var(--sv-wave); }
+  & .exercise .exercise-steps i.is-part { background: linear-gradient(to right, var(--sv-wave) calc(var(--part) * 100%), var(--sv-line) 0); }
+
+  /* Theme and language sit in the bar and scroll away with it. */
+  &:has(.screen.active .exercise) .top-right-controls { position: absolute; inset: 0 32px auto auto; width: auto; max-width: none; height: var(--exercise-bar, 80px); margin: 0; display: flex; justify-content: center; }
+  &:has(.screen.active .exercise) .top-lang-switch { padding: 3px; border: 1px solid var(--sv-line); border-radius: 14px; background: var(--sv-paper); }
+  &:has(.screen.active .exercise) .top-lang-switch .profile-lang-btn { min-width: 44px; min-height: 40px; border-radius: 10px; font: 700 .9375rem/1 var(--sv-font-display); }
+  &:has(.screen.active .exercise) .top-lang-switch .profile-lang-btn.active { background: var(--sv-wave); color: var(--sv-surface); }
+  &:has(.screen.active .exercise) .btn:not(.btn-secondary, .btn-success, .exercise-next) { color: var(--sv-surface); }
+
+  /* ---------- task ---------- */
+  & .exercise .exercise-main {
+    container-type: size; position: relative; flex: 1 1 0; min-height: 0; overflow: hidden auto; width: 100%; max-width: 1112px; margin: 0 auto; padding: var(--gap) 24px; box-sizing: border-box;
+    display: flex; flex-direction: column; justify-content: safe center; gap: var(--gap);
+  }
+  /* Reduced motion gives everything a tiny transition; a zoom that lags would spoil the measuring in ExerciseMain. */
+  & .exercise :is(.exercise-lead, .exercise-choices) { zoom: var(--fit, 1); transition: none !important; min-width: 0; display: flex; flex-direction: column; }
+  & .exercise .exercise-lead { gap: var(--gap); }
+  & .exercise h2 { margin: 0; color: var(--sv-ink); font: 700 clamp(1.5rem, 2.4vw, 2rem)/1.3 var(--sv-font-text); text-align: center; text-wrap: balance; }
+  & .exercise h2:focus-visible { outline: 0 !important; } /* focus only moves the reading position here */
+  & .exercise :is(.instruction, .sound-quiz-hint) { max-width: 760px; margin: 2px auto 0; color: var(--sv-ink-soft); font-size: 1.125rem; line-height: 1.45; }
+  & .exercise .exercise-eyebrow { min-height: 1.4em; margin: 0 0 2px; color: var(--sv-wave-ink); font: 800 .875rem/1.4 var(--sv-font-display); text-transform: uppercase; letter-spacing: .02em; }
+  & .exercise[data-result="wrong"] .exercise-eyebrow { color: var(--sv-berry); }
+  & .exercise[data-result="correct"] .exercise-eyebrow { color: var(--sv-mint); }
+  & .exercise .curriculum-step-title { margin: 0 auto; max-width: 820px; color: var(--sv-ink); font-size: 1.25rem; font-weight: 400; line-height: 1.45; }
+
+  & .exercise .exercise-stage { display: grid; grid-template-columns: minmax(0, 1fr) 312px; gap: 24px; margin: 0; }
+  & .exercise .exercise-card {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 0; padding: 16px;
+    border: 1px solid var(--sv-line); border-radius: 24px; background: var(--sv-surface);
+  }
+  & .exercise .exercise-hint { display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 24px; border-radius: 24px; background: var(--sv-mint-fill); color: var(--sv-mint); text-align: left; }
+  & .exercise .exercise-hint > div { display: flex; align-items: center; gap: 12px; font: 800 1.125rem/1.3 var(--sv-font-display); }
+  & .exercise .exercise-hint .menu-mascot { width: 72px; height: 67px; flex: none; }
+  & .exercise .exercise-hint p { margin: 0; color: inherit; font-size: 1.0625rem; line-height: 1.45; }
+  & .exercise .exercise-hint small { font-size: .875rem; }
+
+  /* ---------- the sound source: rings mean «it is playing» ---------- */
+  & .exercise button.exercise-source {
+    --size: clamp(68px, 20cqh, 144px); --ring: clamp(8px, 2.4cqh, 18px);
+    display: grid; place-items: center; flex: none; width: var(--size); height: var(--size); min-height: 0; margin: calc(var(--ring) + 4px); padding: 0; border: 3px solid var(--sv-wave); border-radius: 50%;
+    background: var(--sv-wave); color: var(--sv-surface); box-shadow: 0 0 0 var(--ring) var(--sv-wave-soft); opacity: 1; transition: transform .15s ease;
+  }
+  & .exercise .exercise-source svg { width: 44%; height: 44%; stroke-width: 1.8; }
+  & .exercise button.exercise-source:not(:disabled):hover { transform: scale(1.03); }
+  & .exercise button.exercise-source[data-state="listened"] { background: var(--sv-surface); color: var(--sv-wave); }
+  & .exercise button.exercise-source[data-state="playing"] { animation: exercise-rings 1.5s ease-in-out infinite; }
+  & .exercise button.exercise-source[data-state="idle"]:disabled { border-color: var(--sv-line); background: var(--sv-line); color: var(--sv-ink-soft); }
+  & .exercise button.exercise-source:focus-visible { outline-offset: 18px !important; }
+
+  & .exercise :is(.learning-feedback, .curriculum-feedback, .sound-quiz-feedback) { min-height: 1.45em; margin: 0; padding: 0; color: var(--sv-ink); font-size: 1.1875rem; font-weight: 700; line-height: 1.45; }
+  & .exercise :is(.learning-feedback, .curriculum-feedback):is([data-tone="wrong"], [data-tone="error"], [data-tone="sampleError"]) { color: var(--sv-berry); }
+  & .exercise :is(.learning-feedback, .curriculum-feedback)[data-tone="correct"] { color: var(--sv-mint); }
+
+  /* ---------- answers ---------- */
+  & .exercise .exercise-answers-label { margin: 0 0 10px; color: var(--sv-ink); font: 700 1rem/1.4 var(--sv-font-display); }
+  & .exercise .exercise-answers-label[data-locked="true"] { color: var(--sv-ink-soft); font-weight: 600; }
+  & .exercise .exercise-answers { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 14px; max-width: none; margin: 0; padding: 0; }
+  & .exercise .curriculum-simple-choices { margin: 0 !important; }
+  & .exercise .exercise-answers { --height: clamp(56px, calc(30cqh / var(--rows)), 160px); }
+  & .exercise button.exercise-answer {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: var(--height); padding: 8px;
+    border: 2px solid var(--sv-line); border-radius: 24px; background: var(--sv-surface); color: var(--sv-ink); box-shadow: none; opacity: 1;
+    font: 700 1.25rem/1.35 var(--sv-font-text); text-align: center; transition: border-color .15s ease;
+  }
+  & .exercise button.exercise-answer:not(:disabled, [data-tone]):hover { border-color: var(--sv-wave); }
+  & .exercise button.exercise-answer:disabled { background: var(--sv-paper); color: var(--sv-ink-soft); }
+  & .exercise button.exercise-answer:disabled .exercise-picture { opacity: .45; }
+  & .exercise button.exercise-answer[data-tone="correct"] { border-color: var(--sv-mint); background: var(--sv-mint-fill); color: var(--sv-mint); }
+  & .exercise button.exercise-answer[data-tone="wrong"] { border-color: var(--sv-berry); background: var(--sv-berry-fill); color: var(--sv-berry); }
+  & .exercise button.exercise-answer[data-tone] .exercise-picture { opacity: 1; }
+  & .exercise .exercise-picture { display: grid; place-items: center; height: 1.2em; font-size: clamp(1.75rem, calc(var(--height) * .46), 4.25rem); line-height: 1.15; }
+  & .exercise .exercise-picture img { display: block; width: auto; max-width: 100%; height: 1.15em; object-fit: contain; }
+  & .exercise .exercise-caption { max-width: 100%; overflow-wrap: break-word; }
+  & .exercise .exercise-caption[data-short] { font-size: 2.75rem; line-height: 1.2; }
+  & .exercise svg.exercise-mark { position: absolute; top: 12px; right: 12px; width: 26px; height: 26px; stroke-width: 2.6; }
+  & .exercise .learning-number-grid button.exercise-answer { aspect-ratio: auto; padding: 6px; }
+  & .exercise .handwritten-number { width: 100%; height: calc(var(--height) * .7); }
+  /* Letters, syllables and numbers are the picture themselves. */
+  & .exercise button.exercise-answer[data-plain] .exercise-picture { display: none; }
+  & .exercise button.exercise-answer[data-plain][data-short] { font-size: 2.25rem; }
+  & .exercise .curriculum-order-pick .curriculum-scene { width: auto; max-width: 100%; height: calc(var(--height) * .62); max-height: none; }
+  & .exercise .curriculum-order-pick .exercise-picture { height: auto; }
+  & .exercise button.curriculum-order-pick[aria-pressed="true"] { border-color: var(--sv-wave); background: var(--sv-wave-soft); }
+  & .exercise .curriculum-order > div { border: 1px solid var(--sv-line); background: var(--sv-surface); }
+  & .exercise .curriculum-order-controls button { min-width: 52px; border: 1px solid var(--sv-line-strong); border-radius: 14px; color: var(--sv-wave); font: 800 1.25rem/1 var(--sv-font-display); }
+  /* Whole sentences read better one under another. */
+  & .exercise .exercise-answers[data-long] { grid-template-columns: repeat(min(2, var(--columns)), minmax(0, 1fr)); }
+  & .exercise .exercise-answers[data-long] button { font-size: 1.125rem; font-weight: 400; min-height: 56px; }
+  & .exercise .exercise-answers[data-long] .exercise-picture { font-size: 1.75rem; }
+
+  /* ---------- actions ---------- */
+  & .exercise .learning-actions { display: flex; justify-content: center; margin: 0; }
+  & .exercise .btn { min-height: 48px; padding: 10px 20px; border-radius: 14px; box-shadow: none; font: 700 1rem/1.3 var(--sv-font-display); }
+  & .exercise .btn-secondary { border: 1px solid var(--sv-line-strong); background: var(--sv-surface); color: var(--sv-ink); }
+  & .exercise .btn-secondary:not(:disabled):hover { border-color: var(--sv-wave); }
+  & .exercise .btn.exercise-next { min-width: 200px; min-height: 52px; margin: 0; background: var(--sv-wave); color: var(--sv-surface); font-size: 1.125rem; }
+  & .exercise .btn.exercise-next:not(:disabled):hover { background: var(--sv-wave-ink); }
+  & .exercise .btn.exercise-next:disabled { background: var(--sv-line); color: var(--sv-ink-soft); opacity: 1; }
+  & .exercise .learning-rhythm-samples { margin: 12px 0 0; }
+  & .exercise :is(.learning-stages, .curriculum-mode) { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; }
+  & .exercise :is(.learning-stages, .curriculum-mode, .breath-presets) button {
+    min-height: 44px; padding: 6px 16px; border: 1px solid var(--sv-line-strong); border-radius: 22px; outline: 0; background: var(--sv-surface); color: var(--sv-ink); font: 700 1rem/1.2 var(--sv-font-display);
+  }
+  & .exercise .learning-stages button { min-height: calc(44px / var(--fit, 1)); } /* a shrunk task keeps its touch targets */
+  & .exercise :is(.learning-stages, .curriculum-mode, .breath-presets) button[aria-pressed="true"] { border-color: var(--sv-wave); background: var(--sv-wave); color: var(--sv-surface); }
+  & .exercise .exercise-complete { gap: 12px; padding: 28px 16px; }
+  & .exercise :is(.learning-summary, .curriculum-summary) { padding: 0; color: var(--sv-ink); font-size: 1.125rem; line-height: 1.6; }
+
+  /* ---------- parts of single exercises ---------- */
+  & .exercise .exercise-setting { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 0; }
+  & .exercise :is(select, input[type="search"]) { min-height: 48px; padding: 0 14px; border: 1px solid var(--sv-line-strong); border-radius: 14px; background: var(--sv-surface); color: var(--sv-ink); font: 600 1rem/1.2 var(--sv-font-display); }
+  /* Tools for the teacher and extra help open over the task, so they never push it off the screen. */
+  & .exercise .exercise-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+  & .exercise .exercise-tools > details { max-width: none; margin: 0; padding: 0; border: 0; background: none; text-align: left; }
+  & .exercise .exercise-tools > details > summary {
+    display: flex; align-items: center; gap: 8px; min-height: calc(44px / var(--fit, 1)); padding: 0 16px; box-sizing: border-box; border: 1px solid var(--sv-line-strong); border-radius: 22px; background: var(--sv-surface); color: var(--sv-ink);
+    cursor: pointer; font: 700 1rem/1.25 var(--sv-font-display); list-style: none;
+  }
+  & .exercise .exercise-tools > details > summary::-webkit-details-marker { display: none; }
+  & .exercise .exercise-tools > details > summary::after { content: '▾'; margin-left: auto; color: var(--sv-wave); }
+  & .exercise .exercise-tools > details[open] > summary::after { content: '✕'; }
+  & .exercise .exercise-tools > details[open] > summary { position: absolute; z-index: 21; top: 8px; left: 16px; right: 16px; border-radius: 20px 20px 0 0; }
+  & .exercise .exercise-sheet {
+    position: absolute; z-index: 20; top: 8px; bottom: 8px; left: 16px; right: 16px; overflow: auto; box-sizing: border-box; padding: 60px 20px 16px !important;
+    border: 1px solid var(--sv-line-strong); border-radius: 20px; background: var(--sv-surface); color: var(--sv-ink); font-size: 1rem; line-height: 1.5; align-content: start;
+  }
+  /* The help text covers the sound only: the answers stay at hand. */
+  & .exercise .curriculum-support .exercise-sheet { bottom: auto; max-height: 55cqh; font-size: 1.125rem; }
+  & .exercise .exercise-sheet .alippe-panel { margin: 8px 0 0 !important; }
+  /* One row for the choice of a set and the tools beside it. */
+  & .exercise .exercise-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+  & .exercise .exercise-row > * { display: contents; }
+  /* The choice of a set with a tool before it. On phones and low windows it is one row that scrolls sideways. */
+  & .exercise .exercise-set { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+  & .exercise .exercise-set > :is(.exercise-tools, .exercise-strip.learning-stages) { display: contents; }
+  @media (max-width: 640px), (max-height: 560px) {
+    & .exercise .exercise-set { flex-wrap: nowrap; justify-content: flex-start; }
+    & .exercise .exercise-set > .exercise-tools:not(.exercise-strip) { display: block; flex: none; }
+    & .exercise .exercise-set > .exercise-strip.learning-stages { display: flex; flex: 1 1 0; flex-wrap: nowrap; justify-content: flex-start; min-width: 0; margin: -4px 0; padding: 4px 2px; overflow-x: auto; scrollbar-width: none; }
+    & .exercise .exercise-strip button { flex: none; padding-inline: 14px; }
+  }
+  & .exercise .exercise-input {
+    min-height: calc(48px / var(--fit, 1)); margin: 0; padding: 4px 16px; box-sizing: border-box; border: 1px solid var(--sv-line-strong); border-radius: 14px; box-shadow: none;
+    background: var(--sv-surface); color: var(--sv-ink); font: 700 1.25rem/1.3 var(--sv-font-text); text-align: left; text-transform: none;
+  }
+  & .exercise .exercise-input::placeholder { color: var(--sv-ink-soft); font-weight: 400; opacity: 1; }
+  & .exercise .exercise-sheet p { margin: 0 0 10px; }
+  & .exercise details details > summary { min-height: 44px; align-content: center; cursor: pointer; font-weight: 700; }
+  & .exercise .learning-drawing canvas { width: auto; max-width: 100%; max-height: calc(100cqh - 200px); margin: 0 auto 10px; border: 1px solid var(--sv-line-strong); }
+  & .exercise .curriculum-display { width: fit-content; max-width: 820px; margin: 0 auto; padding: 10px 24px; border: 1px solid var(--sv-line); border-radius: 20px; background: var(--sv-surface) !important; color: var(--sv-ink); font-size: clamp(1.375rem, 2.4vw, 1.875rem); line-height: 1.5; }
+  & .exercise .curriculum-display mark { background: var(--sv-wave-soft); color: var(--sv-wave-ink); }
+  & .exercise .curriculum-prompt-image { display: block; width: auto; max-width: 100%; height: auto; max-height: 24cqh; margin: 0 auto; }
+  & .exercise .curriculum-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0; padding: 0; }
+  & .exercise .curriculum-syllable-breakdown { margin: 0; }
+  & .exercise .curriculum-order { margin: 10px 0 0; }
+  & .exercise .curriculum-order > div { flex-wrap: nowrap; padding: 8px 12px; }
+  & .exercise .curriculum-order .curriculum-order-text { flex: 1 1 0; }
+  & .exercise .curriculum-order > div > .curriculum-scene { width: auto; height: 48px; }
+  & .exercise .breath-pyramid li[aria-current="step"] { background: var(--sv-wave-soft); color: var(--sv-wave-ink); }
+
+  /* Sound quiz: a player instead of the round source. */
+  & .exercise .sound-quiz { container-type: size; }
+  & .exercise .sound-quiz-player { width: 100%; max-width: 720px; margin: 0 auto; padding-block: 10px; border: 1px solid var(--sv-line); border-radius: 24px; }
+  & .exercise .sound-quiz-listen { background: var(--sv-wave); color: var(--sv-surface); box-shadow: none; }
+  & .exercise .sound-quiz-cards { gap: 14px; margin: 0; }
+  & .exercise button.sound-quiz-card { position: relative; border: 2px solid var(--sv-line); border-radius: 24px; opacity: 1; }
+  & .exercise button.sound-quiz-card:disabled { background: var(--sv-paper); color: var(--sv-ink-soft); }
+  & .exercise button.sound-quiz-card:disabled .sound-quiz-picture { opacity: .55; }
+  & .exercise button.sound-quiz-card[aria-pressed="true"] { border-color: var(--sv-wave); background: var(--sv-wave-soft); }
+  & .exercise button.sound-quiz-card.is-correct { border-color: var(--sv-mint); background: var(--sv-mint-fill); color: var(--sv-mint); }
+  & .exercise button.sound-quiz-card.is-wrong { border-color: var(--sv-berry); background: var(--sv-berry-fill); color: var(--sv-berry); }
+  & .exercise button.sound-quiz-card:is(.is-correct, .is-wrong) .sound-quiz-picture { opacity: 1; }
+  & .exercise .sound-quiz-picture { width: min(100%, 27cqh, 176px); }
+  & .exercise .singer-teacher > button { margin: 0 auto; }
+
+  /* Ordering needs the room for its cards, so the sound becomes one row. */
+  & .exercise[data-kind="order"] .exercise-card { flex-flow: row wrap; gap: 4px 16px; padding: 6px 14px; }
+  & .exercise[data-kind="order"] button.exercise-source { --size: 60px; --ring: 6px; margin: 8px; }
+  & .exercise[data-kind="order"] .exercise-card > :is(.learning-feedback, .curriculum-feedback) { flex: 1 1 0; min-width: 0; font-size: 1.0625rem; }
+  & .exercise[data-kind="order"] .exercise-card > :is(.learning-feedback, .curriculum-feedback):has(> .exercise-sr-only:only-child) { flex: 0; }
+  & .exercise[data-kind="order"] .exercise-card > .curriculum-actions:not(:has(> button:not([hidden]))) { display: none; }
+  & .exercise[data-kind="order"] .exercise-stage { grid-template-columns: minmax(0, 1fr); }
+  & .exercise[data-kind="order"] .exercise-hint { display: none; }
+
+  /* ---------- bottom: what is going on, and the main button ---------- */
+  & .exercise .exercise-foot { flex: none; display: flex; flex-direction: column; }
+  & .exercise .exercise-foot svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  & .exercise .exercise-tip {
+    display: flex; align-items: center; justify-content: center; gap: 8px; width: calc(100% - 48px); max-width: 1064px; min-height: 48px; margin: 0 auto 16px; padding: 6px 16px; box-sizing: border-box; border-radius: 16px;
+    color: var(--sv-ink-soft); font: 600 .9375rem/1.35 var(--sv-font-display);
+  }
+  & .exercise .exercise-tip[data-kind="correct"] { background: var(--sv-mint-fill); color: var(--sv-mint); font-weight: 700; }
+  & .exercise .exercise-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 84px; padding: 0 max(24px, calc((100% - 1064px) / 2)); box-sizing: border-box; border-top: 1px solid var(--sv-line); background: var(--sv-surface); }
+  & .exercise .exercise-star { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--sv-ink-soft); font: 600 .9375rem/1.35 var(--sv-font-display); }
+  & .exercise .exercise-actions > .exercise-star { margin-right: auto; }
+  & .exercise .exercise-star svg { box-sizing: content-box; padding: 7px; border-radius: 12px; background: #fff0c2; color: #8a5a00; }
+
+  @media (max-width: 1000px) {
+    & .exercise .exercise-note { display: none; }
+    & .exercise .exercise-bar { padding-right: 230px; }
+    & .exercise .exercise-progress { position: static; flex: 1; width: auto; transform: none; }
+    & .exercise .exercise-stage { grid-template-columns: minmax(0, 1fr); }
+    & .exercise .exercise-hint { display: none; }
+    &:has(.screen.active .exercise) .top-right-controls { right: 20px; }
+  }
+  /* Phones and low windows: one bottom row instead of two. */
+  @media (max-width: 640px), (max-height: 700px) {
+    & .exercise .exercise-foot { flex-direction: row; align-items: center; height: 72px; padding: 0 max(16px, calc((100% - 1064px) / 2)); box-sizing: border-box; border-top: 1px solid var(--sv-line); background: var(--sv-surface); }
+    & .exercise .exercise-tip { flex: 1; justify-content: flex-start; width: auto; min-height: 48px; margin: 0; padding: 4px 8px 4px 0; text-align: left; }
+    & .exercise .exercise-tip[data-kind="correct"] { padding-left: 12px; }
+    & .exercise .exercise-actions { height: auto; margin-left: 12px; padding: 0; border: 0; }
+    & .exercise .exercise-actions:not(:has(button:not([hidden]))), & .exercise .exercise-star { display: none; }
+    /* Two buttons need the whole row; the star is the first child. */
+    & .exercise .exercise-tip:has(~ .exercise-actions > :nth-child(3 of :not([hidden]))) { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
+    & .exercise .exercise-foot:has(.exercise-actions > :nth-child(3 of :not([hidden]))) .exercise-actions { flex: 1; justify-content: space-between; margin: 0; }
+    & .exercise .exercise-actions > .btn-secondary { padding-inline: 12px; font-size: .9375rem; line-height: 1.15; }
+  }
+  @media (max-width: 640px) {
+    & .exercise { --bar: 68px; }
+    &:has(.screen.active .exercise) { --exercise-bar: 68px; }
+    & .exercise .exercise-bar { gap: 12px; padding: 8px 210px 8px 12px; }
+    & .exercise .exercise-back { width: 48px; padding: 0; justify-content: center; border-color: var(--sv-line); }
+    & .exercise .exercise-back span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    & .exercise .exercise-count { margin-bottom: 4px; }
+    & .exercise .exercise-steps { gap: 3px; }
+    & .exercise .exercise-steps i { height: 6px; }
+    &:has(.screen.active .exercise) .top-right-controls { right: 12px; }
+    &:has(.screen.active .exercise) .top-lang-switch .profile-lang-btn { min-height: 44px; }
+    & .exercise .exercise-main { padding-inline: 16px; }
+    & .exercise h2 { font-size: 1.5rem; }
+    & .exercise :is(.instruction, .sound-quiz-hint) { font-size: 1rem; }
+    & .exercise .exercise-card { padding: 10px; }
+    & .exercise .exercise-answers:not(.learning-number-grid) { --height: clamp(56px, calc(33cqh / var(--phone-rows)), 124px); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    & .exercise .exercise-answers:not(.learning-number-grid) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+    & .exercise .exercise-answers[data-long] { grid-template-columns: minmax(0, 1fr) !important; }
+    & .exercise button.exercise-answer { padding: 6px; border-radius: 20px; font-size: 1.0625rem; }
+    & .exercise .learning-number-grid { max-width: none; gap: 8px; }
+    & .exercise .learning-number-grid button.exercise-answer { min-height: 60px; padding: 4px; border-radius: 16px; }
+    & .exercise .btn.exercise-next { min-width: 0; padding-inline: 18px; font-size: 1rem; }
+    & .exercise button.sound-quiz-card { min-height: 60px; padding-block: 6px; }
+    & .exercise .sound-quiz-picture { width: 52px; }
+    & .exercise .sound-quiz-listen { width: 60px !important; height: 60px !important; }
+  }
+  @media (max-width: 640px), (max-height: 560px) {
+    & .exercise .curriculum-order > div { justify-content: center; padding: 4px; border: 0; background: none; }
+    & .exercise .curriculum-order > div > :is(.curriculum-scene, .curriculum-order-text) { display: none; } /* the chosen card shows it */
+    & .exercise .curriculum-order { margin-top: 4px; }
+    & .exercise[data-kind="order"] .exercise-answers-label { display: none; } /* the bottom bar says the same */
+    & .exercise[data-kind="order"] .exercise-lead { gap: 6px; }
+    & .exercise[data-kind="order"] .exercise-main { gap: 8px; padding-block: 8px; }
+    & .exercise .curriculum-order-controls button { min-width: 88px; }
+    & .exercise .exercise-answers[data-long] { gap: 6px !important; }
+    & .exercise .exercise-answers[data-long] button { min-height: 48px; padding: 4px 10px; border-radius: 14px; font-size: 1rem; line-height: 1.25; }
+  }
+  @media (max-height: 700px) {
+    /* Lessons carry more text, so on a low screen their sound becomes one row too. */
+    & .exercise[data-kind] .exercise-card { flex-flow: row wrap; gap: 4px 16px; padding: 6px 14px; }
+    & .exercise[data-kind] button.exercise-source { --size: 60px; --ring: 6px; margin: 8px; }
+    & .exercise[data-kind] .exercise-card > :is(.learning-feedback, .curriculum-feedback) { flex: 1 1 0; min-width: 0; font-size: 1.0625rem; }
+    & .exercise[data-kind] .exercise-card > :is(.learning-feedback, .curriculum-feedback):has(> .exercise-sr-only:only-child) { flex: 0; }
+    & .exercise[data-kind] .exercise-card > .curriculum-actions:not(:has(> button:not([hidden]))) { display: none; }
+    & .exercise[data-kind] .exercise-stage { grid-template-columns: minmax(0, 1fr); }
+    & .exercise[data-kind] .exercise-hint { display: none; }
+    & .exercise[data-kind] .exercise-answers { --height: clamp(52px, calc(24cqh / var(--rows)), 110px); }
+    & .exercise[data-kind] :is(.exercise-lead, .exercise-main) { gap: 8px; }
+    & .exercise .breath-pyramid { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin: 4px 0 0; padding: 0; }
+    & .exercise .curriculum-display { padding: 6px 16px; font-size: 1.25rem; line-height: 1.35; }
+  }
+  /* The smallest phones. */
+  @media (max-width: 640px) and (max-height: 640px) {
+    & .exercise .exercise-card { flex-flow: row wrap; gap: 4px 16px; padding: 6px 14px; }
+    & .exercise button.exercise-source { --size: 60px; --ring: 6px; margin: 8px; }
+    & .exercise .exercise-card > :is(.learning-feedback, .curriculum-feedback) { flex: 1 1 0; min-width: 0; font-size: 1.0625rem; }
+    & .exercise .exercise-card > :is(.learning-feedback, .curriculum-feedback):has(> .exercise-sr-only:only-child) { flex: 0; }
+    & .exercise .exercise-card > .curriculum-actions:not(:has(> button:not([hidden]))) { display: none; }
+    & .exercise h2 { font-size: 1.3125rem; }
+    & .exercise .curriculum-step-title { font-size: 1.0625rem; line-height: 1.3; }
+    & .exercise .exercise-tip { font-size: .8125rem; line-height: 1.25; }
+    & .exercise:not([data-result]) .exercise-eyebrow { display: none; }
+    & .exercise .exercise-main { gap: 8px; padding-block: 8px; }
+    & .exercise .exercise-lead { gap: 8px; }
+  }
+  /* A phone on its side: the sound on the left, the answers on the right. */
+  @media (max-height: 560px) and (min-width: 560px) {
+    & .exercise { --bar: 56px; }
+    &:has(.screen.active .exercise) { --exercise-bar: 56px; }
+    & .exercise .exercise-bar { padding-block: 4px; }
+    & .exercise .exercise-foot { height: 60px; }
+    & .exercise .exercise-main { flex-direction: row; align-items: safe center; justify-content: center; gap: 20px; padding-block: 8px; }
+    & .exercise :is(.exercise-lead, .exercise-choices) { flex: 1 1 0; }
+    & .exercise .exercise-lead { gap: 6px; }
+    & .exercise:not([data-result]) .exercise-eyebrow { display: none; }
+    & .exercise h2 { font-size: 1.375rem; }
+    & .exercise .exercise-card { padding: 6px; }
+    & .exercise .exercise-answers:not(.learning-number-grid) { --height: clamp(56px, calc(62cqh / var(--phone-rows)), 124px); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    & .exercise .exercise-answers:not(.learning-number-grid) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+    & .exercise .exercise-answers[data-long] { grid-template-columns: minmax(0, 1fr); }
+    & .exercise .sound-quiz-cards { grid-template-columns: 1fr; gap: 8px; }
+    & .exercise button.sound-quiz-card { flex-direction: row; min-height: 60px; padding: 6px 14px; text-align: left; }
+    & .exercise .sound-quiz-picture { flex: none; width: 52px; }
+  }
+
+  @media (max-height: 560px) and (min-width: 560px) {
+    & .exercise[data-kind="order"] .exercise-choices { flex-grow: 1.7; }
+    & .exercise[data-kind] .exercise-answers:not([data-long]) { --height: clamp(52px, calc(56cqh / var(--phone-rows)), 110px); }
+  }
+
+  /* ---------- shared praise and mistake notices (rewards/runtime.ts): a bottom bar, not a window ---------- */
+  & dialog.notice-dialog { padding: 0; background: none; backdrop-filter: none; }
+  & dialog.notice-dialog[open] { display: flex; align-items: flex-end; }
+  & dialog.notice-dialog .modal-content {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 20px; width: 100%; max-width: none; margin: 0; padding: 16px max(20px, calc((100% - 1064px) / 2)) max(16px, env(safe-area-inset-bottom)); box-sizing: border-box;
+    border: 0; border-top: 3px solid var(--sv-mint); border-radius: 0; background: var(--sv-mint-fill); box-shadow: none; text-align: left; animation: none; transform: none;
+  }
+  & dialog.notice-dialog .modal-content :is(h2, p) { grid-column: 1; margin: 0; color: var(--sv-mint); }
+  & dialog.notice-dialog .modal-content h2 { font-size: 1.375rem; }
+  & dialog.notice-dialog .emoji { display: none; }
+  & dialog.notice-dialog .btn { grid-column: 2; grid-row: 1 / span 2; min-height: 52px; margin: 0; }
+  & #errorModal .modal-content { border-color: var(--sv-berry); background: var(--sv-berry-fill); }
+  & #errorModal .modal-content :is(h2, p) { color: var(--sv-berry); }
+
+  /* The model is a background job; its label must not cover a task. */
+  &:has(.screen.active .exercise:not(.train-practice)) .train-model-status:not([data-state="error"]) { display: none; }
+  /* «Пойыз» listens through it: there the label stands under the bar, away from the buttons. */
+  &:has(.screen.active .train-practice) .train-model-status { top: calc(var(--exercise-bar, 80px) + 4px); bottom: auto; }
+  /* These never listen through the model, so its failure is no news here either. */
+  &:has(.screen.active:is(#g4Task3, #g0TynysByOneBreath, #g0TaskFrog, #g0TaskRepeatRhythm, [data-reading-mode])) .train-model-status { display: none; }
+}
+@keyframes exercise-rings {
+  0%, 100% { box-shadow: 0 0 0 calc(var(--ring) * .7) var(--sv-wave-soft), 0 0 0 calc(var(--ring) * .7) var(--sv-ring); }
+  50% { box-shadow: 0 0 0 var(--ring) var(--sv-wave-soft), 0 0 0 calc(var(--ring) * 1.7) var(--sv-ring); }
+}

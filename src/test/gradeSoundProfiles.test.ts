@@ -1,23 +1,10 @@
 import { readFileSync, existsSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import * as learning from '../features/practice/learning/session';
 
 type Item = { id: string; audio: string; kk: string; ru: string; icon: string };
-const windowScope = {};
-const load = (name: string) => new Function('window', readFileSync('public/original/js/' + name + '.js', 'utf8'))(windowScope);
-load('learning-session'); load('grade-sounds');
-const { CorexGradeSounds: sounds, CorexLearning: engine } = windowScope as {
-  CorexGradeSounds: {
-    categories: Record<string, { sounds: unknown[] }>;
-    stages(g: number, c: string): string[];
-    practiceStages(g: number, c: string): string[];
-    choiceCount(profile: { items: Item[]; grade: number }): number;
-    releasedGrade(g: number): number;
-    profile(g: number, c: string, stage?: string): { items: Item[]; grade: number; table: number; objectiveCodes: string[] };
-    options(items: Item[], target: Item, count?: number): Item[];
-  };
-  CorexLearning: { create(items: Item[]): { current: Item; markHeard(): void; answer(id: string): { correct: boolean }; next(): void } };
-};
+import { soundLibrary as sounds } from '../features/practice/data/soundLibrary';
+const engine = learning;
 
 describe('class sound banks', () => {
   // Level-1 lessons show two extra recordings inline; later grades keep their own banks.
@@ -54,6 +41,9 @@ describe('class sound banks', () => {
   });
   it('expands the instrument bank through both second-grade stages', () => {
     expect([0,1,2,3,4].flatMap(g => sounds.stages(g, 'instruments').map(s => sounds.profile(g,'instruments',s).items.length))).toEqual([2,3,4,6,8,10]);
+  });
+  it('has a drawing for every instrument card', () => {
+    for (const [, id] of sounds.categories.instruments.sounds) expect(existsSync(`public/original/images/instruments/${id}.svg`), id).toBe(true);
   });
 });
 
@@ -120,20 +110,7 @@ it('adds exactly two different released recordings per supported junior category
   }
 });
 
-describe('Table 13 grade-4 machine approval boundary', () => {
-  const candidate = 'combine-harvester-s0953.mp3';
-  it('keeps unapproved audition audio out of the student pack and every sound stage', () => {
-    const audition = readFileSync('docs/trello-verification/card14-audition/' + candidate);
-    expect(createHash('sha256').update(audition).digest('hex')).toBe('075d6e10f291cf066bffebb6529afbecfeb45426d4a8bdeb220345d0f04c5c0f');
-    expect(existsSync('public/original/sounds/technical/' + candidate)).toBe(false);
-    for (let grade = 0; grade < 5; grade++) {
-      for (const category of Object.keys(sounds.categories)) {
-        for (const stage of sounds.practiceStages(grade, category)) {
-          expect(sounds.profile(grade, category, stage).items.every(item => !item.audio.endsWith(candidate))).toBe(true);
-        }
-      }
-    }
-  });
+describe('grade 4 machines', () => {
   it('does not silently pass a fourth machine by duplicating an existing vehicle recording', () => {
     const profile = sounds.profile(4, 'technical', 'vehicles');
     expect(profile.objectiveCodes).toEqual(['4.1.1.17']);

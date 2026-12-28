@@ -1,11 +1,11 @@
 import { test, expect, type Page } from '@playwright/test';
 
-async function prepare(page: Page, locale: string, failFirst = false, path = '/original/index2.html', transient = false) {
+async function prepare(page: Page, locale: string, failFirst = false, path = '/', transient = false) {
   const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
   await page.addInitScript(locale => {
     Object.defineProperty(window, 'SharedWorker', { value: undefined, configurable: true });
     localStorage.setItem('locale', locale); localStorage.setItem('profileLang', locale);
-    localStorage.setItem('eduCorexGuestLoginNoticeShown', 'true');
+   
   }, locale);
   await page.route('**/js/phoneme-worker.js*', route => route.fulfill({
     contentType: 'text/javascript',
@@ -37,7 +37,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }
       const box = element.getBoundingClientRect();
       return box.height <= 32 && box.top > innerHeight * 0.65;
     })).toBe(true);
-    expect(await page.locator('#mainRadialMenu > .radial-center-btn').evaluate(element => {
+    expect(await page.locator('.menu-bar').evaluate(element => {
       const a = element.getBoundingClientRect(), b = document.getElementById('trainModelStatus')!.getBoundingClientRect();
       return a.top < b.bottom && b.top < a.bottom && a.left < b.right && b.left < a.right;
     })).toBe(false);
@@ -65,20 +65,19 @@ test('interrupted preload recovers through the keyboard retry button', async ({ 
   await expect(retry).toBeVisible(); await retry.focus(); await page.keyboard.press('Enter');
   await expect(status).toHaveAttribute('data-state', 'ready'); await expect(retry).toBeHidden();
   expect(await page.workers()[0].evaluate(() => (self as unknown as { loads: number }).loads)).toBe(2);
+  await page.evaluate(() => (window as unknown as { showScreen(id: string): void }).showScreen('g0Task2'));
   await expect(page.locator('#voiceFeedback')).not.toContainText('Тану моделі қолжетімсіз');
   expect(errors).toEqual([]);
 });
 
-test('preparation begins on the landing page before practice is opened', async ({ page }) => {
+test('preparation begins on the grade menu before an exercise is opened', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const errors = await prepare(page, 'kk', false, '/');
   const status = page.locator('#trainModelStatus');
   await expect(status).toHaveAttribute('data-state', 'loading');
   await expect(status).toContainText('27%');
-  const nav = page.locator('.landing-mobile-bottom-nav');
-  await expect(nav).toHaveCount(0);
   const indicatorBox = await status.boundingBox();
-  expect(indicatorBox!.y).toBeGreaterThanOrEqual(0);
+  expect(indicatorBox!.y + indicatorBox!.height).toBeLessThanOrEqual(844);
   expect(errors).toEqual([]);
 });
 

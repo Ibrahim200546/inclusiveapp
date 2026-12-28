@@ -1,0 +1,71 @@
+/*
+ * Palette of the Figma design «EduCorex · Redesign».
+ *
+ * Applies while the menu or an exercise built on `.exercise` is on screen, by giving the
+ * shared --sv-* tokens new values. Screens that have not been moved yet keep the
+ * «Видимый звук» palette from styles/sound-tokens.css.
+ *
+ * The first selector means «no other screen is open», so it also covers the moment
+ * before React renders.
+ */
+@import '@fontsource-variable/nunito/wght.css';
+
+/* index.html paints the first frame in the new page colour; older screens use their own. */
+html:has(.screen.active):not(:has(#curriculumCatalog.active)):not(:has(.screen.active .exercise)) { background: var(--sv-paper); }
+
+html body:not(#sv-a):not(#sv-b):is(:not(:has(.screen.active:not(#curriculumCatalog))), :has(.screen.active .exercise)) {
+  --sv-ink: #26263f;
+  --sv-ink-soft: #66677c;
+  --sv-paper: #faf9f6;
+  --sv-surface: #ffffff;
+  --sv-surface-2: #f3f0fa;
+  --sv-line: #e9e6ef;
+  --sv-line-strong: #a99fcb;
+  --sv-wave: #6550c7;        /* white text on it, or text on white: 6:1 */
+  --sv-wave-soft: #eee9fa;
+  --sv-wave-ink: #503aa6;    /* text on wave-soft */
+  --sv-mint: #28674c;
+  --sv-mint-fill: #e7f3ec;
+  --sv-berry: #a8324f;
+  --sv-berry-fill: #fdeaee;
+  --sv-ring: rgba(101, 80, 199, .14);
+  --sv-font-display: 'Nunito Variable', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+  --sv-radius-control: 14px;
+  --sv-radius-tile: 24px;
+}
+html.sv-dark body:not(#sv-a):not(#sv-b):is(:not(:has(.screen.active:not(#curriculumCatalog))), :has(.screen.active .exercise)) {
+  --sv-ink: #f3f1fb;
+  --sv-ink-soft: #b9b5d0;
+  --sv-paper: #16142a;
+  --sv-surface: #211e3a;
+  --sv-surface-2: #2c2850;
+  --sv-line: #3c3860;
+  --sv-line-strong: #7a70ad;
+  --sv-wave: #b8a8ff;
+  --sv-wave-soft: #38315f;
+  --sv-wave-ink: #d8ceff;
+  --sv-mint: #93dbb9;
+  --sv-mint-fill: #1d3b31;
+  --sv-berry: #ffa3b6;
+  --sv-berry-fill: #47212e;
+  --sv-ring: rgba(184, 168, 255, .16);
+}
+html.sv-high-contrast body:not(#sv-a):not(#sv-b):is(:not(:has(.screen.active:not(#curriculumCatalog))), :has(.screen.active .exercise)) {
+  --sv-ink: #14142b;
+  --sv-ink-soft: #14142b;
+  --sv-line: #66677c;
+  --sv-line-strong: #26263f;
+  --sv-wave: #4a34a8;
+  --sv-wave-ink: #35207f;
+
+  &.theme-dark {
+    --sv-ink: #ffffff;
+    --sv-ink-soft: #ffffff;
+    --sv-paper: #0b0a18;
+    --sv-surface: #16142a;
+    --sv-line: #b9b5d0;
+    --sv-line-strong: #ffffff;
+    --sv-wave: #cfc4ff;
+    --sv-wave-ink: #ffffff;
+  }
+}

@@ -1,12 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -12 272 214">
   <defs>
-    <linearGradient id="f" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4d79a"/><stop offset=".5" stop-color="#e3b86a"/><stop offset="1" stop-color="#c8954a"/></linearGradient>
+    <radialGradient id="sh"><stop offset="0" stop-color="#3a2352" stop-opacity=".34"/><stop offset="1" stop-color="#3a2352" stop-opacity="0"/></radialGradient>
+    <linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffeab4"/><stop offset="0.35" stop-color="#f0c56f"/><stop offset="0.75" stop-color="#cf9440"/><stop offset="1" stop-color="#94601f"/></linearGradient><linearGradient id="r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2657a"/><stop offset="0.5" stop-color="#d23a56"/><stop offset="1" stop-color="#8f1f3a"/></linearGradient>
   </defs>
-  <g transform="translate(100 100) rotate(40) translate(-100 -100)" stroke="#7b5420" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M92 4h16l4 192H88Z" fill="url(#f)"/>
-    <path d="M96 12V186" stroke="#fff8e6" stroke-opacity=".7" stroke-width="3"/>
-    <g fill="#e2445c" stroke="#8c2438" stroke-width="2"><rect x="89" y="30" width="22" height="7" rx="2"/><rect x="88" y="170" width="24" height="7" rx="2"/></g>
-    <g fill="#5a3410" stroke="none"><ellipse cx="100" cy="96" rx="4.5" ry="5.5"/><ellipse cx="100" cy="116" rx="4.5" ry="5.5"/><ellipse cx="100" cy="136" rx="4.5" ry="5.5"/><ellipse cx="100" cy="156" rx="4.5" ry="5.5"/></g>
-    <path d="M92 50h17M92 56h17" stroke="#9b6a2a" stroke-width="2"/>
+  <ellipse cx="118" cy="160" rx="92" ry="13" fill="url(#sh)"/>
+  <g transform="translate(130 96) rotate(60)">
+    <path d="M-10-118H10L12 118H-12Z" fill="url(#t)" stroke="#875a1f" stroke-width="2"/>
+    <ellipse cy="-118" rx="10" ry="4" fill="#5a3410" stroke="#875a1f" stroke-width="1.6"/>
+    <path d="M-12 118C-12 122.500 12 122.500 12 118Z" fill="#94601f"/>
+    <g fill="url(#r)"><path d="M-10.600-102H10.600L10.800-92H-10.800Z"/><path d="M-11.400-30H11.400L11.500-24H-11.500Z"/><path d="M-12.400 92H12.400L12.600 104H-12.600Z"/></g>
+    <path d="M-10.700-88H10.700M-11.500-20H11.500M-12.300 88H12.300" stroke="#a16a26" stroke-width="1.6"/>
+    <g fill="#4a2a0c"><ellipse cx="1" cy="-6" rx="4.6" ry="5.6"/><ellipse cx="1" cy="16" rx="4.6" ry="5.6"/><ellipse cx="1" cy="38" rx="4.6" ry="5.6"/><ellipse cx="1" cy="60" rx="4.6" ry="5.6"/></g>
+    <g fill="none" stroke="#fff2cb" stroke-width="1.4"><path d="M-3 -2A5 6 0 0 0 5 -2"/><path d="M-3 20A5 6 0 0 0 5 20"/><path d="M-3 42A5 6 0 0 0 5 42"/><path d="M-3 64A5 6 0 0 0 5 64"/></g>
+    <path d="M-6-86V-34M-6.500-16V84" stroke="#fffdf0" stroke-opacity=".8" stroke-width="2.6" stroke-linecap="round"/>
   </g>
 </svg>

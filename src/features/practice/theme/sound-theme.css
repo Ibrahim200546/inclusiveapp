@@ -1,0 +1,582 @@
+/*
+ * «Видимый звук» theme layer for the practice app.
+ *
+ * The legacy stylesheets in public/original/ own geometry (sizes, orbits,
+ * positions), which e2e tests measure. This layer only changes how things
+ * look: colour, type, surfaces, borders, shadows. It loads after them.
+ *
+ * Every selector starts with `html body:not(#sv-a):not(#sv-b)`: the two
+ * impossible :not(#id) add ID-level specificity, so this layer beats legacy
+ * rules such as `#levelsScreen #mainRadialMenu > .radial-item > p` without a
+ * pile of per-screen selectors. !important only where the legacy rule has it.
+ *
+ * Vocabulary, used the same way on every screen:
+ *   sun   — the one thing to press now (centre "source" buttons, Next)
+ *   wave  — listening and ordinary actions
+ *   mint  — correct;  berry — try again
+ *   rings — sound spreading from a source; drawn behind every radial menu
+ */
+@import '../../../styles/sound-tokens.css';
+
+/* ---------- page ---------- */
+html body:not(#sv-a):not(#sv-b) {
+  font-family: var(--sv-font-text);
+  /* Andika's default line box is taller than Segoe UI's; e2e tests pin
+     where controls land on short screens, so keep the old rhythm. */
+  line-height: 1.33;
+  background: var(--sv-paper);
+  color: var(--sv-ink);
+  text-shadow: none;
+}
+
+/* Exercise headings stay in Andika: the display face would wrap long
+   Kazakh titles, pushing the task below the fold on phones. The display face
+   is kept for the welcome title, grade numbers and coins. */
+html body:not(#sv-a):not(#sv-b) :is(h1, h2, h3) {
+  font-family: var(--sv-font-text);
+  font-weight: 700;
+  text-shadow: none;
+}
+
+html body:not(#sv-a):not(#sv-b) .header h1 {
+  font-family: var(--sv-font-display);
+  letter-spacing: -.01em;
+}
+
+html body:not(#sv-a):not(#sv-b) :is(button, select, input, textarea) {
+  font-family: inherit;
+}
+
+html body:not(#sv-a):not(#sv-b) :is(button, a, select, input, [role="button"], [tabindex="0"]):focus-visible {
+  outline: 3px solid var(--sv-wave) !important;
+  outline-offset: 3px !important;
+}
+
+/* Glass panels become paper: solid, calm, readable for low-vision kids. */
+html body:not(#sv-a):not(#sv-b) :is(.header, .task-box, .card, .modal-content, .character, .image-card) {
+  background: var(--sv-surface);
+  border: 1px solid var(--sv-line);
+  box-shadow: var(--sv-shadow) !important;
+  color: var(--sv-ink);
+  backdrop-filter: none !important;
+}
+
+html body:not(#sv-a):not(#sv-b) .task-box h2,
+html body:not(#sv-a):not(#sv-b) .learning-wrap h2,
+html body:not(#sv-a):not(#sv-b) .curriculum-panel h2 {
+  color: var(--sv-ink);
+  font-weight: 650;
+}
+
+html body:not(#sv-a):not(#sv-b) :is(.instruction, .learning-wrap p) {
+  color: var(--sv-ink-soft);
+}
+
+html body:not(#sv-a):not(#sv-b) .learning-wrap,
+html body:not(#sv-a):not(#sv-b).theme-dark .learning-wrap,
+html body:not(#sv-a):not(#sv-b) .learning-summary {
+  color: var(--sv-ink);
+  text-shadow: none;
+}
+
+/* ---------- welcome header on the class picker ---------- */
+html body:not(#sv-a):not(#sv-b) .header,
+html body:not(#sv-a):not(#sv-b):has(#levelsScreen.active) .header,
+html body:not(#sv-a):not(#sv-b).theme-dark:has(#levelsScreen.active) .header {
+  background: transparent;
+  border: 0;
+  box-shadow: none !important;
+}
+
+html body:not(#sv-a):not(#sv-b) .header h1,
+html body:not(#sv-a):not(#sv-b):has(#levelsScreen.active) .header h1,
+html body:not(#sv-a):not(#sv-b).theme-dark:has(#levelsScreen.active) .header h1 {
+  color: var(--sv-ink);
+  font-size: clamp(1.6rem, 4.2vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+html body:not(#sv-a):not(#sv-b) .header p,
+html body:not(#sv-a):not(#sv-b):has(#levelsScreen.active) .header p,
+html body:not(#sv-a):not(#sv-b).theme-dark:has(#levelsScreen.active) .header p {
+  color: var(--sv-ink-soft);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-weight: 400;
+  margin-top: 8px;
+}
+
+/* ---------- top controls ---------- */
+html body:not(#sv-a):not(#sv-b) .top-lang-switch,
+html body:not(#sv-a):not(#sv-b) .profile-lang-switch {
+  border: 2px solid var(--sv-line);
+  background: var(--sv-surface);
+  box-shadow: none;
+  border-radius: var(--sv-radius-control);
+  /* Same footprint as before: the fixed control column must not grow,
+     or the profile and coins slide over exercise buttons on short screens. */
+}
+
+html body:not(#sv-a):not(#sv-b) .top-lang-switch .profile-lang-btn {
+  border-radius: var(--sv-radius-control);
+  color: var(--sv-ink-soft);
+  font-weight: 700;
+}
+
+html body:not(#sv-a):not(#sv-b) .top-lang-switch .profile-lang-btn.active {
+  background: var(--sv-ink);
+  color: var(--sv-paper);
+}
+
+/* Theme switch: same footprint, palette colours. */
+html body:not(#sv-a):not(#sv-b) .switch .slider {
+  background-color: var(--sv-surface-2);
+  border: 2px solid var(--sv-line);
+}
+
+html body:not(#sv-a):not(#sv-b) .switch .slider::before {
+  background-color: var(--sv-surface);
+  box-shadow: 0 1px 3px rgba(27, 37, 89, .25);
+}
+
+html body:not(#sv-a):not(#sv-b) .switch .input:checked + .slider {
+  background-color: var(--sv-surface-2);
+}
+
+/* ---------- radial menus: a source with sound rings ---------- */
+html body:not(#sv-a):not(#sv-b) .radial-menu-container {
+  --sv-rings-gap: clamp(30px, 9cqw, 64px);
+  border-radius: 50%;
+  background-image:
+    radial-gradient(circle closest-side, transparent 72%, var(--sv-paper) 100%),
+    repeating-radial-gradient(circle closest-side,
+      transparent 0 calc(var(--sv-rings-gap) - 2px),
+      var(--sv-ring) calc(var(--sv-rings-gap) - 2px) var(--sv-rings-gap));
+}
+
+/* The sun "rays" are replaced by the rings. */
+html body:not(#sv-a):not(#sv-b) .radial-item::before,
+html body:not(#sv-a):not(#sv-b) .screen .radial-menu-container.active > .radial-item::before,
+html body:not(#sv-a):not(#sv-b) #levelsScreen #mainRadialMenu.active > .radial-item::before {
+  display: none !important;
+}
+
+/* Centre: the sound source. Every menu uses the same sun disc so a child
+   learns one rule: press the yellow circle. Inline menu gradients yield. */
+html body:not(#sv-a):not(#sv-b) .radial-center-btn,
+html body:not(#sv-a):not(#sv-b) .screen .exercise-orbit.radial-menu-container > .radial-center-btn,
+html body:not(#sv-a):not(#sv-b) .center-circle {
+  background: var(--sv-sun) !important;
+  color: #1b2559 !important;
+  border: 0 !important;
+  /* Andika, not the display face: centre labels are long Kazakh words in a small
+     disc, and they are read by children. Never break inside a word. */
+  font-family: var(--sv-font-text);
+  font-weight: 700;
+  line-height: 1.1;
+  text-shadow: none !important;
+  box-shadow: 0 6px 0 var(--sv-sun-deep), 0 0 0 12px var(--sv-wave-soft) !important;
+  font-size: clamp(14px, 3.9cqw, 25px) !important;
+  padding: 8px !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+html body:not(#sv-a):not(#sv-b) .radial-center-btn:hover,
+html body:not(#sv-a):not(#sv-b) .center-circle:hover {
+  box-shadow: 0 7px 0 var(--sv-sun-deep), 0 0 0 18px var(--sv-wave-soft) !important;
+}
+
+html body:not(#sv-a):not(#sv-b) .radial-center-btn:active,
+html body:not(#sv-a):not(#sv-b) .center-circle:active {
+  box-shadow: 0 2px 0 var(--sv-sun-deep), 0 0 0 12px var(--sv-wave-soft) !important;
+}
+
+html body:not(#sv-a):not(#sv-b) .radial-center-btn:disabled,
+html body:not(#sv-a):not(#sv-b) .center-circle.disabled {
+  background: var(--sv-surface-2) !important;
+  color: var(--sv-ink-soft) !important;
+  box-shadow: 0 0 0 12px var(--sv-wave-soft) !important;
+}
+
+/* While a recording plays the source pulses: sound you can see. */
+html body:not(#sv-a):not(#sv-b) .radial-center-btn[aria-busy="true"],
+html body:not(#sv-a):not(#sv-b) .center-circle.highlight {
+  background: var(--sv-sun) !important;
+  color: #1b2559 !important;
+  animation: sv-source-pulse 1.4s var(--sv-ease) infinite;
+}
+
+@keyframes sv-source-pulse {
+  0%, 100% { box-shadow: 0 6px 0 var(--sv-sun-deep), 0 0 0 10px var(--sv-wave-soft); }
+  50% { box-shadow: 0 6px 0 var(--sv-sun-deep), 0 0 0 26px transparent; }
+}
+
+/* Menu items: an icon on a paper disc, the label underneath in ink. */
+html body:not(#sv-a):not(#sv-b) .radial-item {
+  color: var(--sv-ink);
+  text-shadow: none !important;
+}
+
+html body:not(#sv-a):not(#sv-b) .radial-item > div:first-child {
+  display: grid;
+  place-items: center;
+  text-shadow: none !important;
+  filter: none;
+}
+
+html body:not(#sv-a):not(#sv-b) .radial-item p,
+html body:not(#sv-a):not(#sv-b) .radial-item > p {
+  background: var(--sv-surface) !important;
+  color: var(--sv-ink) !important;
+  border: 1px solid var(--sv-line);
+  border-radius: 999px !important;
+  text-shadow: none !important;
+  font-family: var(--sv-font-text);
+  font-weight: 700;
+  box-shadow: 0 2px 0 rgba(27, 37, 89, .06);
+}
+
+html body:not(#sv-a):not(#sv-b) .radial-item h3 {
+  color: var(--sv-ink) !important;
+  font-family: var(--sv-font-display);
+  font-weight: 700;
+  text-shadow: none !important;
+}
+
+html body:not(#sv-a):not(#sv-b) .radial-item:hover,
+html body:not(#sv-a):not(#sv-b) .radial-menu-container.active .radial-item:hover {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html body:not(#sv-a):not(#sv-b) .radial-item:hover > p {
+  border-color: var(--sv-wave);
+  color: var(--sv-wave) !important;
+}
+
+/* Class picker: the four grades are paper discs on the ring. */
+html body:not(#sv-a):not(#sv-b) #levelsScreen #mainRadialMenu > .radial-item {
+  background: var(--sv-surface) !important;
+  border: 2px solid var(--sv-line) !important;
+  border-radius: 50% !important;
+  box-shadow: var(--sv-shadow) !important;
+  gap: 0;
+}
+
+html body:not(#sv-a):not(#sv-b) #levelsScreen #mainRadialMenu > .radial-item:hover {
+  border-color: var(--sv-wave) !important;
+}
+
+html body:not(#sv-a):not(#sv-b) #levelsScreen #mainRadialMenu > .radial-item > p {
+  background: none !important;
+  border: 0;
+  box-shadow: none;
+  padding: 0 !important;
+  color: var(--sv-ink-soft) !important;
+  font-weight: 700;
+}
+
+html body:not(#sv-a):not(#sv-b) #levelsScreen #mainRadialMenu > .radial-item > h3 {
+  line-height: 1;
+  margin: 2px 0 4px;
+}
+
+/* Exercise answer orbits: picture on top, caption chip below. */
+html body:not(#sv-a):not(#sv-b) .screen .exercise-picture-orbit.radial-menu-container > button.radial-item > .exercise-orbit-caption {
+  background: var(--sv-surface) !important;
+  color: var(--sv-ink) !important;
+  border: 1px solid var(--sv-line);
+  border-radius: 999px !important;
+  padding: 4px 10px !important;
+  text-shadow: none !important;
+}
+
+/* A phone has no room for pill ends next to the longest Kazakh words. */
+@media (max-width: 600px) {
+  html body:not(#sv-a):not(#sv-b) .screen .exercise-picture-orbit.radial-menu-container > button.radial-item > .exercise-orbit-caption {
+    border-radius: 14px !important;
+    padding: 4px 3px !important;
+  }
+}
+
+html body:not(#sv-a):not(#sv-b) .screen .exercise-picture-orbit.radial-menu-container > button.radial-item > .exercise-orbit-icon {
+  filter: none;
+}
+
+html body:not(#sv-a):not(#sv-b) .screen .exercise-picture-orbit > button.radial-item:not(:disabled):hover > .exercise-orbit-caption {
+  border-color: var(--sv-wave);
+  color: var(--sv-wave) !important;
+}
+
+html body:not(#sv-a):not(#sv-b) .screen .exercise-picture-orbit > button.radial-item[aria-pressed="true"] > .exercise-orbit-caption {
+  background: var(--sv-mint-fill) !important;
+  border-color: var(--sv-mint);
+  color: var(--sv-mint) !important;
+}
+
+html body:not(#sv-a):not(#sv-b) .screen .exercise-orbit.active > button.radial-item {
+  border-color: var(--sv-line) !important;
+  box-shadow: none !important;
+  color: var(--sv-ink);
+}
+
+html body:not(#sv-a):not(#sv-b) .screen .exercise-orbit.active > button.radial-item[aria-pressed="true"] {
+  border-color: var(--sv-mint) !important;
+  box-shadow: 0 0 0 4px var(--sv-mint-fill) !important;
+}
+
+/* Answers are locked until the recording has played: show that plainly. */
+html body:not(#sv-a):not(#sv-b) .radial-menu-container > button.radial-item:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+/* Page dots under paged menus. */
+html body:not(#sv-a):not(#sv-b) :is(.grade-menu-pages, .learning-stages) button {
+  border: 2px solid var(--sv-line);
+  border-radius: 50%;
+  background: var(--sv-surface);
+  color: var(--sv-ink);
+  font-weight: 700;
+}
+
+html body:not(#sv-a):not(#sv-b) .grade-menu-pages span {
+  font-family: var(--sv-font-display);
+  font-weight: 600;
+  color: var(--sv-ink-soft);
+}
+
+/* ---------- letter circles (reading, syllables) ---------- */
+html body:not(#sv-a):not(#sv-b) .option-circle {
+  background: var(--sv-surface) !important;
+  color: var(--sv-ink) !important;
+  border: 2px solid var(--sv-line) !important;
+  box-shadow: var(--sv-shadow) !important;
+  font-family: var(--sv-font-text);
+  text-shadow: none !important;
+}
+
+html body:not(#sv-a):not(#sv-b) .option-circle:hover {
+  border-color: var(--sv-wave) !important;
+  background: var(--sv-surface) !important;
+}
+
+html body:not(#sv-a):not(#sv-b) .option-circle:is(.selected, .active-selection) {
+  background: var(--sv-wave) !important;
+  border-color: var(--sv-wave) !important;
+  color: #fff !important;
+}
+
+/* ---------- buttons ---------- */
+html body:not(#sv-a):not(#sv-b) .btn {
+  background: var(--sv-wave);
+  color: #fff;
+  border: 0;
+  border-radius: var(--sv-radius-control);
+  font-family: var(--sv-font-text);
+  font-weight: 700;
+  text-shadow: none;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--sv-wave) 60%, #000);
+  transition: transform .12s var(--sv-ease), box-shadow .12s var(--sv-ease), background-color .15s ease;
+}
+
+html body:not(#sv-a):not(#sv-b) .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--sv-wave) 60%, #000);
+}
+
+html body:not(#sv-a):not(#sv-b) .btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--sv-wave) 60%, #000);
+}
+
+/* Back / secondary: quiet outline, never competes with the task. */
+html body:not(#sv-a):not(#sv-b) .btn-secondary {
+  background: transparent;
+  color: var(--sv-ink);
+  border: 2px solid var(--sv-line);
+  box-shadow: none;
+}
+
+html body:not(#sv-a):not(#sv-b) .btn-secondary:hover {
+  border-color: var(--sv-ink-soft);
+  box-shadow: none;
+}
+
+html body:not(#sv-a):not(#sv-b) .btn-secondary:active {
+  box-shadow: none;
+}
+
+html body:not(#sv-a):not(#sv-b) .btn-success {
+  background: var(--sv-mint);
+  color: #fff;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--sv-mint) 60%, #000);
+}
+
+html body:not(#sv-a):not(#sv-b).theme-dark .btn-success {
+  color: #0d2a22;
+}
+
+/* "Next" appears once the answer is right: it becomes the sun. */
+html body:not(#sv-a):not(#sv-b) [data-speech-next]:not(:disabled),
+html body:not(#sv-a):not(#sv-b) .learning-actions .btn-primary[data-next]:not(:disabled) {
+  background: var(--sv-sun);
+  color: #1b2559;
+  box-shadow: var(--sv-press);
+}
+
+html body:not(#sv-a):not(#sv-b) .btn:disabled,
+html body:not(#sv-a):not(#sv-b) .learning-wrap button:disabled {
+  opacity: .45;
+  transform: none;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* ---------- answer tiles ---------- */
+html body:not(#sv-a):not(#sv-b) :is(.learning-sound-options, .learning-number-grid) button {
+  background: var(--sv-surface);
+  color: var(--sv-ink);
+  border: 2px solid var(--sv-line);
+  box-shadow: none;
+}
+
+html body:not(#sv-a):not(#sv-b) :is(.learning-sound-options, .learning-number-grid) button:not(:disabled):hover {
+  border-color: var(--sv-wave);
+}
+
+html body:not(#sv-a):not(#sv-b) :is(.learning-sound-options, .learning-number-grid) button[aria-pressed="true"] {
+  background: var(--sv-mint-fill);
+  border-color: var(--sv-mint);
+  color: var(--sv-mint);
+}
+
+html body:not(#sv-a):not(#sv-b) .image-card:hover,
+html body:not(#sv-a):not(#sv-b) .card:hover {
+  border-color: var(--sv-wave);
+}
+
+/* ---------- feedback ---------- */
+html body:not(#sv-a):not(#sv-b) .feedback,
+html body:not(#sv-a):not(#sv-b) .learning-feedback {
+  color: var(--sv-ink);
+  font-family: var(--sv-font-text);
+  text-shadow: none;
+}
+
+html body:not(#sv-a):not(#sv-b) .feedback.success,
+html body:not(#sv-a):not(#sv-b) .learning-feedback.success {
+  color: var(--sv-mint);
+}
+
+html body:not(#sv-a):not(#sv-b) .feedback.error,
+html body:not(#sv-a):not(#sv-b) .learning-feedback.error {
+  color: var(--sv-berry);
+}
+
+/* ---------- modals ---------- */
+html body:not(#sv-a):not(#sv-b) .modal {
+  background: rgba(17, 26, 61, .55);
+}
+
+html body:not(#sv-a):not(#sv-b) .modal-content {
+  color: var(--sv-ink);
+  border-radius: var(--sv-radius-panel);
+}
+
+html body:not(#sv-a):not(#sv-b) .modal-content :is(h2, h3) {
+  color: var(--sv-ink);
+}
+
+/* Profile sheet: was a black card; now paper like every other panel. */
+
+html body:not(#sv-a):not(#sv-b) .profile-header h2,
+html body:not(#sv-a):not(#sv-b) .profile-stat-box .stat-value {
+  color: var(--sv-ink);
+}
+
+html body:not(#sv-a):not(#sv-b) :is(.profile-email, .profile-stat-box .stat-label, .profile-close-btn) {
+  color: var(--sv-ink-soft);
+}
+
+html body:not(#sv-a):not(#sv-b) .profile-level {
+  background: var(--sv-surface-2);
+  color: var(--sv-ink);
+  letter-spacing: 0;
+}
+
+html body:not(#sv-a):not(#sv-b) :is(.profile-stat-box, .profile-action-row) {
+  background: var(--sv-paper);
+  border: 1px solid var(--sv-line);
+  color: var(--sv-ink);
+}
+
+html body:not(#sv-a):not(#sv-b) .profile-photo-wrapper {
+  background: var(--sv-sun);
+}
+
+html body:not(#sv-a):not(#sv-b) .profile-lang-btn {
+  color: var(--sv-ink-soft);
+}
+
+html body:not(#sv-a):not(#sv-b) .profile-lang-btn.active {
+  background: var(--sv-ink);
+  color: var(--sv-paper);
+}
+
+html body:not(#sv-a):not(#sv-b) .modal .profile-close-btn {
+  background: var(--sv-surface-2);
+  color: var(--sv-ink);
+}
+
+/* Guest notice on the class picker. */
+
+/* ---------- alphabet panel ---------- */
+html body:not(#sv-a):not(#sv-b) .alippe-panel {
+  background: var(--sv-surface) !important;
+  border: 1px solid var(--sv-line);
+  box-shadow: var(--sv-shadow);
+  backdrop-filter: none;
+}
+
+html body:not(#sv-a):not(#sv-b) .alippe-item {
+  background: var(--sv-paper) !important;
+  border: 1px solid var(--sv-line) !important;
+  box-shadow: none !important;
+}
+
+html body:not(#sv-a):not(#sv-b) .alippe-item:hover {
+  border-color: var(--sv-wave) !important;
+}
+
+/* Andika: the reading face. Letters are what children study here. */
+html body:not(#sv-a):not(#sv-b) :is(.alippe-item-letter, .option-circle, .alippe-word) {
+  font-family: var(--sv-font-text) !important;
+  color: var(--sv-ink) !important;
+  text-shadow: none !important;
+}
+
+/* ---------- mobile bottom nav ---------- */
+
+/* ---------- voice model status chip ---------- */
+html body:not(#sv-a):not(#sv-b) .train-model-status {
+  background: color-mix(in srgb, var(--sv-surface) 92%, transparent);
+  color: var(--sv-ink-soft);
+  font-family: var(--sv-font-text);
+}
+
+html body:not(#sv-a):not(#sv-b) .train-model-status button {
+  background: var(--sv-surface-2);
+  color: var(--sv-ink);
+}
+
+/* ---------- assistant buttons and panels ---------- */
+
+/* Class menus name their modules with one long word; it must never break inside. */
+html body:not(#sv-a):not(#sv-b) :is(#grade0Menu, #grade2Menu, #grade3Menu, #grade4Menu) .radial-menu-container > .radial-item > p {
+  width: max-content;
+  max-width: none;
+  overflow-wrap: normal;
+}

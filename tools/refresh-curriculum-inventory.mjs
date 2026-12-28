@@ -15,8 +15,7 @@ for (const item of inventory.values()) {
     item.programMapping = 'Retained recording from an earlier curriculum edition; no current curriculum assignment';
   }
 }
-const scope = {};
-new Function('window', fs.readFileSync('public/original/js/curriculum-content.js', 'utf8'))(scope);
+const scope = { CorexCurriculumContent: JSON.parse(fs.readFileSync('src/features/practice/data/curriculum.json', 'utf8')) };
 for (const clip of manifest) {
   const bytes = fs.readFileSync('public/original/' + clip.file), sha256 = crypto.createHash('sha256').update(bytes).digest('hex');
   if (sha256 !== clip.sha256) throw new Error('Recording changed: ' + clip.file);

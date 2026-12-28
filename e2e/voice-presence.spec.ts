@@ -1,21 +1,40 @@
-import { expect, test, type Page } from './fixtures';
+import { openClass, acceptPraise, expect, findEntry, openModule, selectJunior, test, type Page } from './fixtures';
 import path from 'node:path';
-import { openGrade, openModule, findRadialEntry } from './radial-navigation';
+
+type PresenceApp = Window & typeof globalThis & {
+  showScreen(id: string): void; stopAllAppAudio(): void; CorexGrades: { selectJunior(grade: number): void };
+  presenceUrls: Set<string>; presenceContexts: Set<AudioContext>; presenceTracks: MediaStreamTrack[];
+  releaseCapture(): Promise<void>;
+};
 
 test.describe.configure({ timeout: 120_000 });
 test.use({ launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] } });
 
-async function openExercise(page: Page) {
-  await page.addInitScript(() => {
-    localStorage.setItem('locale', 'ru');
-    localStorage.setItem('profileLang', 'ru');
-    localStorage.setItem('eduCorexGuestLoginNoticeShown', 'true');
-  });
-  await page.route('**/api/tts', route => route.abort());
-  await page.goto('/practice', { waitUntil: 'domcontentloaded' });
-  const parent = await openGrade(page, 1);
-  await openModule(page, parent, 'listening');
-  const entry = await findRadialEntry(page, 'data-activity', 'voicePresenceScreen');
+async function openExercise(page: Page, locale = 'ru', theme = 'light') {
+  await page.addInitScript(({ locale, theme }) => {
+    localStorage.setItem('locale', locale);
+    localStorage.setItem('profileLang', locale);
+    localStorage.setItem('theme', theme);
+   
+    const app = window as PresenceApp, create = URL.createObjectURL.bind(URL), revoke = URL.revokeObjectURL.bind(URL);
+    app.presenceUrls = new Set(); app.presenceContexts = new Set(); app.presenceTracks = [];
+    URL.createObjectURL = value => { const url = create(value); app.presenceUrls.add(url); return url; };
+    URL.revokeObjectURL = url => { app.presenceUrls.delete(url); revoke(url); };
+    const OriginalContext = window.AudioContext;
+    window.AudioContext = class extends OriginalContext {
+      createMediaElementSource(element: HTMLMediaElement) {
+        if (element instanceof HTMLVideoElement && element.dataset.part === 'video') app.presenceContexts.add(this);
+        return super.createMediaElementSource(element);
+      }
+    };
+    const obtain = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+    navigator.mediaDevices.getUserMedia = async constraints => { const stream = await obtain(constraints); app.presenceTracks.push(...stream.getTracks()); return stream; };
+  }, { locale, theme });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await openClass(page, 0);
+  await selectJunior(page, '1');
+  await openModule(page, 'listening');
+  const entry = await findEntry(page, 'voicePresenceScreen');
   await entry.focus(); await page.keyboard.press('Enter');
   return page.locator('#voicePresenceScreen');
 }
@@ -85,7 +104,7 @@ test('teacher previews local video, learner compares identical frames with and w
     modes.push(muted);
     if (round === 0) {
       await (muted ? yes : no).click();
-      await expect(lesson.getByRole('status')).toHaveText('Ошибка');
+      await expect(lesson.getByRole('status')).toContainText('Ошибка');
       await expect(yes).toBeDisabled();
       await play.click(); await expect(yes).toBeEnabled();
       expect(await video.evaluate(node => (node as HTMLVideoElement).muted)).toBe(muted);
@@ -93,19 +112,22 @@ test('teacher previews local video, learner compares identical frames with and w
       await lesson.screenshot({ path: info.outputPath('voice-question-320.png') });
     }
     await (muted ? no : yes).focus(); await page.keyboard.press('Enter');
-    const reward = page.locator('#rewardModal');
-    await expect(reward).toBeVisible();
-    await reward.locator('button').click();
+    await acceptPraise(page);
   }
   expect(modes[0]).not.toBe(modes[1]);
-  await expect(lesson.locator('[data-part="step"]')).toContainText('2 / 2');
+  await expect(lesson.locator('[data-part="step"]')).toContainText('оба знака');
   const progress = await page.evaluate(() => JSON.parse(localStorage.getItem('eduCorex.learning.v1:guest') || '{}'));
   const record = Object.values(progress).find(item => (item as { objective: string }).objective === 'voice-presence');
   expect(record).toMatchObject({ grade: 1, context: 'listening', completed: 2, attempts: 3 });
+  const releasedVideo = await video.elementHandle();
   await lesson.getByRole('button', { name: '← Работа со звуком' }).click();
   await expect(page.locator('#curriculumCatalog')).toHaveClass(/active/);
-  await expect(page.locator('[data-activity="voicePresenceScreen"]')).toBeVisible();
-  expect(await video.evaluate(node => (node as HTMLVideoElement).currentSrc)).toBe('');
+  await expect.poll(() => releasedVideo!.evaluate(node => ({ src: node.getAttribute('src'), paused: (node as HTMLVideoElement).paused, ready: (node as HTMLVideoElement).readyState })))
+    .toEqual({ src: null, paused: true, ready: 0 });
+  await expect.poll(() => page.evaluate(url => ({ retained: (window as PresenceApp).presenceUrls.has(url),
+    contextsClosed: [...(window as PresenceApp).presenceContexts].every(context => context.state === 'closed') }), original))
+    .toEqual({ retained: false, contextsClosed: true });
+  await expect(video).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
@@ -151,43 +173,9 @@ test.describe('teacher camera', () => {
     await lesson.locator('[data-act="play"]').click();
     await expect(lesson.locator('[data-act="continue"]')).toBeVisible({ timeout: 15_000 });
     await record.click(); await expect(finish).toBeVisible();
-    await lesson.locator('[data-act="back"]').click();
+    await lesson.locator('.exercise-back').click();
     await expect.poll(liveTracks).toBe(0);
     await expect(page.locator('#curriculumCatalog')).toHaveClass(/active/);
-  await expect(page.locator('[data-activity="voicePresenceScreen"]')).toBeVisible();
-  });
-
-  test('leaving during camera permission stops a late stream without attaching it', async ({ page, context }) => {
-    await context.grantPermissions(['camera', 'microphone']);
-    await page.addInitScript(() => {
-      const obtain = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-      const state = window as unknown as { lateTracks: MediaStreamTrack[]; finishPermission?: () => void };
-      state.lateTracks = [];
-      navigator.mediaDevices.getUserMedia = async constraints => {
-        const stream = await obtain(constraints);
-        state.lateTracks = stream.getTracks();
-        await new Promise<void>(resolve => { state.finishPermission = resolve; });
-        return stream;
-      };
-    });
-    const lesson = await openExercise(page);
-    await lesson.locator('[data-act="record"]').click();
-    await expect(lesson.getByRole('status')).toContainText('Разрешите доступ');
-    const trackStates = () => page.evaluate(() =>
-      (window as unknown as { lateTracks: MediaStreamTrack[] }).lateTracks.map(track => track.readyState));
-    await expect.poll(trackStates).toEqual(['live', 'live']);
-    await lesson.locator('[data-act="back"]').click();
-    await expect(page.locator('#curriculumCatalog')).toHaveClass(/active/);
-    await page.evaluate(() => (window as unknown as { finishPermission: () => void }).finishPermission());
-    await expect.poll(trackStates).toEqual(['ended', 'ended']);
-
-    const entry = await findRadialEntry(page, 'data-activity', 'voicePresenceScreen');
-    await entry.click();
-    await expect(lesson.locator('input[type="file"]')).toBeEnabled();
-    await expect(lesson.locator('[data-act="play"]')).toBeHidden();
-    await expect(lesson.locator('[data-act="continue"]')).toBeHidden();
-    expect(await lesson.locator('[data-part="camera"]').evaluate(node => (node as HTMLVideoElement).srcObject)).toBeNull();
-    expect(await page.evaluate(() => localStorage.getItem('eduCorex.learning.v1:guest'))).toBeNull();
   });
 
   test('denied camera access leaves the local file picker available', async ({ page }) => {
@@ -202,3 +190,148 @@ test.describe('teacher camera', () => {
     await expect(lesson.locator('[data-act="continue"]')).toBeHidden();
   });
 });
+
+async function beginQuestions(page: Page) {
+  const lesson = page.locator('#voicePresenceScreen'), play = lesson.locator('[data-act="play"]'), next = lesson.locator('[data-act="continue"]');
+  for (let step = 0; step < 3; step++) { await play.click(); await expect(next).toBeVisible(); await next.click(); }
+  await expect(lesson.locator('[data-part="choices"]')).toBeVisible();
+}
+const liveTracks = (page: Page) => page.evaluate(() => (window as PresenceApp).presenceTracks.filter(track => track.readyState === 'live').length);
+
+test('React owns the screen and releases each replaced local source and its audio context on leave', async ({ page }) => {
+  const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
+  const lesson = await openExercise(page), fixture = await videoFixture(page, true);
+  await expect(lesson.locator('.voice-presence')).toHaveAttribute('data-react-owned', 'true');
+  expect(await page.locator('script[src*="voice-presence.js"], link[href*="voice-presence.css"]').count()).toBe(0);
+  const urls: string[] = [];
+  for (let i = 0; i < 2; i++) {
+    await lesson.locator('input').setInputFiles({ ...fixture, name: `teacher-${i}.webm` });
+    await lesson.locator('[data-act="play"]').click(); await expect(lesson.locator('[data-act="continue"]')).toBeVisible();
+    urls.push(await lesson.locator('[data-part="video"]').evaluate(node => (node as HTMLVideoElement).src));
+  }
+  expect(urls[0]).not.toBe(urls[1]);
+  expect(await page.evaluate(url => (window as PresenceApp).presenceUrls.has(url), urls[0])).toBe(false);
+  expect(await page.evaluate(() => (window as PresenceApp).presenceContexts.size)).toBe(1);
+  await lesson.locator('input').setInputFiles(await videoFixture(page, false));
+  await lesson.locator('[data-act="play"]').click(); await expect(lesson.getByRole('status')).toHaveAttribute('data-message', 'noVoice');
+  await expect(lesson.locator('[data-act="continue"]')).toBeHidden();
+  urls.push(await lesson.locator('[data-part="video"]').evaluate(node => (node as HTMLVideoElement).src));
+  await lesson.locator('.exercise-back').click(); await expect(lesson.locator('.voice-presence')).toHaveCount(0);
+  await expect.poll(() => page.evaluate(urls => urls.some(url => (window as PresenceApp).presenceUrls.has(url)), urls)).toBe(false);
+  await expect.poll(() => page.evaluate(() => [...(window as PresenceApp).presenceContexts].every(context => context.state === 'closed'))).toBe(true);
+  expect(errors).toEqual([]);
+});
+
+test('interrupted previews and questions stay locked after stop, language changes, hiding and another sound', async ({ page }) => {
+  const lesson = await openExercise(page); await lesson.locator('input').setInputFiles(await videoFixture(page, true));
+  const play = lesson.locator('[data-act="play"]'), next = lesson.locator('[data-act="continue"]');
+  for (const action of ['stop', 'locale', 'hidden', 'audio'] as const) {
+    await play.click(); await expect(play).toHaveAttribute('aria-pressed', 'true');
+    if (action === 'locale') await page.locator('#top-lang-btn-kk').click();
+    else await page.evaluate(action => {
+      if (action === 'stop') (window as PresenceApp).stopAllAppAudio();
+      else if (action === 'hidden') { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }
+      else void new Audio('/original/sounds/letter-line/У.mp3').play();
+    }, action);
+    await expect(play).toHaveAttribute('aria-pressed', 'false'); await expect(next).toBeHidden();
+    await expect(lesson.getByRole('status')).toHaveAttribute('data-message', 'interrupted');
+    expect(await lesson.locator('[data-part="video"]').evaluate(node => (node as HTMLVideoElement).paused)).toBe(true);
+    if (action === 'hidden') await page.evaluate(() => { Object.defineProperty(document, 'hidden', { value: false, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
+  }
+  await beginQuestions(page);
+  await play.click(); await expect(play).toHaveAttribute('aria-pressed', 'true'); await play.click();
+  await expect(lesson.locator('[data-act="yes"]')).toBeDisabled();
+  await play.click(); await expect(lesson.locator('[data-act="yes"]')).toBeEnabled();
+  expect(await page.evaluate(() => localStorage.getItem('eduCorex.learning.v1:guest'))).toBeNull();
+});
+
+test('late camera permission is released after cancellation or leaving', async ({ page }) => {
+  const lesson = await openExercise(page);
+  for (const action of ['cancel', 'leave']) {
+    await page.evaluate(() => {
+      const obtain = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+      navigator.mediaDevices.getUserMedia = constraints => {
+        navigator.mediaDevices.getUserMedia = obtain;
+        return new Promise(resolve => { (window as PresenceApp).releaseCapture = async () => resolve(await obtain(constraints)); });
+      };
+    });
+    await lesson.locator('[data-act="record"]').click(); await expect(lesson.getByRole('status')).toHaveAttribute('data-message', 'permission');
+    if (action === 'cancel') await lesson.locator('[data-act="cancelRecording"]').click();
+    else await lesson.locator('.exercise-back').click();
+    await page.evaluate(() => (window as PresenceApp).releaseCapture()); await expect.poll(() => liveTracks(page)).toBe(0);
+    if (action === 'cancel') { await expect(lesson.locator('[data-act="play"]')).toBeHidden(); await expect(lesson.locator('input')).toBeEnabled(); }
+  }
+});
+
+test('recording stops on global stop, language, grade, hidden page and pagehide without retaining a take', async ({ page }) => {
+  const lesson = await openExercise(page);
+  for (const action of ['stop', 'locale', 'grade', 'hidden', 'pagehide'] as const) {
+    await lesson.locator('[data-act="record"]').click(); await expect(lesson.locator('[data-act="finishRecording"]')).toBeVisible();
+    expect(await liveTracks(page)).toBe(2);
+    if (action === 'locale') await page.locator('#top-lang-btn-kk').click();
+    else await page.evaluate(action => {
+      if (action === 'stop') (window as PresenceApp).stopAllAppAudio();
+      else if (action === 'grade') (window as PresenceApp).CorexGrades.selectJunior(0);
+      else if (action === 'hidden') { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }
+      else window.dispatchEvent(new Event('pagehide'));
+    }, action);
+    await expect.poll(() => liveTracks(page)).toBe(0);
+    if (action === 'pagehide') await expect(lesson.locator('.voice-presence')).toHaveCount(0);
+    else { await expect(lesson.locator('[data-act="play"]')).toBeHidden(); await expect(lesson.locator('input')).toBeEnabled(); }
+    if (action === 'hidden') await page.evaluate(() => { Object.defineProperty(document, 'hidden', { value: false, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
+  }
+});
+
+test('a grade change clears a loaded teacher video and the previous attempt', async ({ page }) => {
+  const lesson = await openExercise(page); await lesson.locator('input').setInputFiles(await videoFixture(page, true)); await beginQuestions(page);
+  const video = lesson.locator('[data-part="video"]'), url = await video.evaluate(node => (node as HTMLVideoElement).src);
+  await lesson.locator('[data-act="play"]').click(); await expect(lesson.locator('[data-act="yes"]')).toBeEnabled();
+  await page.evaluate(() => (window as PresenceApp).CorexGrades.selectJunior(0));
+  await expect(lesson.locator('[data-part="setup"]')).toBeVisible(); await expect(video).toBeHidden();
+  expect(await page.evaluate(url => (window as PresenceApp).presenceUrls.has(url), url)).toBe(false);
+  await expect(lesson.locator('input')).toHaveValue(''); await expect(lesson.locator('[data-act="continue"]')).toBeHidden();
+  expect(await page.evaluate(() => localStorage.getItem('eduCorex.learning.v1:guest'))).toBeNull();
+});
+
+test('a storage error keeps the completed result available for explicit retry', async ({ page }) => {
+  const lesson = await openExercise(page); await lesson.locator('input').setInputFiles(await videoFixture(page, true)); await beginQuestions(page);
+  await page.evaluate(() => {
+    const set = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key.startsWith('eduCorex.learning.v1:')) { Storage.prototype.setItem = set; throw new DOMException('Full', 'QuotaExceededError'); }
+      return set.call(this, key, value);
+    };
+  });
+  for (let round = 0; round < 2; round++) {
+    await lesson.locator('[data-act="play"]').click(); await expect(lesson.locator('[data-act="yes"]')).toBeEnabled();
+    const muted = await lesson.locator('[data-part="video"]').evaluate(node => (node as HTMLVideoElement).muted);
+    await lesson.locator(`[data-act="${muted ? 'no' : 'yes'}"]`).click();
+    await acceptPraise(page);
+  }
+  await expect(lesson.getByRole('status')).toHaveAttribute('data-message', 'saveFailed');
+  await lesson.locator('[data-act="save"]').click(); await expect(lesson.locator('[data-act="save"]')).toHaveCount(0);
+  const records = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('eduCorex.learning.v1:guest') || '{}')));
+  expect(records).toHaveLength(1); expect(records[0]).toMatchObject({ grade: 1, context: 'listening', objective: 'voice-presence', attempts: 2, completed: 2 });
+});
+
+for (const [width, height, locale, theme] of [[320, 568, 'kk', 'light'], [320, 568, 'ru', 'dark'], [844, 390, 'kk', 'light'], [844, 390, 'ru', 'dark'], [1440, 900, 'kk', 'dark'], [1440, 900, 'ru', 'light']] as const) {
+  test(`voice presence is accessible at ${width}x${height} ${locale} ${theme}`, async ({ page }, info) => {
+    await page.setViewportSize({ width, height }); await page.emulateMedia({ reducedMotion: 'reduce' });
+    const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
+    const lesson = await openExercise(page, locale, theme);
+    await expect(lesson.locator('h2')).toHaveText(locale === 'kk' ? 'Дауыс бар ма?' : 'Есть ли голос?');
+    await page.screenshot({ path: info.outputPath('setup.png'), animations: 'disabled' });
+    await lesson.locator('input').setInputFiles(await videoFixture(page, true)); await beginQuestions(page);
+    await lesson.locator('[data-act="play"]').click(); await expect(lesson.locator('[data-act="yes"]')).toBeEnabled();
+    for (const action of ['play', 'yes', 'no', 'back']) {
+      const button = lesson.locator(action === 'back' ? '.exercise-back' : `[data-act="${action}"]`); await button.evaluate(element => element.scrollIntoView({ block: 'center' }));
+      const size = await button.boundingBox(); expect(size!.width).toBeGreaterThanOrEqual(44); expect(size!.height).toBeGreaterThanOrEqual(44);
+      await expect.poll(() => button.evaluate(element => { const b = element.getBoundingClientRect(); return element.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2)); })).toBe(true);
+    }
+    expect(await lesson.evaluate(element => element.scrollWidth <= element.clientWidth)).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await lesson.locator('[data-act="yes"]').evaluate(element => element.scrollIntoView({ block: 'center' }));
+    await page.screenshot({ path: info.outputPath('question.png'), animations: 'disabled' });
+    expect(errors).toEqual([]);
+  });
+}

@@ -1,0 +1,71 @@
+/* «Ырғақты қайталау»: the two strips of beats and the pads; the rest is the exercise frame (exercise/exercise.css). */
+html body:not(#sv-a):not(#sv-b) {
+  & .exercise.rhythm-practice .rhythm-levels button { position: relative; min-width: calc(48px / var(--fit, 1)); }
+  & .exercise.rhythm-practice .rhythm-levels svg { width: 16px; height: 16px; margin-left: 4px; vertical-align: -2px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+  & .exercise.rhythm-practice .rhythm-stage { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 20px; padding: 14px 24px; }
+  & .exercise.rhythm-practice .rhythm-listen { grid-row: 1 / span 2; }
+  & .exercise.rhythm-practice .rhythm-text { min-width: 0; text-align: left; }
+  & .exercise.rhythm-practice .rhythm-listen + .rhythm-text .rhythm-feedback { text-align: left; }
+  & .exercise.rhythm-practice .rhythm-silent { margin: 2px 0 0; color: var(--sv-ink-soft); font-size: 1rem; line-height: 1.4; }
+  & .exercise.rhythm-practice .rhythm-stage > :first-child:not(.rhythm-listen), & .exercise.rhythm-practice .rhythm-stage > :first-child:not(.rhythm-listen) + .rhythm-lanes { grid-column: 1 / -1; }
+  & .exercise.rhythm-practice .rhythm-lanes { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 14px; min-width: 0; }
+  & .exercise.rhythm-practice .rhythm-lane-label { color: var(--sv-ink-soft); font: 700 .9375rem/1.2 var(--sv-font-display); text-align: left; }
+  & .exercise.rhythm-practice .rhythm-track { position: relative; height: clamp(44px, 9cqh, 60px); min-width: 0; border: 1px solid var(--sv-line); border-radius: 999px; background: var(--sv-paper); }
+  & .exercise.rhythm-practice .rhythm-note {
+    --size: clamp(28px, 6cqh, 42px); position: absolute; top: 50%; left: calc(24px + (100% - 48px) * var(--x)); display: grid; place-items: center; width: var(--size); height: var(--size); box-sizing: border-box; transform: translate(-50%, -50%);
+    border: 2px solid var(--b); border-radius: 50%; background: var(--c); font-size: calc(var(--size) * .55); line-height: 1; animation: rhythm-pop .24s ease-out;
+  }
+  & .exercise.rhythm-practice .rhythm-note.ok { box-shadow: 0 0 0 3px var(--sv-mint); }
+  & .exercise.rhythm-practice .rhythm-note.miss { border-style: dashed; box-shadow: 0 0 0 3px var(--sv-berry-fill); }
+  & .exercise.rhythm-practice .rhythm-note small { position: absolute; right: -7px; bottom: -8px; width: 18px; border-radius: 50%; background: var(--sv-mint); color: var(--sv-surface); font: 700 13px/18px sans-serif; text-align: center; }
+  & .exercise.rhythm-practice .rhythm-note.miss small { background: var(--sv-berry); }
+
+  /* A pad is an answer card with the instrument on its own shape and colour. */
+  & .exercise.rhythm-practice .rhythm-pads { --rows: 1; display: grid; grid-template-columns: repeat(var(--count), minmax(0, 220px)); gap: 14px; justify-content: center; }
+  & .exercise.rhythm-practice button.rhythm-pad {
+    --height: clamp(84px, calc(30cqh / var(--rows)), 180px); --shape: calc(var(--height) * .56);
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-width: 0; width: 100%; min-height: var(--height); padding: 6px; border: 2px solid var(--sv-line); border-radius: 24px;
+    background: var(--sv-surface); color: var(--sv-ink); box-shadow: none; opacity: 1; touch-action: manipulation; transition: transform .12s ease;
+  }
+  & .exercise.rhythm-practice button.rhythm-pad:not(:disabled) { border-color: var(--b); }
+  & .exercise.rhythm-practice button.rhythm-pad:disabled { background: var(--sv-paper); color: var(--sv-ink-soft); }
+  & .exercise.rhythm-practice .rhythm-pad-icon { display: grid; place-items: center; width: var(--shape); height: var(--shape); box-sizing: border-box; border: 2px solid var(--b); border-radius: var(--r); background: var(--c); font-size: calc(var(--shape) * .52); line-height: 1; }
+  & .exercise.rhythm-practice button.rhythm-pad:disabled:not(.hit) .rhythm-pad-icon { opacity: .45; }
+  & .exercise.rhythm-practice .rhythm-pad-word { font: 700 1.125rem/1.2 var(--sv-font-text); }
+  & .exercise.rhythm-practice .rhythm-pad kbd { position: absolute; top: 10px; right: 12px; min-width: 24px; padding: 3px 0; border: 1px solid var(--sv-line-strong); border-radius: 7px; background: none; color: var(--sv-ink-soft); font: 700 .8125rem/1.2 var(--sv-font-display); }
+  & .exercise.rhythm-practice button.rhythm-pad.hit { border-color: var(--sv-wave); background: var(--sv-wave-soft); box-shadow: 0 0 0 2px var(--sv-wave); transform: scale(1.03); }
+  & .exercise.rhythm-practice button:focus-visible { outline: 3px solid var(--sv-wave); outline-offset: 3px; }
+  @media (hover: none) { & .exercise.rhythm-practice .rhythm-pad kbd { display: none; } }
+
+  @media (max-width: 640px), (max-height: 560px) {
+    & .exercise.rhythm-practice .rhythm-stage { gap: 4px 10px; padding: 8px 12px; }
+    & .exercise.rhythm-practice button.rhythm-listen { --size: 60px; --ring: 6px; grid-row: auto; margin: 8px; }
+    & .exercise.rhythm-practice .rhythm-lanes { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); gap: 3px; }
+    & .exercise.rhythm-practice .rhythm-lane-label { font-size: .875rem; }
+    & .exercise.rhythm-practice .rhythm-track { height: 40px; }
+    & .exercise.rhythm-practice .rhythm-note { --size: 28px; }
+    & .exercise.rhythm-practice .rhythm-pads { gap: 10px; }
+    & .exercise.rhythm-practice .rhythm-pads[data-count="4"] { --rows: 2; grid-template-columns: repeat(2, minmax(0, 220px)); }
+    & .exercise.rhythm-practice button.rhythm-pad { --height: clamp(76px, calc(30cqh / var(--rows)), 140px); gap: 4px; }
+    & .exercise.rhythm-practice .rhythm-levels button { min-width: calc(44px / var(--fit, 1)); padding-inline: 10px; }
+    & .exercise.rhythm-practice .exercise-set > .rhythm-levels.learning-stages { gap: 6px; }
+    & .exercise.rhythm-practice .rhythm-levels button:last-child { padding-inline: 8px; font-size: .9375rem; }
+  }
+  @media (max-height: 560px) and (min-width: 560px) {
+    & .exercise.rhythm-practice .instruction { display: none; }
+    & .exercise.rhythm-practice button.rhythm-pad { --height: clamp(76px, calc(80cqh / var(--rows)), 150px); }
+  }
+  @media (max-width: 640px) and (max-height: 640px) {
+    & .exercise.rhythm-practice .instruction { display: none; }
+    /* Four pads in a row leave the strips readable. */
+    & .exercise.rhythm-practice .rhythm-pads[data-count="4"] { --rows: 1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    & .exercise.rhythm-practice .rhythm-pads[data-count="4"] .rhythm-pad { --shape: 44px; }
+    & .exercise.rhythm-practice .rhythm-pad-word { font-size: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & .exercise.rhythm-practice :is(.rhythm-note, .rhythm-pad) { animation: none !important; transition: none !important; }
+    & .exercise.rhythm-practice button.rhythm-pad.hit { transform: none; }
+  }
+}
+@keyframes rhythm-pop { from { transform: translate(-50%, -50%) scale(.4); opacity: 0; } }

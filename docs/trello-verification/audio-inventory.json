@@ -1297,9 +1297,7 @@
     "sha256": "7c52629e464dae8bdb0b6d6ebfd594755f427316051b0fc14a4d5dabe8eb0ee8",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=animals; stage=standard; codes=0.1.1.5",
-      "grade=0; table=5; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=animals; stage=standard; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=animals; stage=standard; codes=mapping pending"
@@ -1335,7 +1333,6 @@
     "sha256": "483744852cf469f5d9c462ee910595c90216b1242a32416bcfa28c5554c07bd0",
     "programMapping": [
       "grade=1; table=7; strand=listening; category=animals; stage=standard; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=animals; stage=standard; codes=mapping pending"
@@ -1370,9 +1367,7 @@
     "sha256": "cba6b9e8233c3a000f708573020b9d0d1b3a9c2930a07f64d39f15d591182964",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=animals; stage=standard; codes=0.1.1.5",
-      "grade=0; table=5; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=animals; stage=standard; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=animals; stage=standard; codes=mapping pending"
@@ -1407,8 +1402,6 @@
     "bytes": 77574,
     "sha256": "221cfe7155d5b17b5cc937c7d3697ed0a3e80bbe93bbc0e70344337aecfda0fc",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=animals; stage=additional; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=animals; stage=standard; codes=mapping pending"
     ],
@@ -1522,10 +1515,6 @@
     "bytes": 28420,
     "sha256": "770cf5d948e2389d8872db76b05f775a0555e67a664c13584571b190f3b21d58",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=animals; stage=standard; codes=0.1.1.5",
-      "grade=0; table=5; strand=listening; category=animals; stage=additional; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=animals; stage=standard; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=animals; stage=standard; codes=mapping pending"
@@ -1539,11 +1528,8 @@
       "kk": "Жылқы",
       "ru": "Лошадь",
       "pictogram": "🐴",
-      "firstGrade": 0,
-      "simplifiedGrades": [
-        0,
-        1
-      ],
+      "firstGrade": 2,
+      "simplifiedGrades": [],
       "teacherApproved": false
     },
     "decodedAudio": {
@@ -1599,8 +1585,6 @@
     "bytes": 104534,
     "sha256": "4a6935e6936702620bde7d47ed9006ee44865acbacdfdc29bfcd5ee593b92bda",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=animals; stage=additional; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=animals; stage=standard; codes=mapping pending"
     ],
@@ -1639,10 +1623,6 @@
     "bytes": 9194,
     "sha256": "f78c6aef7e1c18ebe17d8b661a1c64d5e74b6988afdf823fd0b019a30fc5d62f",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=animals; stage=standard; codes=0.1.1.5",
-      "grade=0; table=5; strand=listening; category=animals; stage=additional; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=animals; stage=standard; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=animals; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=animals; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=animals; stage=standard; codes=mapping pending"
@@ -1656,11 +1636,8 @@
       "kk": "Қой",
       "ru": "Овца",
       "pictogram": "🐑",
-      "firstGrade": 0,
-      "simplifiedGrades": [
-        0,
-        1
-      ],
+      "firstGrade": 2,
+      "simplifiedGrades": [],
       "teacherApproved": false
     },
     "decodedAudio": {
@@ -1707,7 +1684,7 @@
     "bytes": 112173,
     "sha256": "d4635fa20fa98c0f037492a79cb386e011c6a79ed606c40899bfc8834aea248b",
     "programMapping": [
-      "grade=2; table=9; strand=listening; category=household; stage=standard; codes=mapping pending",
+      "grade=2; table=9; strand=listening; category=household; stage=standard; codes=2.1.1.5",
       "grade=3; table=11; strand=listening; category=household; stage=standard; codes=3.1.1.17",
       "grade=4; table=13; strand=listening; category=household; stage=standard; codes=mapping pending"
     ],
@@ -1738,9 +1715,7 @@
     "bytes": 96056,
     "sha256": "256490044fce3e86726ded107cb949a8103c79ba98628c08093346473234a9ae",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=household; stage=standard; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=household; stage=standard; codes=1.1.1.5,1.1.1.8",
-      "grade=2; table=9; strand=listening; category=household; stage=standard; codes=mapping pending",
+      "grade=2; table=9; strand=listening; category=household; stage=standard; codes=2.1.1.5",
       "grade=3; table=11; strand=listening; category=household; stage=standard; codes=3.1.1.17",
       "grade=4; table=13; strand=listening; category=household; stage=standard; codes=mapping pending"
     ],
@@ -1753,11 +1728,8 @@
       "kk": "Шаңсорғыш",
       "ru": "Пылесос",
       "pictogram": "🧹",
-      "firstGrade": 0,
-      "simplifiedGrades": [
-        0,
-        1
-      ],
+      "firstGrade": 2,
+      "simplifiedGrades": [],
       "teacherApproved": false
     },
     "decodedAudio": {
@@ -1774,9 +1746,7 @@
     "bytes": 73197,
     "sha256": "1108927860d8d58d41981c7ca23a3f887c9f309ddd331d53df2cc271121019f1",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=household; stage=standard; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=household; stage=standard; codes=1.1.1.5,1.1.1.8",
-      "grade=2; table=9; strand=listening; category=household; stage=standard; codes=mapping pending",
+      "grade=2; table=9; strand=listening; category=household; stage=standard; codes=2.1.1.5",
       "grade=3; table=11; strand=listening; category=household; stage=standard; codes=3.1.1.17",
       "grade=4; table=13; strand=listening; category=household; stage=standard; codes=mapping pending"
     ],
@@ -1911,28 +1881,6 @@
     "verification": "file present; identity and pedagogical listening not yet approved"
   },
   {
-    "id": "70cc4eb5938e",
-    "path": "sounds/aspaptar/dombra.mp3",
-    "category": "aspaptar",
-    "bytes": 112666,
-    "sha256": "7080d869b8b2476ec440eb26ad793110b228897f228cd29819ea98961406e011",
-    "source": "Upstream 4411eb0; exact-byte alias of sounds/instruments/dombra.mp3",
-    "programMapping": "Inactive duplicate; the canonical path remains in the existing exercises",
-    "rights": "Same bytes as canonical asset; rights review pending",
-    "verification": "Byte match only; no independent pedagogical approval"
-  },
-  {
-    "id": "4d694c93e5eb",
-    "path": "sounds/aspaptar/violin.mp3",
-    "category": "aspaptar",
-    "bytes": 279404,
-    "sha256": "3bdc2db45be42fcee6c33f7906d5787314dfb38dd97a544f681f9b5bec73b6d6",
-    "source": "Upstream 4411eb0; exact-byte alias of sounds/instruments/violin.mp3",
-    "programMapping": "Inactive duplicate; the canonical path remains in the existing exercises",
-    "rights": "Same bytes as canonical asset; rights review pending",
-    "verification": "Byte match only; no independent pedagogical approval"
-  },
-  {
     "id": "1eabff24cb4f",
     "path": "sounds/complex_rhythms/rhythm_4.mp3",
     "category": "complex_rhythms",
@@ -1999,7 +1947,6 @@
     "curriculumLessons": [
       "1:pair-3",
       "1:pair-5",
-      "1:pair-30",
       "2:pair-5"
     ],
     "source": "Edu CoreX /api/tts, synthetic narration",
@@ -2019,8 +1966,6 @@
     ],
     "curriculumLessons": [
       "1:pair-25",
-      "1:pair-31",
-      "1:pair-32",
       "3:pair-25"
     ],
     "source": "Edu CoreX /api/tts, synthetic narration",
@@ -2138,7 +2083,6 @@
       "1:pair-3",
       "1:pair-5",
       "1:pair-20",
-      "1:pair-30",
       "2:pair-5",
       "2:pair-20",
       "3:pair-20",
@@ -3426,8 +3370,7 @@
     ],
     "curriculumLessons": [
       "1:pair-28",
-      "1:pair-29",
-      "1:pair-32"
+      "1:pair-29"
     ],
     "source": "Edu CoreX /api/tts, synthetic narration",
     "contentApprovedBy": "user",
@@ -4027,8 +3970,6 @@
     ],
     "curriculumLessons": [
       "1:pair-25",
-      "1:pair-31",
-      "1:pair-32",
       "3:pair-25"
     ],
     "source": "Edu CoreX /api/tts, synthetic narration",
@@ -4100,8 +4041,7 @@
     ],
     "curriculumLessons": [
       "1:pair-27",
-      "1:pair-29",
-      "1:pair-31"
+      "1:pair-29"
     ],
     "source": "Edu CoreX /api/tts, synthetic narration",
     "contentApprovedBy": "user",
@@ -4280,7 +4220,6 @@
     ],
     "curriculumLessons": [
       "1:pair-6",
-      "1:pair-30",
       "2:pair-6",
       "4:pair-6"
     ],
@@ -4305,7 +4244,6 @@
       "1:pair-3",
       "1:pair-5",
       "1:pair-20",
-      "1:pair-30",
       "2:pair-5",
       "2:pair-20",
       "3:pair-20",
@@ -4592,8 +4530,7 @@
     ],
     "curriculumLessons": [
       "1:pair-27",
-      "1:pair-29",
-      "1:pair-31"
+      "1:pair-29"
     ],
     "source": "Edu CoreX /api/tts, synthetic narration",
     "contentApprovedBy": "user",
@@ -4960,7 +4897,6 @@
     ],
     "curriculumLessons": [
       "1:pair-6",
-      "1:pair-30",
       "2:pair-6",
       "4:pair-6"
     ],
@@ -5016,7 +4952,6 @@
     ],
     "curriculumLessons": [
       "1:pair-6",
-      "1:pair-30",
       "2:pair-6",
       "4:pair-6"
     ],
@@ -5179,8 +5114,7 @@
     ],
     "curriculumLessons": [
       "1:pair-27",
-      "1:pair-29",
-      "1:pair-31"
+      "1:pair-29"
     ],
     "source": "Edu CoreX /api/tts, synthetic narration",
     "contentApprovedBy": "user",
@@ -5591,8 +5525,7 @@
     ],
     "curriculumLessons": [
       "1:pair-28",
-      "1:pair-29",
-      "1:pair-32"
+      "1:pair-29"
     ],
     "source": "Edu CoreX /api/tts, synthetic narration",
     "contentApprovedBy": "user",
@@ -6693,8 +6626,6 @@
     ],
     "curriculumLessons": [
       "1:pair-25",
-      "1:pair-31",
-      "1:pair-32",
       "3:pair-25"
     ],
     "source": "Edu CoreX /api/tts, synthetic narration",
@@ -6746,8 +6677,7 @@
       "grade=3; table=11; strand=speech-comprehension; codes=mapping pending"
     ],
     "curriculumLessons": [
-      "3:math-terms",
-      "3:g3-term-practice"
+      "3:math-terms"
     ],
     "source": "Edu CoreX /api/tts, synthetic narration",
     "contentApprovedBy": "user",
@@ -6818,8 +6748,7 @@
     ],
     "curriculumLessons": [
       "1:pair-28",
-      "1:pair-29",
-      "1:pair-32"
+      "1:pair-29"
     ],
     "source": "Edu CoreX /api/tts, synthetic narration",
     "contentApprovedBy": "user",
@@ -7301,9 +7230,7 @@
     "bytes": 268416,
     "sha256": "e02597077778433a0508d8975c686cf095a2e5104449ca00f81d76f3d6e5c22a",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=household; stage=standard; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=household; stage=standard; codes=1.1.1.5,1.1.1.8",
-      "grade=2; table=9; strand=listening; category=household; stage=standard; codes=mapping pending",
+      "grade=2; table=9; strand=listening; category=household; stage=standard; codes=2.1.1.5",
       "grade=3; table=11; strand=listening; category=household; stage=standard; codes=3.1.1.17",
       "grade=4; table=13; strand=listening; category=household; stage=standard; codes=mapping pending"
     ],
@@ -7336,7 +7263,7 @@
     "programMapping": [
       "grade=0; table=5; strand=listening; category=household; stage=standard; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=household; stage=standard; codes=1.1.1.5,1.1.1.8",
-      "grade=2; table=9; strand=listening; category=household; stage=standard; codes=mapping pending",
+      "grade=2; table=9; strand=listening; category=household; stage=standard; codes=2.1.1.5",
       "grade=3; table=11; strand=listening; category=household; stage=standard; codes=3.1.1.17",
       "grade=4; table=13; strand=listening; category=household; stage=standard; codes=mapping pending"
     ],
@@ -7371,7 +7298,7 @@
     "sha256": "f92650e74219c9091978af9043225df0161e45c49cbb2b03e23aa3b7457505d1",
     "programMapping": [
       "grade=1; table=7; strand=listening; category=household; stage=standard; codes=1.1.1.5,1.1.1.8",
-      "grade=2; table=9; strand=listening; category=household; stage=standard; codes=mapping pending",
+      "grade=2; table=9; strand=listening; category=household; stage=standard; codes=2.1.1.5",
       "grade=3; table=11; strand=listening; category=household; stage=standard; codes=3.1.1.17",
       "grade=4; table=13; strand=listening; category=household; stage=standard; codes=mapping pending"
     ],
@@ -7406,7 +7333,7 @@
     "programMapping": [
       "grade=0; table=5; strand=listening; category=household; stage=standard; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=household; stage=standard; codes=1.1.1.5,1.1.1.8",
-      "grade=2; table=9; strand=listening; category=household; stage=standard; codes=mapping pending",
+      "grade=2; table=9; strand=listening; category=household; stage=standard; codes=2.1.1.5",
       "grade=3; table=11; strand=listening; category=household; stage=standard; codes=3.1.1.17",
       "grade=4; table=13; strand=listening; category=household; stage=standard; codes=mapping pending"
     ],
@@ -7440,9 +7367,7 @@
     "bytes": 20588,
     "sha256": "43fc1f8e061d564a93b74fe2d40ce5b30601f8348256b277623075e5da6fb010",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=household; stage=standard; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=household; stage=standard; codes=1.1.1.5,1.1.1.8",
-      "grade=2; table=9; strand=listening; category=household; stage=standard; codes=mapping pending",
+      "grade=2; table=9; strand=listening; category=household; stage=standard; codes=2.1.1.5",
       "grade=3; table=11; strand=listening; category=household; stage=standard; codes=3.1.1.17",
       "grade=4; table=13; strand=listening; category=household; stage=standard; codes=mapping pending"
     ],
@@ -7455,11 +7380,8 @@
       "kk": "Мектеп қоңырауы",
       "ru": "Школьный звонок",
       "pictogram": "🏫",
-      "firstGrade": 0,
-      "simplifiedGrades": [
-        0,
-        1
-      ],
+      "firstGrade": 2,
+      "simplifiedGrades": [],
       "teacherApproved": false
     },
     "decodedAudio": {
@@ -7476,8 +7398,6 @@
     "bytes": 61840,
     "sha256": "ec8efc8baeefff185a0f9d189b1635bd72fdd1ec71695fed0845b505f8b5365d",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=technical; stage=standard; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=technical; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=household; stage=standard; codes=mapping pending"
     ],
     "rights": "Trello attachment; rights review pending",
@@ -7515,8 +7435,6 @@
     "bytes": 12955,
     "sha256": "e0f68076512700e2dfea84034862d6670aa30024866c4f7ed00cba0e39c8c5cb",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=emotion; stage=standard; codes=0.1.1.9",
-      "grade=1; table=7; strand=listening; category=emotion; stage=standard; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=emotion; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=emotion; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=emotion; stage=standard; codes=mapping pending"
@@ -7530,11 +7448,8 @@
       "kk": "Жөтел",
       "ru": "Кашель",
       "pictogram": "😷",
-      "firstGrade": 0,
-      "simplifiedGrades": [
-        0,
-        1
-      ],
+      "firstGrade": 2,
+      "simplifiedGrades": [],
       "teacherApproved": false
     },
     "decodedAudio": {
@@ -7627,78 +7542,6 @@
     "verification": "file present; identity and pedagogical listening not yet approved"
   },
   {
-    "id": "1e12b4ce045e",
-    "path": "sounds/human/sigh.mp3",
-    "category": "human",
-    "bytes": 42675,
-    "sha256": "a80bb27d7eccc36687de5107a9252c02ffeb31402fe882e85a04757804e9dac2",
-    "programMapping": [
-      "grade=0; table=5; strand=listening; category=emotion; stage=standard; codes=0.1.1.9",
-      "grade=1; table=7; strand=listening; category=emotion; stage=standard; codes=mapping pending"
-    ],
-    "rights": "CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/",
-    "verification": "Complete audio stream decoded; educator listening approval pending",
-    "gradeSound": {
-      "id": "sigh",
-      "category": "emotion",
-      "screen": "g0TaskEmotion",
-      "kk": "Күрсіну",
-      "ru": "Вздох",
-      "pictogram": "😮‍💨",
-      "firstGrade": null,
-      "simplifiedGrades": [],
-      "teacherApproved": false
-    },
-    "decodedAudio": {
-      "format": "pcm_s16le, mono, 16000 Hz",
-      "samples": 56000,
-      "sha256": "56c7b2b510a6075625625a280124b14057a5e3d9b960e1cb43818942bdb0d50d"
-    },
-    "source": "https://freesound.org/people/elle-trudgett/sounds/146769/",
-    "licensedOriginal": {
-      "author": "elle-trudgett",
-      "download": "https://cdn.freesound.org/previews/146/146769_197046-hq.mp3",
-      "sha256": "d8eb52c2be31404bed2e44b2534827409a10c35a3b4d5ad0be6d493e7595df11",
-      "edits": "0.55–4.05 s; −3 dB; edge fades; mono MP3 at 44.1 kHz, 96 kbps"
-    }
-  },
-  {
-    "id": "6746a0ec419e",
-    "path": "sounds/human/snore.mp3",
-    "category": "human",
-    "bytes": 56782,
-    "sha256": "66441c596e669533af522c3e6d0de4f2da1817c2ae24950b2280923616deb1c4",
-    "programMapping": [
-      "grade=0; table=5; strand=listening; category=emotion; stage=standard; codes=0.1.1.9",
-      "grade=1; table=7; strand=listening; category=emotion; stage=standard; codes=mapping pending"
-    ],
-    "rights": "CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/",
-    "verification": "Complete audio stream decoded; educator listening approval pending",
-    "gradeSound": {
-      "id": "snore",
-      "category": "emotion",
-      "screen": "g0TaskEmotion",
-      "kk": "Қорыл",
-      "ru": "Храп",
-      "pictogram": "😴",
-      "firstGrade": null,
-      "simplifiedGrades": [],
-      "teacherApproved": false
-    },
-    "decodedAudio": {
-      "format": "pcm_s16le, mono, 16000 Hz",
-      "samples": 74414,
-      "sha256": "9df3cb11c6a66bc2fdb647657fdbab2c593d8db4c44dd91970b269a8f1c367ce"
-    },
-    "source": "https://commons.wikimedia.org/wiki/File:Snoring_of_old_man.ogg",
-    "licensedOriginal": {
-      "author": "Saaabaaato",
-      "download": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Snoring_of_old_man.ogg",
-      "sha256": "ada2d54da6c2c3ec1c4d1080fb604ee795555fcd7787cca09eeeb1b4e21db48f",
-      "edits": "25.45–30.10 s; +12 dB; edge fades; mono MP3 at 44.1 kHz, 96 kbps"
-    }
-  },
-  {
     "id": "9c23b8f78ec0",
     "path": "sounds/human/sneeze.mp3",
     "category": "human",
@@ -7731,42 +7574,6 @@
       "sha256": "2c88780a956b1173ec74abb438fb094820de82e871354d6e424c169353f6c4b8"
     },
     "source": "Existing repository asset at main 5b39682; original recording provenance pending"
-  },
-  {
-    "id": "25c48e23e214",
-    "path": "sounds/human/yawn.mp3",
-    "category": "human",
-    "bytes": 32643,
-    "sha256": "d841f253cbe30d3f4c908d4234ac0c72981936d5ea8350a4a2ffddec8ccaa205",
-    "source": "Runtime recording introduced in Git commit fbb0d49aaad011fbf1a22298cfae3aaaeda1f87a; original recording provenance not verified",
-    "rights": "original recording rights unverified",
-    "verification": "Complete current audio stream decoded; source identity, rights, pedagogical listening and image-to-sound approval pending",
-    "decodedAudio": {
-      "format": "pcm_s16le, mono, 16000 Hz",
-      "samples": 33245,
-      "sha256": "81fb6c13458c2ef6aec468ea6529aff297017ad0dd8d807ba5a4388130ea0de1"
-    },
-    "gradeSound": {
-      "id": "yawn",
-      "category": "emotion",
-      "screen": "g0TaskEmotion",
-      "kk": "Есінеу",
-      "ru": "Зевота",
-      "pictogram": "🥱",
-      "firstGrade": 0,
-      "simplifiedGrades": [
-        0,
-        1
-      ],
-      "teacherApproved": false
-    },
-    "programMapping": [
-      "grade=0; table=5; strand=listening; category=emotion; stage=standard; codes=0.1.1.9",
-      "grade=1; table=7; strand=listening; category=emotion; stage=standard; codes=mapping pending",
-      "grade=2; table=9; strand=listening; category=emotion; stage=standard; codes=mapping pending",
-      "grade=3; table=11; strand=listening; category=emotion; stage=standard; codes=mapping pending",
-      "grade=4; table=13; strand=listening; category=emotion; stage=standard; codes=mapping pending"
-    ]
   },
   {
     "id": "c959b6ca8297",
@@ -7805,8 +7612,6 @@
     "bytes": 352125,
     "sha256": "b8772fc0efb141ea69dc851a522e97129f6a5141ac5fc02f1884ce273515ca26",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=instruments; stage=additional; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=instruments; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=instruments; stage=start; codes=2.1.1.1",
       "grade=2; table=9; strand=listening; category=instruments; stage=extended; codes=2.1.1.18",
       "grade=3; table=11; strand=listening; category=instruments; stage=standard; codes=3.1.1.18",
@@ -7847,9 +7652,7 @@
     "sha256": "7080d869b8b2476ec440eb26ad793110b228897f228cd29819ea98961406e011",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=instruments; stage=standard; codes=0.1.1.6",
-      "grade=0; table=5; strand=listening; category=instruments; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=instruments; stage=standard; codes=1.1.1.1,1.1.1.7",
-      "grade=1; table=7; strand=listening; category=instruments; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=instruments; stage=start; codes=2.1.1.1",
       "grade=2; table=9; strand=listening; category=instruments; stage=extended; codes=2.1.1.18",
       "grade=3; table=11; strand=listening; category=instruments; stage=standard; codes=3.1.1.18",
@@ -7893,7 +7696,6 @@
     "sha256": "627a2e51355713a60e0158640f6cf492f0c7bc7faa49386c811571eb64689365",
     "programMapping": [
       "grade=1; table=7; strand=listening; category=instruments; stage=standard; codes=1.1.1.1,1.1.1.7",
-      "grade=1; table=7; strand=listening; category=instruments; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=instruments; stage=start; codes=2.1.1.1",
       "grade=2; table=9; strand=listening; category=instruments; stage=extended; codes=2.1.1.18",
       "grade=3; table=11; strand=listening; category=instruments; stage=standard; codes=3.1.1.18",
@@ -7939,9 +7741,7 @@
     "sha256": "b0cd2f2d6d2ac9c30bd01a6b18ccd0578fb281f012ddc17e68b3e881b7c5e080",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=instruments; stage=standard; codes=0.1.1.6",
-      "grade=0; table=5; strand=listening; category=instruments; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=instruments; stage=standard; codes=1.1.1.1,1.1.1.7",
-      "grade=1; table=7; strand=listening; category=instruments; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=instruments; stage=start; codes=2.1.1.1",
       "grade=2; table=9; strand=listening; category=instruments; stage=extended; codes=2.1.1.18",
       "grade=3; table=11; strand=listening; category=instruments; stage=standard; codes=3.1.1.18",
@@ -8134,8 +7934,6 @@
     "bytes": 279404,
     "sha256": "3bdc2db45be42fcee6c33f7906d5787314dfb38dd97a544f681f9b5bec73b6d6",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=instruments; stage=additional; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=instruments; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=instruments; stage=extended; codes=2.1.1.18",
       "grade=3; table=11; strand=listening; category=instruments; stage=standard; codes=3.1.1.18",
       "grade=4; table=13; strand=listening; category=instruments; stage=standard; codes=4.1.1.18"
@@ -9959,10 +9757,8 @@
     "sha256": "2a53b646d309c6f257aa7e23bf2a3d472b3405aae7edceeda9324026a27990d2",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=nature; stage=standard; codes=0.1.1.12",
-      "grade=0; table=5; strand=listening; category=nature; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=nature; stage=standard; codes=1.1.1.12",
-      "grade=1; table=7; strand=listening; category=nature; stage=additional; codes=mapping pending",
-      "grade=2; table=9; strand=listening; category=nature; stage=standard; codes=mapping pending",
+      "grade=2; table=9; strand=listening; category=nature; stage=standard; codes=2.1.1.6",
       "grade=3; table=11; strand=listening; category=nature; stage=standard; codes=3.1.1.5",
       "grade=4; table=13; strand=listening; category=nature; stage=standard; codes=mapping pending"
     ],
@@ -9996,8 +9792,6 @@
     "bytes": 58344,
     "sha256": "52edcbae8383aa1519faad6bd5e2c8b0b68635fba0524e4f2750bd61d886dc76",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=nature; stage=additional; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=nature; stage=additional; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=nature; stage=standard; codes=3.1.1.5",
       "grade=4; table=13; strand=listening; category=nature; stage=standard; codes=mapping pending"
     ],
@@ -10036,8 +9830,6 @@
     "bytes": 133999,
     "sha256": "7d00685e60f25deb0bca4193054dc4e85b2304a2b52eaf62ee828608b60e4191",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=nature; stage=additional; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=nature; stage=additional; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=nature; stage=standard; codes=3.1.1.5",
       "grade=4; table=13; strand=listening; category=nature; stage=standard; codes=mapping pending"
     ],
@@ -10073,19 +9865,15 @@
     "id": "17fa6853dbfd",
     "path": "sounds/nature/rain.mp3",
     "category": "nature",
-    "bytes": 67684,
-    "sha256": "8970244c835d6e43bf4dbec631d224ecd914cd020a33908a16ec768021952ecd",
+    "bytes": 143612,
+    "sha256": "a469aee01321a896d6cb56489dc03c08f5b81eec00d2ff4bad8af045b6dff1c6",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=nature; stage=standard; codes=0.1.1.12",
-      "grade=0; table=5; strand=listening; category=nature; stage=additional; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=nature; stage=standard; codes=1.1.1.12",
-      "grade=1; table=7; strand=listening; category=nature; stage=additional; codes=mapping pending",
-      "grade=2; table=9; strand=listening; category=nature; stage=standard; codes=mapping pending",
+      "grade=2; table=9; strand=listening; category=nature; stage=standard; codes=2.1.1.6",
       "grade=3; table=11; strand=listening; category=nature; stage=standard; codes=3.1.1.5",
       "grade=4; table=13; strand=listening; category=nature; stage=standard; codes=mapping pending"
     ],
-    "rights": "original recording rights unverified",
-    "verification": "Complete current audio stream decoded; source identity, rights, pedagogical listening and image-to-sound approval pending",
+    "rights": "Trello attachment; rights review pending",
+    "verification": "Complete audio stream decoded; pedagogical listening and image-to-sound approval pending",
     "gradeSound": {
       "id": "rain",
       "category": "nature",
@@ -10093,31 +9881,23 @@
       "kk": "Жаңбыр",
       "ru": "Дождь",
       "pictogram": "🌧️",
-      "firstGrade": 0,
-      "simplifiedGrades": [
-        0,
-        1
-      ],
+      "firstGrade": 2,
+      "simplifiedGrades": [],
       "teacherApproved": false
     },
     "decodedAudio": {
       "format": "pcm_s16le, mono, 16000 Hz",
-      "samples": 80557,
-      "sha256": "4b35ed01eb0c25c2c2e23593e22720eed96bf6dad366819be379228021377c56"
+      "samples": 127994,
+      "sha256": "a867899bb618311594e3868f6ed638e657edb228db6f0161f5d6709c5ec49c48"
     },
-    "source": "Runtime recording introduced in Git commit 9e23fdf04cd9cb14045a2884419ceb9d8ac56a48; original recording provenance not verified",
+    "source": "Trello attachment: https://trello.com/c/6qbfa0J7",
     "sourceArchive": {
       "archive": "Все звуки которые надо добавить.zip",
       "members": [
         "Все звуки которые надо добавить/Звуки природы.zip",
         "Звуки природы/Звуки природы/дождь.mp3"
       ],
-      "sha256": "a469aee01321a896d6cb56489dc03c08f5b81eec00d2ff4bad8af045b6dff1c6",
-      "status": "historical-runtime-replaced"
-    },
-    "runtimeReplacement": {
-      "commit": "9e23fdf04cd9cb14045a2884419ceb9d8ac56a48",
-      "previousSha256": "a469aee01321a896d6cb56489dc03c08f5b81eec00d2ff4bad8af045b6dff1c6"
+      "sha256": "a469aee01321a896d6cb56489dc03c08f5b81eec00d2ff4bad8af045b6dff1c6"
     }
   },
   {
@@ -10165,7 +9945,7 @@
     "bytes": 74648,
     "sha256": "3512e46f13d03b0d2e902b1a792710432527a5c7079b31dd3c828eead3f6d32a",
     "programMapping": [
-      "grade=2; table=9; strand=listening; category=nature; stage=standard; codes=mapping pending",
+      "grade=2; table=9; strand=listening; category=nature; stage=standard; codes=2.1.1.6",
       "grade=3; table=11; strand=listening; category=nature; stage=standard; codes=3.1.1.5",
       "grade=4; table=13; strand=listening; category=nature; stage=standard; codes=mapping pending"
     ],
@@ -10204,11 +9984,7 @@
     "bytes": 28543,
     "sha256": "b69f39500cc09f39d5efad0a2cb78e1600bddb7104da5c9c97d0c06e68e1df63",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=nature; stage=standard; codes=0.1.1.12",
-      "grade=0; table=5; strand=listening; category=nature; stage=additional; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=nature; stage=standard; codes=1.1.1.12",
-      "grade=1; table=7; strand=listening; category=nature; stage=additional; codes=mapping pending",
-      "grade=2; table=9; strand=listening; category=nature; stage=standard; codes=mapping pending",
+      "grade=2; table=9; strand=listening; category=nature; stage=standard; codes=2.1.1.6",
       "grade=3; table=11; strand=listening; category=nature; stage=standard; codes=3.1.1.5",
       "grade=4; table=13; strand=listening; category=nature; stage=standard; codes=mapping pending"
     ],
@@ -10221,11 +9997,8 @@
       "kk": "Күн күркіреуі",
       "ru": "Гром",
       "pictogram": "⚡",
-      "firstGrade": 0,
-      "simplifiedGrades": [
-        0,
-        1
-      ],
+      "firstGrade": 2,
+      "simplifiedGrades": [],
       "teacherApproved": false
     },
     "decodedAudio": {
@@ -10288,10 +10061,8 @@
     "sha256": "5fcbd791c06028e8df9e2e6abd02bd9329ba4e135a37989a1f01be7f3e82c616",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=nature; stage=standard; codes=0.1.1.12",
-      "grade=0; table=5; strand=listening; category=nature; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=nature; stage=standard; codes=1.1.1.12",
-      "grade=1; table=7; strand=listening; category=nature; stage=additional; codes=mapping pending",
-      "grade=2; table=9; strand=listening; category=nature; stage=standard; codes=mapping pending",
+      "grade=2; table=9; strand=listening; category=nature; stage=standard; codes=2.1.1.6",
       "grade=3; table=11; strand=listening; category=nature; stage=standard; codes=3.1.1.5",
       "grade=4; table=13; strand=listening; category=nature; stage=standard; codes=mapping pending"
     ],
@@ -10363,8 +10134,7 @@
     "sha256": "737e589b9331d45ae85e1da695d84e2be053d63897834f1dd8434fd0e8ec27d4",
     "programMapping": [
       "grade=1; table=7; strand=listening; category=nature; stage=standard; codes=1.1.1.12",
-      "grade=1; table=7; strand=listening; category=nature; stage=additional; codes=mapping pending",
-      "grade=2; table=9; strand=listening; category=nature; stage=standard; codes=mapping pending",
+      "grade=2; table=9; strand=listening; category=nature; stage=standard; codes=2.1.1.6",
       "grade=3; table=11; strand=listening; category=nature; stage=standard; codes=3.1.1.5",
       "grade=4; table=13; strand=listening; category=nature; stage=standard; codes=mapping pending"
     ],
@@ -15637,8 +15407,6 @@
     "bytes": 149255,
     "sha256": "679794edc8ed16abb482400ee129ab7edf4d6f612564e19802f98b0ba9de436d",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=technical; stage=standard; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=technical; stage=standard; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=technical; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=technical; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=technical; stage=standard; codes=mapping pending"
@@ -15652,11 +15420,8 @@
       "kk": "Жарылған шар",
       "ru": "Лопнувший шар",
       "pictogram": "🎈",
-      "firstGrade": 0,
-      "simplifiedGrades": [
-        0,
-        1
-      ],
+      "firstGrade": 2,
+      "simplifiedGrades": [],
       "teacherApproved": false
     },
     "decodedAudio": {
@@ -15839,8 +15604,6 @@
     "bytes": 60438,
     "sha256": "2a906d511b8e8171e03cf8e27cdd0d10421ff30319877a51696bbc129bd21a98",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=technical; stage=standard; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=technical; stage=standard; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=technical; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=technical; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=technical; stage=standard; codes=mapping pending"
@@ -15854,11 +15617,8 @@
       "kk": "Отшашу",
       "ru": "Салют",
       "pictogram": "🎆",
-      "firstGrade": 0,
-      "simplifiedGrades": [
-        0,
-        1
-      ],
+      "firstGrade": 2,
+      "simplifiedGrades": [],
       "teacherApproved": false
     },
     "decodedAudio": {
@@ -15949,8 +15709,6 @@
     "bytes": 186559,
     "sha256": "ea8f9c6fc0039dc77672cea801b5552e2a70b3a78a676a6af67eae06ea856d52",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=technical; stage=standard; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=technical; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=household; stage=standard; codes=mapping pending"
     ],
     "rights": "existing asset; rights review pending",
@@ -16187,8 +15945,6 @@
     "bytes": 37440,
     "sha256": "8fdf59acebdb10c32b520d717793670f62674730597c58fa1465ecc6e104d47c",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=transport; stage=standard; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=transport; stage=standard; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=transport; stage=standard; codes=2.1.1.13",
       "grade=3; table=11; strand=listening; category=transport; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=transport; stage=standard; codes=mapping pending"
@@ -16202,11 +15958,8 @@
       "kk": "Өрт сөндіру көлігі",
       "ru": "Пожарная машина",
       "pictogram": "🚒",
-      "firstGrade": 0,
-      "simplifiedGrades": [
-        0,
-        1
-      ],
+      "firstGrade": 2,
+      "simplifiedGrades": [],
       "teacherApproved": false
     },
     "decodedAudio": {
@@ -16231,8 +15984,6 @@
     "bytes": 93222,
     "sha256": "f3bfb36a03f2d07928a463a92c6e90d51d82a179eef0eeb065e9725e620169c2",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=transport; stage=standard; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=transport; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=transport; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=transport; stage=standard; codes=mapping pending"
     ],
@@ -16411,8 +16162,6 @@
     "bytes": 74648,
     "sha256": "5257568ef5c8f04aaa5954a8b8ece9e738b305eaeb978eda6754ecef401b5498",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=transport; stage=standard; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=transport; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=transport; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=transport; stage=standard; codes=mapping pending"
     ],
@@ -16451,8 +16200,6 @@
     "bytes": 36835,
     "sha256": "b53ad982fcbf0cad5d13384b4bd2073d40f89c98c30304f24b7ffe02ac3c8e25",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=transport; stage=standard; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=transport; stage=standard; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=transport; stage=standard; codes=2.1.1.13",
       "grade=3; table=11; strand=listening; category=transport; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=transport; stage=standard; codes=mapping pending"
@@ -16466,11 +16213,8 @@
       "kk": "Пойыз",
       "ru": "Поезд",
       "pictogram": "🚂",
-      "firstGrade": 0,
-      "simplifiedGrades": [
-        0,
-        1
-      ],
+      "firstGrade": 2,
+      "simplifiedGrades": [],
       "teacherApproved": false
     },
     "decodedAudio": {
@@ -16632,19 +16376,17 @@
     "id": "54facfdd0e9b",
     "path": "sounds/wild_animals/bear.mp3",
     "category": "wild_animals",
-    "bytes": 10493,
-    "sha256": "51721433fd310d8271270a0d6e34a27bf935f02701e0dfdee1e37361fc3484cc",
+    "bytes": 60055,
+    "sha256": "3d6736ad65b0ebdb3689a4b0ed2e2b1f42bac2b44482407a3fb93b3083b9f251",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=wild; stage=standard; codes=mapping pending",
-      "grade=0; table=5; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=wild; stage=standard; codes=1.1.1.9",
-      "grade=1; table=7; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=wild; stage=standard; codes=mapping pending"
     ],
-    "rights": "original recording rights unverified",
-    "verification": "Complete current audio stream decoded; source identity, rights, pedagogical listening and image-to-sound approval pending",
+    "rights": "existing asset; rights review pending",
+    "verification": "Complete audio stream decoded; pedagogical listening and image-to-sound approval pending",
     "gradeSound": {
       "id": "bear",
       "category": "wild",
@@ -16661,14 +16403,10 @@
     },
     "decodedAudio": {
       "format": "pcm_s16le, mono, 16000 Hz",
-      "samples": 20288,
-      "sha256": "734c287a52d4cff88e87827016eee1b3cd8b966ddee6cded2d075bc8e1cbe736"
+      "samples": 58927,
+      "sha256": "864abe27ca861204ea64829b219ce023b6ddf6c80bdf0ade7f7781bd29bcc2df"
     },
-    "source": "Runtime recording introduced in Git commit 9e23fdf04cd9cb14045a2884419ceb9d8ac56a48; original recording provenance not verified",
-    "runtimeReplacement": {
-      "commit": "9e23fdf04cd9cb14045a2884419ceb9d8ac56a48",
-      "previousSha256": "3d6736ad65b0ebdb3689a4b0ed2e2b1f42bac2b44482407a3fb93b3083b9f251"
-    }
+    "source": "Existing repository asset at main 5b39682; original recording provenance pending"
   },
   {
     "id": "7adca1501f72",
@@ -16707,7 +16445,6 @@
     "sha256": "3b37d33c6fd04f881d891162c04611eaaa8d1e0e65745351c478755abb035420",
     "programMapping": [
       "grade=1; table=7; strand=listening; category=wild; stage=standard; codes=1.1.1.9",
-      "grade=1; table=7; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=wild; stage=standard; codes=mapping pending"
@@ -16742,9 +16479,7 @@
     "sha256": "87d025e156211085ac5c3102881e1a1ada8cb04a272040526ccea8da3c95e777",
     "programMapping": [
       "grade=0; table=5; strand=listening; category=wild; stage=standard; codes=mapping pending",
-      "grade=0; table=5; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=1; table=7; strand=listening; category=wild; stage=standard; codes=1.1.1.9",
-      "grade=1; table=7; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=wild; stage=standard; codes=mapping pending"
@@ -16816,8 +16551,6 @@
     "bytes": 116673,
     "sha256": "7e8c8eaf600b2ed843df57f42e54a37c287912e4a1b02ee963e3040ea9803e1c",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=wild; stage=additional; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=wild; stage=standard; codes=mapping pending"
     ],
@@ -16856,8 +16589,6 @@
     "bytes": 19792,
     "sha256": "4ea424412abc6fcf631e71b085433707d96581d1be8245622ac4a9061dbbdc93",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=wild; stage=additional; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=wild; stage=standard; codes=mapping pending"
     ],
@@ -16893,19 +16624,15 @@
     "id": "b0ab631df5c6",
     "path": "sounds/wild/fox.mp3",
     "category": "wild",
-    "bytes": 133791,
-    "sha256": "1c7de9dcdfa35d2ad05426c7e89bfdc3505364d72cd67f27cfa47eb55da24744",
+    "bytes": 25225,
+    "sha256": "dec7faf2387eeecd8e61b92082301d26f84dbb34c8631c920934333e105a1f69",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=wild; stage=standard; codes=mapping pending",
-      "grade=0; table=5; strand=listening; category=wild; stage=additional; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=wild; stage=standard; codes=1.1.1.9",
-      "grade=1; table=7; strand=listening; category=wild; stage=additional; codes=mapping pending",
       "grade=2; table=9; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=wild; stage=standard; codes=mapping pending"
     ],
-    "rights": "original recording rights unverified",
-    "verification": "Complete current audio stream decoded; source identity, rights, pedagogical listening and image-to-sound approval pending",
+    "rights": "Trello attachment; rights review pending",
+    "verification": "Complete audio stream decoded; pedagogical listening and image-to-sound approval pending",
     "gradeSound": {
       "id": "fox",
       "category": "wild",
@@ -16913,31 +16640,23 @@
       "kk": "Түлкі",
       "ru": "Лиса",
       "pictogram": "🦊",
-      "firstGrade": 0,
-      "simplifiedGrades": [
-        0,
-        1
-      ],
+      "firstGrade": 2,
+      "simplifiedGrades": [],
       "teacherApproved": false
     },
     "decodedAudio": {
       "format": "pcm_s16le, mono, 16000 Hz",
-      "samples": 52889,
-      "sha256": "249e7d1b7481918fca6098d2e44d55d936b66f1d7e37183b208a7dfcc8eb849f"
+      "samples": 82373,
+      "sha256": "e93cfd9f2a2977f51c4cd062e0f0166de51faf087d511662458a57858d7953e4"
     },
-    "source": "Runtime recording introduced in Git commit 9e23fdf04cd9cb14045a2884419ceb9d8ac56a48; original recording provenance not verified",
+    "source": "Trello attachment: https://trello.com/c/6qbfa0J7",
     "sourceArchive": {
       "archive": "Все звуки которые надо добавить.zip",
       "members": [
         "Все звуки которые надо добавить/Жабайы жануарлар.zip",
         "Жабайы жануарлар/лиса.mp3"
       ],
-      "sha256": "dec7faf2387eeecd8e61b92082301d26f84dbb34c8631c920934333e105a1f69",
-      "status": "historical-runtime-replaced"
-    },
-    "runtimeReplacement": {
-      "commit": "9e23fdf04cd9cb14045a2884419ceb9d8ac56a48",
-      "previousSha256": "dec7faf2387eeecd8e61b92082301d26f84dbb34c8631c920934333e105a1f69"
+      "sha256": "dec7faf2387eeecd8e61b92082301d26f84dbb34c8631c920934333e105a1f69"
     }
   },
   {
@@ -16986,11 +16705,6 @@
     "bytes": 22927,
     "sha256": "a3185a66ffdb7123db16b5ab286c9098beb51f5f849ea0e145b409ceb6dbaa8e",
     "programMapping": [
-      "grade=0; table=5; strand=listening; category=wild; stage=standard; codes=mapping pending",
-      "grade=0; table=5; strand=listening; category=wild; stage=additional; codes=mapping pending",
-      "grade=1; table=7; strand=listening; category=wild; stage=standard; codes=1.1.1.9",
-      "grade=1; table=7; strand=listening; category=wild; stage=additional; codes=mapping pending",
-      "grade=2; table=9; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=3; table=11; strand=listening; category=wild; stage=standard; codes=mapping pending",
       "grade=4; table=13; strand=listening; category=wild; stage=standard; codes=mapping pending"
     ],
@@ -17003,11 +16717,8 @@
       "kk": "Үкі",
       "ru": "Сова",
       "pictogram": "🦉",
-      "firstGrade": 0,
-      "simplifiedGrades": [
-        0,
-        1
-      ],
+      "firstGrade": 3,
+      "simplifiedGrades": [],
       "teacherApproved": false
     },
     "decodedAudio": {
@@ -17160,29 +16871,5 @@
     "programMapping": "requires source mapping",
     "rights": "existing asset; rights review pending",
     "verification": "file present; identity and pedagogical listening not yet approved"
-  },
-  {
-    "id": "3d25c62b0838",
-    "path": "sounds/singer-voices/take-a.mp3",
-    "bytes": 100615,
-    "sha256": "9e6e0bdc4df1af5929470c18bb6a091b5bad9c7a743b81b128b2e118303aea7a",
-    "source": "User-supplied MP3: Қайрат Нұртас — Ауырмайды жүрек; 10 s excerpt at 15.4 s; loudness matched with short fades.",
-    "rights": "User reports university authorization to publish the supplied excerpts in this project; do not reuse as generally licensed material."
-  },
-  {
-    "id": "b14aba3cd192",
-    "path": "sounds/singer-voices/take-b.mp3",
-    "bytes": 100615,
-    "sha256": "f7c0a9b620b7c2bc695d5d9e1835a5541188ed6ad31007379c29c5ae0fb26b8a",
-    "source": "User-supplied MP3: Димаш Құдайберген — Дайдидау; 10 s excerpt at 49.1 s; loudness matched with short fades.",
-    "rights": "User reports university authorization to publish the supplied excerpts in this project; do not reuse as generally licensed material."
-  },
-  {
-    "id": "4ea935bd3957",
-    "path": "sounds/singer-voices/take-c.mp3",
-    "bytes": 100615,
-    "sha256": "7b68ee136fe33c74d07e24ad91dedd383c2a87c426cc07c979d7f1aed88eb57a",
-    "source": "User-supplied MP3: Роза Рымбаева — Әлия; 10 s excerpt at 14.7 s; loudness matched with short fades.",
-    "rights": "User reports university authorization to publish the supplied excerpts in this project; do not reuse as generally licensed material."
   }
 ]

@@ -1,202 +1,96 @@
-import { test, expect, type Locator, type Page } from './fixtures';
-import { openGrade, openModule, findRadialEntry, returnToGrade, changePracticeLanguage } from './radial-navigation';
+import { test, expect, openClass, openModule, type Locator, type Page } from './fixtures';
 
 // Exercise real controls so navigation cannot pass solely because showScreen
 // accepts the expected IDs. Scrolling is allowed on short mobile screens.
 async function click(control: Locator) {
+  await reachable(control);
+  await control.click();
+}
+async function reachable(control: Locator) {
+  await control.evaluate(element => element.scrollIntoView({ block: 'center', inline: 'nearest' }));
   await expect.poll(() => control.evaluate(element => {
-    // Audio exercises can render their cards after navigation and shift this button.
-    element.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
     const box = element.getBoundingClientRect();
     const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
     return box.width > 0 && box.height > 0 && !!hit && element.contains(hit);
   })).toBe(true);
-  await control.click();
 }
-
 async function settled(page: Page, id: string) {
   const screen = page.locator(`#${id}`);
   await expect(screen).toHaveClass(/active/);
   await expect.poll(() => screen.evaluate(element => element.getAnimations({ subtree: true })
     .some(animation => animation.playState === 'running' && animation.effect?.getTiming().iterations !== Infinity))).toBe(false);
 }
-
-for (const initialLocale of ['kk', 'ru']) {
-  test(`voice labels survive language round trips from ${initialLocale}`, async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await openHub(page, initialLocale);
-
-    for (const locale of ['ru', 'kk', 'ru', 'kk']) {
-      await changePracticeLanguage(page, locale);
-      await expect(page.locator('#curriculumCatalog [data-activity="g0DauyspTask1"]')).toHaveAttribute('aria-label', locale === 'kk'
-        ? 'Дауыстап, жай, сыбырлап' : 'Громко, обычно, шёпотом');
-      await expect(page.locator('#curriculumCatalog h2')).toHaveText(locale === 'kk' ? '🗣️ Сөйлеу' : '🗣️ Речь');
-    }
-    // Cards are rendered in the selected language before DOM translation runs.
-    await changePracticeLanguage(page, 'ru');
-    await click(await findRadialEntry(page, 'data-activity', 'g0DauyspTask1'));
-    await settled(page, 'g0DauyspTask1');
-    const lesson = page.locator('#g0DauyspTask1');
-    await expect(lesson.locator('h2')).toHaveText('🎙️ Громко, обычно, шёпотом');
-    await expect(lesson.locator('.dv-mode-btn')).toHaveText(['📢 Громко', '🗣️ Обычно', '🤫 Шёпотом']);
-    await click(lesson.locator('.dv-mode-btn[data-dv-mode="zhay"]'));
-    await expect(lesson.locator('.dv-mode-btn[data-dv-mode="zhay"]')).toHaveAttribute('aria-selected', 'true');
-    await expect(lesson.locator('.dv-card').first()).toContainText('ОБЫЧНО 🗣️');
-    await changePracticeLanguage(page, 'kk');
-    await expect(lesson.locator('h2')).toHaveText('🎙️ Дауыстап, жай, сыбырлап');
-    await expect(lesson.locator('.dv-card').first()).toContainText('ЖӘЙ 🗣️');
-    await expect(lesson.locator('.dv-card').first()).toContainText('Жәй айт!');
-    await click(lesson.locator('.dv-mode-btn[data-dv-mode="sybyr"]'));
-    await expect(lesson.locator('.dv-card')).toHaveCount(4);
-    await expect(lesson.locator('.dv-card').first()).toContainText('СЫБЫРЛАП 🤫');
-    await expect(lesson.locator('#dv-instruction')).toContainText('Сыбырлап айт');
-  });
-}
-
-async function openHub(page: Page, locale: string) {
+async function openMenu(page: Page, locale: string, grade = 0) {
   await page.addInitScript(locale => {
     localStorage.setItem('locale', locale);
     localStorage.setItem('profileLang', locale);
-    localStorage.setItem('eduCorexGuestLoginNoticeShown', 'true');
   }, locale);
-  await page.goto('/original/index2.html', { waitUntil: 'domcontentloaded' });
-  await openGrade(page, 0);
-  await openModule(page, 'grade0Menu', 'speech');
-  await findRadialEntry(page, 'data-activity', 'g0DauyspTask1');
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
   await settled(page, 'curriculumCatalog');
-  await expect(page.locator('#curriculumCatalog .radial-center-btn')).toHaveAttribute('aria-expanded', 'true');
+  await openClass(page, grade);
 }
+const catalog = (page: Page) => page.locator('#curriculumCatalog');
+const moduleKeys = (page: Page) => catalog(page).locator('[data-curriculum-module]')
+  .evaluateAll(nodes => nodes.map(node => node.getAttribute('data-curriculum-module')!));
 
-async function expectOrbit(page: Page, id: string) {
-  // Topic navigation starts the same 650 ms fly-out transition as the main
-  // menus. Visibility alone is true while items are still crossing the center;
-  // measure the final layout, not an intermediate animation frame.
-  await settled(page, id);
-  const menu = page.locator(`#${id} .radial-menu-container`);
-  // Final items must neither overlap one another nor cover the central control.
-  expect(await menu.evaluate(element => {
-    const boxes = Array.from(element.querySelectorAll(':scope > .radial-center-btn, :scope > .radial-item:not([hidden])'))
-      .map(item => ({ label: item.textContent?.trim(), box: item.getBoundingClientRect() }));
-    return {
-      empty: boxes.filter(({ box }) => box.width <= 0 || box.height <= 0).map(({ label }) => label),
-      overlaps: boxes.flatMap((a, i) => boxes.slice(i + 1)
-        .filter(b => a.box.left < b.box.right && a.box.right > b.box.left && a.box.top < b.box.bottom && a.box.bottom > b.box.top)
-        .map(b => [a.label, b.label])),
-    };
-  })).toEqual({ empty: [], overlaps: [] });
-  for (const item of await menu.locator(':scope > .radial-item:visible').all()) {
-    await item.evaluate(element => element.scrollIntoView({ block: 'center', inline: 'nearest' }));
-    await expect.poll(() => item.evaluate(element => {
-      const b = element.getBoundingClientRect();
-      const hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2);
-      return !!hit && element.contains(hit);
-    })).toBe(true);
-  }
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-}
-
-// The later level-1 everyday sound expansion shows the entire grade-0
-// bank each round. Instruments and the separate march/waltz activity stay at two.
-const juniorAnswersByActivity: Record<string, string[]> = {
-  g0Task3: ['dombra', 'guitar'],
-  g0Task4: ['dog', 'cat', 'horse', 'sheep'],
-  g0Task5: ['march', 'waltz'],
-  g0Task6: ['bird', 'water', 'rain', 'thunder'],
-  g0Task8: ['car', 'motorcycle', 'train', 'fire-engine', 'helicopter', 'ship'],
-  g0Task9: ['clock', 'phone', 'schoolbell', 'vacuum', 'bike', 'washer'],
-  g0TaskWild: ['bear', 'wolf', 'fox', 'owl'],
-  g0TaskTech2: ['water-pistol', 'bow', 'fireworks', 'balloon', 'drill', 'sewing'],
-  g0TaskEmotion: ['laugh', 'cry', 'cough', 'yawn', 'snore', 'sigh'],
+const modules = {
+  kk: ['Тыңдау', 'Дыбыстау', 'Сөйлеу', 'Тыныс', 'Сөйлем', 'Түсіну', 'Математика', 'Бағыттар'],
+  ru: ['Слушаем', 'Произносим', 'Речь', 'Дыхание', 'Предложения', 'Понимание', 'Математика', 'Ориентация'],
 };
-
-for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }, { width: 1440, height: 900 }]) {
-  for (const locale of ['kk', 'ru']) {
-    test(`sound menu excludes removed human duplicate ${viewport.width}x${viewport.height} ${locale}`, async ({ page }) => {
-      test.setTimeout(120_000);
-      await page.setViewportSize(viewport);
-      const errors: string[] = [];
-      page.on('pageerror', error => errors.push(error.message));
-      await openHub(page, locale);
-      await returnToGrade(page, 'grade0Menu');
-      await expect(page.locator('#g0Task7')).toHaveCount(0);
-      await expect(page.locator('[onclick*="g0Task7"]')).toHaveCount(0);
-      const targets = ['g0Task1', 'g0Task3', 'g0Task4', 'g0Task5', 'g0Task6',
-        'g0Task8', 'g0Task9', 'g0TaskWild', 'g0TaskSyllables', 'g0TaskTech2', 'g0TaskEmotion'];
-      for (const target of targets) {
-        await openModule(page, 'grade0Menu', target === 'g0TaskSyllables' ? 'phonetics' : 'listening');
-        const entry = await findRadialEntry(page, 'data-activity', target);
-        await expectOrbit(page, 'curriculumCatalog');
-        if (locale === 'kk') await page.screenshot({ path: test.info().outputPath(target + '-menu.png'), fullPage: true });
-        await click(entry);
-        await settled(page, target);
-        if (['g0Task1', 'g0TaskSyllables'].includes(target)) {
-          await click(page.locator(`#${target} button[onclick*="grade0SoundsMenu"]`));
-        } else {
-          const expected = juniorAnswersByActivity[target];
-          const answers = page.locator('#' + target + ' [data-answer]');
-          await expect(answers).toHaveCount(expected.length);
-          await expect.poll(() => answers.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-answer')).sort()))
-            .toEqual([...expected].sort());
-          await click(page.locator('#' + target + ' .learning-actions button').last());
-        }
-        await settled(page, 'curriculumCatalog');
-        await expect(entry).toBeVisible();
-        await returnToGrade(page, 'grade0Menu');
-      }
-      expect(errors).toEqual([]);
-    });
+for (const locale of ['kk', 'ru'] as const) test(`module names survive language round trips from ${locale}`, async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openMenu(page, locale, 2);
+  for (const next of ['ru', 'kk', 'ru'] as const) {
+    await page.locator(`#top-lang-btn-${next}`).click();
+    await expect(catalog(page).locator('[data-curriculum-module] > span:not(.menu-icon)')).toHaveText(modules[next]);
   }
+});
+
+for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }, { width: 1440, height: 900 }]) for (const locale of ['kk', 'ru'] as const) {
+  test(`every module shows readable tasks ${viewport.width}x${viewport.height} ${locale}`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize(viewport);
+    const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
+    await openMenu(page, locale);
+    for (const module of await moduleKeys(page)) {
+      await reachable(catalog(page).locator(`[data-curriculum-module="${module}"]`));
+      await openModule(page, module);
+      const items = catalog(page).locator('#curriculum-lessons button');
+      expect(await items.count()).toBeGreaterThan(0);
+      for (const item of [items.first(), items.last()]) await reachable(item);
+      expect(await items.evaluateAll(nodes => nodes.filter(node => node.scrollWidth > node.clientWidth || node.scrollHeight > node.clientHeight).map(node => node.textContent))).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+    expect(errors).toEqual([]);
+  });
 }
 
-for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }, { width: 1440, height: 900 }]) {
-  for (const locale of ['kk', 'ru']) {
-    test(`voice hierarchy and task returns ${viewport.width}x${viewport.height} ${locale}`, async ({ page }) => {
-      // This scenario follows every branch and waits for each real animation.
-      test.setTimeout(90_000);
-      await page.setViewportSize(viewport);
-      const errors: string[] = [];
-      page.on('pageerror', error => errors.push(error.message));
-      await openHub(page, locale);
-      const hub = page.locator('#curriculumCatalog');
-      await expectOrbit(page, 'curriculumCatalog');
-      if (locale === 'kk') await page.screenshot({ path: test.info().outputPath('voice-hub.png'), fullPage: true });
-      const center = hub.locator('.radial-center-btn');
-      await center.focus(); await page.keyboard.press('Enter');
-      await expect(hub.locator('.radial-menu-container')).not.toHaveClass(/active/);
-      await expect(center).toHaveAttribute('aria-expanded', 'false');
-      await page.keyboard.press('Space');
-      await expect(center).toHaveAttribute('aria-expanded', 'true');
-      await settled(page, 'curriculumCatalog');
-      await click(await findRadialEntry(page, 'data-activity', 'g0DauyspTask1'));
-      await settled(page, 'g0DauyspTask1');
-      for (const mode of ['tap', 'zhay', 'sybyr']) {
-        await click(page.locator(`#g0DauyspTask1 .dv-mode-btn[data-dv-mode="${mode}"]`));
-        await expect(page.locator(`#g0DauyspTask1 .dv-card [data-mode="${mode}"]`)).toHaveCount(4);
-        await expect(page.locator('#g0DauyspTask1 .dv-card').first()).toBeVisible();
-      }
-      if (locale === 'kk') await page.screenshot({ path: test.info().outputPath('voice-lesson.png'), fullPage: true });
-      await click(page.locator('#g0DauyspTask1 button[onclick*="grade0DauyspenmMenu"]'));
-      await settled(page, 'curriculumCatalog');
-      await returnToGrade(page, 'grade0Menu');
-      for (const [id, module, oldParent] of [
-        ['g0Task2', 'speech', 'grade0VoiceMenu'],
-        ['g0TaskFrog', 'speech', 'grade0VoiceMenu'],
-        ['g0DShakJattugu', 'speech', 'grade0DauysShakMenu'],
-        ['g0DShakTapsyrma', 'speech', 'grade0DauysShakMenu'],
-        ['g0ArticulationLessons', 'phonetics', ''],
-        ['g0QSoundAdventure', 'phonetics', ''],
-        ['g0AutumnStory', 'comprehension', ''],
-      ]) {
-        await openModule(page, 'grade0Menu', module);
-        const entry = await findRadialEntry(page, 'data-activity', id);
-        await expectOrbit(page, 'curriculumCatalog');
-        await click(entry); await settled(page, id);
-        await click(oldParent ? page.locator(`#${id} button[onclick*="${oldParent}"]`) : page.locator(`#${id} .art-module-back`));
-        await settled(page, 'curriculumCatalog');
-        await expect(entry).toBeVisible();
-        await returnToGrade(page, 'grade0Menu');
-      }
-      expect(errors).toEqual([]);
-    });
+const expected: Record<string, string[]> = {
+  math: ['count', 'numbers'],
+  listening: ['g0Task1', 'g0Task3', 'g0Task4', 'g0Task5', 'g0Task6', 'g0Task8', 'g0Task9', 'g0TaskEmotion', 'g0TaskTech2', 'g0TaskWild',
+    'pitch', 'repeat-rhythm', 'rhythm', 'tempo', 'voicePresenceScreen'],
+  breathing: ['one-breath'],
+  phonetics: ['articulation', 'g0ArticulationLessons', 'g0QSoundAdventure', 'g0TaskSyllables'],
+  speech: ['g0DShakJattugu', 'g0DShakTapsyrma', 'g0DauyspTask1', 'g0Task2', 'g0TaskFrog', 'syllables'],
+  comprehension: ['g0AutumnStory'],
+  sentence: ['g0SentenceEkpin', 'g2VerbModule', 'sentenceBuilderScreen'],
+  spatial: ['grade0SpatialMatrixScreen'],
+};
+for (const [module, ids] of Object.entries(expected)) test(`every exercise of «${module}» opens from the menu and returns there`, async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.setViewportSize({ width: 390, height: 844 });
+  const errors: string[] = []; page.on('pageerror', error => errors.push(error.message));
+  await openMenu(page, 'ru');
+  await openModule(page, module);
+  const found: string[] = [];
+  const activities = await catalog(page).locator('[data-activity]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-activity')!));
+  for (const id of activities) {
+    found.push(id);
+    const entry = catalog(page).locator(`[data-activity="${id}"]`);
+    await click(entry);
+    await expect(catalog(page)).not.toHaveClass(/active/);
+    await click(page.locator('.screen.active button:visible').filter({ hasText: /Назад|Работа со звуком|Вернуться|К вызову голоса/ }).first());
+    await expect(entry).toBeVisible(); await expect(entry).toBeFocused();
   }
-}
+  expect(found.sort()).toEqual(ids); expect(errors).toEqual([]);
+});

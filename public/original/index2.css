@@ -5,34 +5,14 @@
   box-sizing: border-box;
 }
 
+/* Page colour and type come from the «Видимый звук» theme (index.html, sound-theme.css). */
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: #eef4ff;
   min-height: 100vh;
-  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
-  color: #333;
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
   position: relative;
   isolation: isolate;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--app-bg-image, url('assets/background.jpg')) no-repeat center center;
-  background-size: cover;
-  transform: translateZ(0);
-  will-change: transform;
-}
-
-body.theme-dark {
-  color: #eef4ff;
 }
 
 /* Glassmorphism: Remove solid white backgrounds */
@@ -133,42 +113,7 @@ body.theme-dark {
   color: #fff;
 }
 
-.profile-btn {
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #183153, #73C0FC);
-  padding: 3px;
-  cursor: pointer;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.profile-btn:hover {
-  transform: scale(1.1);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-}
-
-.profile-btn img {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  background-color: #fff;
-}
-
 /* User Profile Modal Styles */
-.profile-modal-content {
-  background: linear-gradient(145deg, #1f2937, #111827);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 25px 30px;
-  width: 100%;
-  max-width: 360px;
-  position: relative;
-  font-family: inherit;
-  border-radius: 20px;
-}
 
 .profile-close-btn {
   position: absolute;
@@ -413,49 +358,6 @@ body.theme-dark {
   display: none;
 }
 
-.guest-login-toast {
-  position: fixed;
-  left: 50%;
-  bottom: 24px;
-  z-index: 12000;
-  width: min(420px, calc(100vw - 32px));
-  transform: translateX(-50%);
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 16px;
-  background: rgba(17, 24, 39, 0.94);
-  color: #f8fafc;
-  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.28);
-  font-size: 13px;
-  line-height: 1.3;
-}
-
-.guest-login-toast-btn,
-.guest-login-toast-close {
-  border: 0;
-  border-radius: 999px;
-  cursor: pointer;
-  font-weight: 800;
-}
-
-.guest-login-toast-btn {
-  background: #22c55e;
-  color: #fff;
-  padding: 8px 12px;
-}
-
-.guest-login-toast-close {
-  width: 30px;
-  height: 30px;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  font-size: 20px;
-  line-height: 1;
-}
-
 .profile-action-row .switch {
   position: relative !important;
   top: auto !important;
@@ -550,39 +452,26 @@ body.theme-dark {
   opacity: 1;
 }
 
+/* Native buttons retain the existing profile layout. */
+button.profile-photo-wrapper {
+  border: 0;
+  font-family: inherit;
+}
+button.name-edit-icon {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+}
+button.profile-action-row {
+  border: 0;
+  width: 100%;
+  cursor: pointer;
+  font-family: inherit;
+}
+
 /* Leaderboard */
-.leaderboard-list {
-  max-height: 350px;
-  overflow-y: auto;
-  margin-top: 20px;
-  border-radius: 12px;
-  padding-right: 5px;
-}
-
-.leaderboard-list::-webkit-scrollbar {
-  width: 6px;
-}
-
-.leaderboard-list::-webkit-scrollbar-thumb {
-  background: rgba(255,255,255,0.2);
-  border-radius: 10px;
-}
-
-.leaderboard-item {
-  display: flex;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.05);
-  margin-bottom: 10px;
-  padding: 12px 15px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  transition: transform 0.2s, background 0.2s;
-}
-
-.leaderboard-item:hover {
-  transform: translateX(5px);
-  background: rgba(255, 255, 255, 0.1);
-}
 
 .lb-rank {
   font-size: 20px;
@@ -607,19 +496,11 @@ body.theme-dark {
 }
 
 .container {
-  --practice-gutter: 20px;
-  --practice-content-height: calc(100vh - 2 * var(--practice-gutter));
   flex: 1;
-  padding: var(--practice-gutter);
+  padding: 20px;
   max-width: 1300px;
   margin: 0 auto;
   width: 100%;
-}
-
-@supports (height: 100dvh) {
-  .container {
-    --practice-content-height: calc(100dvh - 2 * var(--practice-gutter));
-  }
 }
 
 /* Screen Visibility */
@@ -728,77 +609,6 @@ body.theme-dark {
   font-size: 14px;
   color: #4a5568;
   margin-top: 5px;
-}
-
-/* ========== VOICE TASK (BUBBLE INTERFACE) ========== */
-.voice-bubble-container {
-  position: relative;
-  width: 500px;
-  height: 500px;
-  margin: 20px auto;
-  border-radius: 50%;
-}
-
-.voice-center-bubble {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  font-size: 22px;
-  font-weight: bold;
-  color: #fff;
-  /* White text for contrast */
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-  z-index: 20;
-  box-shadow: 0 0 30px rgba(255, 154, 158, 0.6);
-  transition: all 0.4s ease;
-  border: 4px solid rgba(255, 255, 255, 0.4);
-}
-
-.voice-center-bubble:active {
-  transform: translate(-50%, -50%) scale(0.95);
-}
-
-.small-bubble {
-  position: absolute;
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 28px;
-  font-weight: bold;
-  color: #667eea;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-  transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  opacity: 0;
-  z-index: 10;
-}
-
-/* Bubbles expansion is handled by JS setting left/top */
-.voice-bubble-container.expanded .small-bubble {
-  opacity: 1;
-}
-
-.small-bubble:hover {
-  transform: translate(-50%, -50%) scale(1.2);
-  background: #fff;
-  z-index: 15;
 }
 
 /* ========== GENERAL UI ELEMENTS ========== */
@@ -916,13 +726,7 @@ body.theme-dark {
   color: #e53e3e;
 }
 
-/* Shared scrim for the overlay and the native wrong-answer dialog. */
-.modal,
-#errorModal::backdrop {
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(5px);
-}
-
+/* Modal */
 .modal {
   display: none;
   position: fixed;
@@ -930,29 +734,15 @@ body.theme-dark {
   left: 0;
   right: 0;
   bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
   z-index: 1000;
   align-items: center;
   justify-content: center;
+  backdrop-filter: blur(5px);
 }
 
 .modal.active {
   display: flex;
-}
-
-/* The native dialog makes the underlying lesson inert while the reward shows.
-   Retain the size and glass appearance of the previous full-screen scrim. */
-#rewardModal {
-  inset: 0;
-  margin: 0;
-  border: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  max-inline-size: none;
-  max-block-size: none;
-}
-
-#rewardModal::backdrop {
-  background: transparent;
 }
 
 .modal-content {
@@ -963,38 +753,10 @@ body.theme-dark {
   max-width: 400px;
 }
 
-/* The global margin reset cancels the browser's default dialog centering. */
-#errorModal {
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  inline-size: fit-content;
-  block-size: fit-content;
-  max-inline-size: min(400px, calc(100% - 32px));
-  max-block-size: calc(100dvh - 32px);
-  padding: clamp(24px, 6vw, 40px);
-  overflow: auto;
-  overscroll-behavior: contain;
-}
-
-#errorModal h2 {
-  margin: 0 0 20px;
-}
-
-#errorModal button {
-  min-height: 44px;
-}
-
-#errorModal button:focus-visible {
-  outline: 3px solid white;
-  outline-offset: 3px;
-}
-
 /* Responsive */
 @media (max-width: 768px) {
   /* Make main container vertical list */
-  .radial-menu-container,
-  .voice-bubble-container {
+  .radial-menu-container {
     width: 100% !important;
     height: auto !important;
     display: flex;
@@ -1006,8 +768,7 @@ body.theme-dark {
     gap: 24px;
   }
 
-  .radial-center-btn,
-  .voice-center-bubble {
+  .radial-center-btn {
     position: relative !important;
     transform: none !important;
     top: auto !important;
@@ -1020,8 +781,7 @@ body.theme-dark {
   }
 
   /* Hide items when inactive so they don't take up layout space */
-  .radial-menu-container:not(.active) .radial-item,
-  .voice-bubble-container:not(.expanded) .small-bubble {
+  .radial-menu-container:not(.active) .radial-item {
     display: none !important;
   }
 
@@ -1082,24 +842,23 @@ body.theme-dark {
     font-weight: 500;
   }
 
-  .small-bubble {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    transform: none !important;
-    width: 80px !important;
-    height: 80px !important;
-    font-size: 28px !important;
+  /* Ensure the screen can actually scroll */
+  .screen {
+    overflow-y: auto !important;
+    height: 100vh;
+    padding-bottom: 50px;
   }
 
-  .voice-bubble-container.expanded .small-bubble {
-    display: flex !important;
-    transform: none !important;
-  }
-
-  /* Use document flow for lesson content, not a second viewport-sized pane. */
+  /* Let layout flex container flow freely */
   .task-flex-container {
     flex-direction: column !important;
+    height: auto !important;
+    min-height: 100vh;
+    overflow-y: auto !important;
+  }
+  
+  .task-content-wrapper {
+    overflow-y: visible !important;
     height: auto !important;
   }
 
@@ -1176,8 +935,7 @@ body.theme-dark {
   }
 
   /* Main container logic - Let it wrap! */
-  .radial-menu-container,
-  .voice-bubble-container {
+  .radial-menu-container {
     width: 100% !important;
     height: auto !important;
     display: flex;
@@ -1191,8 +949,7 @@ body.theme-dark {
   }
 
   /* Center button takes full apparent width (via margin) to break lines */
-  .radial-center-btn,
-  .voice-center-bubble {
+  .radial-center-btn {
     position: relative !important;
     transform: none !important;
     top: auto !important;
@@ -1205,8 +962,7 @@ body.theme-dark {
     margin: 0 calc(50% - 70px) 24px calc(50% - 70px) !important; /* Force line break in flex-row */
   }
 
-  .radial-menu-container:not(.active) .radial-item,
-  .voice-bubble-container:not(.expanded) .small-bubble {
+  .radial-menu-container:not(.active) .radial-item {
     display: none !important;
   }
 
@@ -1279,19 +1035,24 @@ body.theme-dark {
     line-height: 1.1;
   }
 
-  .small-bubble {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    transform: none !important;
-    width: 80px !important;
-    height: 80px !important;
-    font-size: 28px !important;
+  .screen {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    height: 100vh;
+    padding-bottom: 50px;
   }
 
-  .voice-bubble-container.expanded .small-bubble {
-    display: flex !important;
-    transform: none !important;
+  .task-flex-container {
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 100vh;
+    overflow-y: auto !important;
+  }
+  
+  .task-content-wrapper {
+    overflow-y: visible !important;
+    height: auto !important;
+    margin-top: 50px !important; /* push down to clear the top bar */
   }
 }
 
@@ -1302,7 +1063,6 @@ body.theme-dark {
 body.show-header .header {
   display: block;
 }
-
 
 /* Letter Circle Interface */
 .letter-circle-container {
@@ -1624,158 +1384,7 @@ body.show-header .header {
   }
 }
 
-/* --- FROG GAME STYLES --- */
-.frog-controls {
-  margin-bottom: 60px;
-  display: flex;
-  justify-content: center;
-  z-index: 100;
-  position: sticky;
-  top: 20px;
-}
-
-#frogActionBtn {
-  padding: 15px 40px;
-  font-size: 22px;
-  border: none;
-  border-radius: 50px;
-  cursor: pointer;
-  color: white;
-  font-weight: bold;
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
-  transition: transform 0.1s;
-  background-color: #d84315;
-  border: 4px solid #fff;
-  min-width: 250px;
-}
-
-#frogActionBtn:active {
-  transform: scale(0.95);
-}
-
-#frogActionBtn:disabled {
-  background-color: #ccc;
-  cursor: not-allowed;
-}
-
-#frogActionBtn.next-mode {
-  background-color: #43a047;
-}
-
-#frogResetBtn {
-  padding: 15px 30px;
-  font-size: 20px;
-  border: none;
-  border-radius: 50px;
-  cursor: pointer;
-  color: white;
-  font-weight: bold;
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
-  transition: transform 0.1s;
-  background-color: #ff7043;
-  border: 4px solid #fff;
-  min-width: 150px;
-}
-
-#frogResetBtn:active {
-  transform: scale(0.95);
-}
-
-#frogResetBtn:hover {
-  background-color: #f4511e;
-}
-
-.frog-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 50px;
-  justify-content: center;
-  max-width: 1000px;
-  padding-bottom: 150px;
-  margin-top: 20px;
-}
-
-.frog-card {
-  background: white;
-  padding: 25px 30px;
-  border-radius: 15px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  display: flex;
-  align-items: flex-end;
-  min-width: 120px;
-  height: 100px;
-  border-bottom: 5px solid #80cbc4;
-  transition: transform 0.3s;
-}
-
-.frog-card.active-word {
-  transform: scale(1.05);
-  /* Collision with .card? No, we use .frog-card */
-  border-bottom-color: #d84315;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
-}
-
-.frog-syllable {
-  font-size: 50px;
-  font-weight: bold;
-  line-height: 1;
-  position: relative;
-  z-index: 2;
-  padding: 0 2px;
-  display: flex;
-  justify-content: center;
-}
-
-.frog-separator {
-  font-size: 50px;
-  color: #ddd;
-  margin: 0 5px;
-  z-index: 2;
-}
-
-.frog-vowel {
-  color: #d32f2f;
-}
-
-.frog-consonant {
-  color: #1976d2;
-}
-
-#frog-character {
-  position: absolute;
-  width: 60px;
-  height: 60px;
-  z-index: 9999;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  transition: opacity 0.3s;
-  display: none;
-}
-
-#frog-character.visible {
-  display: block;
-}
-
-.frog-shadow {
-  filter: drop-shadow(0 10px 5px rgba(0, 0, 0, 0.3));
-}
-
-.frog-syllable-drop {
-  position: absolute;
-  top: -25px;
-  width: 20px;
-  height: 20px;
-  z-index: 3;
-  opacity: 0;
-  transform: scale(0) translateY(10px);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.frog-syllable-drop.visible {
-  opacity: 1;
-  transform: scale(1) translateY(0);
-}
+/* Frog styles are bundled with src/features/practice/frog. */
 
 /* Runtime performance guardrails for the large original-game DOM. */
 .header,
@@ -1794,7 +1403,6 @@ body.show-header .header {
 .image-card,
 .radial-menu-container,
 .letter-circle-container,
-.voice-center-bubble,
 .center-circle,
 .radial-item,
 .option-circle {
@@ -1804,9 +1412,7 @@ body.show-header .header {
 
 .radial-item,
 .option-circle,
-.voice-center-bubble,
 .center-circle,
-.frog-card,
 .verb-picto-card {
   will-change: transform;
 }
@@ -1825,10 +1431,6 @@ body.show-header .header {
   }
 }
 
-.mobile-bottom-nav {
-  display: none;
-}
-
 /* Mobile app layout: square choices instead of radial menus. */
 @media (max-width: 768px) {
   html,
@@ -1842,7 +1444,7 @@ body.show-header .header {
     width: 100%;
     max-width: 430px;
     margin: 0 auto;
-    padding: 88px 16px max(88px, calc(env(safe-area-inset-bottom) + 88px));
+    padding: 88px 16px 112px;
     overflow-x: hidden;
   }
 
@@ -1863,12 +1465,6 @@ body.show-header .header {
   .top-control-row {
     justify-self: end;
     gap: 8px;
-  }
-
-  .top-right-controls .profile-btn {
-    width: 48px;
-    height: 48px;
-    grid-column: 2;
   }
 
   .coins-display {
@@ -1900,9 +1496,8 @@ body.show-header .header {
     width: 100%;
     max-width: 430px;
     margin: 0 auto;
-    padding-bottom: 0;
-    /* A tall lesson extends the document; menus that fit have no scroll range. */
-    contain: layout style;
+    overflow-x: hidden !important;
+    padding-bottom: 112px;
   }
 
   .task-flex-container {
@@ -1918,8 +1513,6 @@ body.show-header .header {
     max-width: 430px;
     padding: 16px !important;
     margin: 50px auto 0 !important;
-    height: auto !important;
-    overflow-y: visible !important;
     align-items: stretch !important;
     justify-content: flex-start !important;
   }
@@ -1944,8 +1537,7 @@ body.show-header .header {
     line-height: 1.35 !important;
   }
 
-  .radial-menu-container,
-  .voice-bubble-container {
+  .radial-menu-container {
     width: 100% !important;
     max-width: 430px;
     height: auto !important;
@@ -1959,8 +1551,7 @@ body.show-header .header {
     justify-content: center !important;
   }
 
-  .radial-center-btn,
-  .voice-center-bubble {
+  .radial-center-btn {
     position: relative !important;
     inset: auto !important;
     transform: none !important;
@@ -2122,50 +1713,26 @@ body.show-header .header {
     border-radius: 16px;
     font-size: 16px;
   }
+}
 
-  .mobile-bottom-nav {
-    position: fixed;
-    left: 50%;
-    bottom: 12px;
-    z-index: 10001;
-    width: calc(100% - 32px);
-    max-width: 430px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 6px;
-    padding: 8px;
-    border-radius: 16px;
-    background: rgba(255, 255, 255, 0.94);
-    border: 1px solid rgba(255, 255, 255, 0.72);
-    box-shadow: 0 12px 30px rgba(24, 49, 83, 0.18);
-    transform: translateX(-50%);
+/* Selection feedback shared by the classic listening exercises. */
+@keyframes pulseSelection {
+  0% {
+    box-shadow: 0 0 10px #FFD700;
   }
 
-  .mobile-bottom-nav button {
-    min-width: 48px;
-    min-height: 48px;
-    border: 0;
-    border-radius: 14px;
-    background: transparent;
-    color: #41516a;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    font-size: 10px;
-    line-height: 1;
-    font-weight: 900;
-    cursor: pointer;
+  50% {
+    box-shadow: 0 0 25px #FFD700, 0 0 40px rgba(255, 215, 0, 0.5);
   }
 
-  .mobile-bottom-nav button.active,
-  .mobile-bottom-nav button:active {
-    background: #667eea;
-    color: #fff;
+  100% {
+    box-shadow: 0 0 10px #FFD700;
   }
 }
 
-/* The offline summary reports saved device records, not a public ranking. */
-#localProgressModal .modal-content { text-align: start; padding-top: 56px; }
-#localProgressModal ul { display: grid; gap: .5rem; padding-inline-start: 1.4rem; }
+.option-circle.active-selection {
+  border-color: #FFD700 !important;
+  box-shadow: 0 0 20px #FFD700;
+  transform: scale(1.1);
+  animation: pulseSelection 1.5s infinite;
+}

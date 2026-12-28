@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:00:00Z",
+  "title": "Design System: Edu CoreX — Visible Sound",
+  "extensions": {
+    "colorMeta": {
+      "sun": { "role": "primary", "displayName": "Sun Yellow", "canonical": "#ffc233", "tonalRamp": ["#3d2a00", "#6b4a00", "#a87400", "#e9a400", "#ffc233", "#ffd66e", "#ffe7a6", "#fff6dc"] },
+      "sun-deep": { "role": "primary", "displayName": "Sun Deep", "canonical": "#e9a400", "tonalRamp": ["#3d2a00", "#6b4a00", "#a87400", "#e9a400", "#ffc233", "#ffd66e", "#ffe7a6", "#fff6dc"] },
+      "wave": { "role": "secondary", "displayName": "Listening Wave Blue", "canonical": "#2f5bea", "tonalRamp": ["#0c1a4d", "#14297d", "#1f3fb8", "#2f5bea", "#5c7ff0", "#8aa8ff", "#b9cbff", "#e6edff"] },
+      "wave-soft": { "role": "secondary", "displayName": "Wave Mist", "canonical": "#dbe4ff", "tonalRamp": ["#0c1a4d", "#14297d", "#1f3fb8", "#2f5bea", "#5c7ff0", "#8aa8ff", "#b9cbff", "#dbe4ff"] },
+      "mint": { "role": "tertiary", "displayName": "Correct Mint", "canonical": "#12805d", "tonalRamp": ["#052b20", "#0b4a37", "#12805d", "#1fa87c", "#47c99b", "#6fe0b4", "#a8efd2", "#d5f5e8"] },
+      "mint-fill": { "role": "tertiary", "displayName": "Correct Mint Fill", "canonical": "#d5f5e8", "tonalRamp": ["#052b20", "#0b4a37", "#12805d", "#1fa87c", "#47c99b", "#6fe0b4", "#a8efd2", "#d5f5e8"] },
+      "berry": { "role": "tertiary", "displayName": "Try-Again Berry", "canonical": "#c42f55", "tonalRamp": ["#3d0a18", "#6b1430", "#9c2142", "#c42f55", "#e4607f", "#ff9bb3", "#ffc4d2", "#ffe0e8"] },
+      "berry-fill": { "role": "tertiary", "displayName": "Try-Again Berry Fill", "canonical": "#ffe0e8", "tonalRamp": ["#3d0a18", "#6b1430", "#9c2142", "#c42f55", "#e4607f", "#ff9bb3", "#ffc4d2", "#ffe0e8"] },
+      "ink": { "role": "neutral", "displayName": "Ink Navy", "canonical": "#1b2559", "tonalRamp": ["#0b1030", "#1b2559", "#2c376f", "#4a5486", "#6e78a6", "#959ec4", "#c1c8e3", "#eef2ff"] },
+      "ink-soft": { "role": "neutral", "displayName": "Ink Soft", "canonical": "#4a5486", "tonalRamp": ["#0b1030", "#1b2559", "#2c376f", "#4a5486", "#6e78a6", "#959ec4", "#c1c8e3", "#eef2ff"] },
+      "paper": { "role": "neutral", "displayName": "Cool Paper", "canonical": "#f3f6ff", "tonalRamp": ["#111a3d", "#1b2552", "#34408a", "#6273c9", "#93a5e2", "#cfd8f4", "#e8eeff", "#f3f6ff"] },
+      "surface": { "role": "neutral", "displayName": "Surface White", "canonical": "#ffffff", "tonalRamp": ["#111a3d", "#1b2552", "#34408a", "#6273c9", "#93a5e2", "#cfd8f4", "#e8eeff", "#ffffff"] },
+      "surface-2": { "role": "neutral", "displayName": "Quiet Fill", "canonical": "#e8eeff", "tonalRamp": ["#111a3d", "#1b2552", "#34408a", "#6273c9", "#93a5e2", "#cfd8f4", "#e8eeff", "#f3f6ff"] },
+      "line": { "role": "neutral", "displayName": "Ring Line", "canonical": "#cfd8f4", "tonalRamp": ["#111a3d", "#1b2552", "#34408a", "#6273c9", "#93a5e2", "#cfd8f4", "#e8eeff", "#f3f6ff"] },
+      "line-strong": { "role": "neutral", "displayName": "Pressable Line", "canonical": "#93a5e2", "tonalRamp": ["#111a3d", "#1b2552", "#34408a", "#6273c9", "#93a5e2", "#cfd8f4", "#e8eeff", "#f3f6ff"] },
+      "evening-paper": { "role": "neutral", "displayName": "Evening Blue (dark page)", "canonical": "#111a3d", "tonalRamp": ["#080d21", "#111a3d", "#1b2552", "#253066", "#34408a", "#6273c9", "#b4bde6", "#eef2ff"] },
+      "evening-surface": { "role": "neutral", "displayName": "Evening Surface", "canonical": "#1b2552", "tonalRamp": ["#080d21", "#111a3d", "#1b2552", "#253066", "#34408a", "#6273c9", "#b4bde6", "#eef2ff"] },
+      "evening-surface-2": { "role": "neutral", "displayName": "Evening Quiet Fill", "canonical": "#253066", "tonalRamp": ["#080d21", "#111a3d", "#1b2552", "#253066", "#34408a", "#6273c9", "#b4bde6", "#eef2ff"] },
+      "evening-ink": { "role": "neutral", "displayName": "Evening Ink", "canonical": "#eef2ff", "tonalRamp": ["#080d21", "#111a3d", "#1b2552", "#253066", "#34408a", "#6273c9", "#b4bde6", "#eef2ff"] },
+      "evening-wave": { "role": "secondary", "displayName": "Evening Wave", "canonical": "#8aa8ff", "tonalRamp": ["#0c1a4d", "#14297d", "#1f3fb8", "#2f5bea", "#5c7ff0", "#8aa8ff", "#b9cbff", "#e6edff"] },
+      "vowel-red": { "role": "tertiary", "displayName": "Vowel Red (pedagogical, fixed)", "canonical": "#c62828", "tonalRamp": ["#3b0808", "#6b1111", "#9c1c1c", "#c62828", "#e05555", "#ff9292", "#ffc2c2", "#ffe8e8"] },
+      "consonant-blue": { "role": "tertiary", "displayName": "Consonant Blue (pedagogical, fixed)", "canonical": "#1565c0", "tonalRamp": ["#04203f", "#0a3a70", "#0f4f99", "#1565c0", "#4a8ee0", "#8ec5ff", "#c0deff", "#e8f3ff"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Landing home title only." },
+      "headline": { "displayName": "Headline", "purpose": "Landing page/section headings and the app welcome header." },
+      "title": { "displayName": "Title", "purpose": "Site h3/h4 and every exercise heading in the app (Andika, never Rubik)." },
+      "body": { "displayName": "Body (site)", "purpose": "Landing prose; lead steps up to 1.25rem." },
+      "body-app": { "displayName": "Body (app)", "purpose": "Practice app text; line-height 1.33 is pinned by e2e geometry." },
+      "label": { "displayName": "Label", "purpose": "Nav links, orbit captions, language pills." },
+      "numeral": { "displayName": "Numeral", "purpose": "Grade numbers, coins, page counters." }
+    },
+    "shadows": [
+      { "name": "paper-lift", "value": "0 1px 0 rgba(27,37,89,.06), 0 10px 30px -12px rgba(27,37,89,.22)", "purpose": "Panels, cards, modals, grade discs, letter circles." },
+      { "name": "paper-lift-dark", "value": "0 1px 0 rgba(0,0,0,.2), 0 14px 34px -14px rgba(0,0,0,.6)", "purpose": "Paper lift in the evening-blue theme." },
+      { "name": "sun-press", "value": "0 4px 0 #e9a400", "purpose": "Hard press depth under sun CTAs." },
+      { "name": "source-press", "value": "0 6px 0 #e9a400, 0 0 0 12px var(--sv-wave-soft)", "purpose": "Sound source disc: press depth plus wave-mist halo." },
+      { "name": "wave-press", "value": "0 3px 0 color-mix(in srgb, var(--sv-wave) 60%, #000)", "purpose": "Press depth under .btn." },
+      { "name": "focus", "value": "0 0 0 3px var(--sv-paper), 0 0 0 6px var(--sv-wave)", "purpose": "Focus ring on every focusable element." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(.2, .8, .2, 1)", "purpose": "Press, lift and halo transitions." },
+      { "name": "press", "value": "transform .12s–.18s var(--sv-ease), box-shadow .12s–.18s var(--sv-ease)", "purpose": "Lift 1px on hover, sink 2–3px on press." },
+      { "name": "source-pulse", "value": "sv-source-pulse 1.4s var(--sv-ease) infinite", "purpose": "Halo expands 10px→26px and fades while a recording plays." },
+      { "name": "reduced-motion", "value": "animation/transition-duration .01ms", "purpose": "prefers-reduced-motion collapses all motion." }
+    ],
+    "breakpoints": [
+      { "name": "brand-collapse", "value": "380px" },
+      { "name": "site-full-nav", "value": "1440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Sun Button",
+      "kind": "button",
+      "refersTo": "button-sun",
+      "description": "The one 'press now' action: start, next after a correct answer.",
+      "html": "<button class=\"ds-btn-sun\">Бастау</button>",
+      "css": ".ds-btn-sun { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.6rem; border: 0; border-radius: 999px; background: var(--sv-sun, #ffc233); color: #1b2559; font: 600 1rem/1 var(--sv-font-display, 'Rubik', system-ui, sans-serif); box-shadow: 0 4px 0 var(--sv-sun-deep, #e9a400); cursor: pointer; transition: transform .15s cubic-bezier(.2,.8,.2,1), box-shadow .15s cubic-bezier(.2,.8,.2,1); } .ds-btn-sun:hover { transform: translateY(-1px); } .ds-btn-sun:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sv-sun-deep, #e9a400); } .ds-btn-sun:focus-visible { outline: 3px solid var(--sv-wave, #2f5bea); outline-offset: 3px; }"
+    },
+    {
+      "name": "Wave Button",
+      "kind": "button",
+      "refersTo": "button-wave",
+      "description": "Ordinary interaction and listening actions in the app (.btn).",
+      "html": "<button class=\"ds-btn-wave\">Қайта тыңдау</button>",
+      "css": ".ds-btn-wave { min-height: 48px; padding: 0 1.4rem; border: 0; border-radius: 999px; background: var(--sv-wave, #2f5bea); color: #fff; font: 700 1rem/1 var(--sv-font-text, 'Andika', system-ui, sans-serif); box-shadow: 0 3px 0 color-mix(in srgb, var(--sv-wave, #2f5bea) 60%, #000); cursor: pointer; transition: transform .12s cubic-bezier(.2,.8,.2,1), box-shadow .12s cubic-bezier(.2,.8,.2,1); } .ds-btn-wave:hover { transform: translateY(-1px); box-shadow: 0 4px 0 color-mix(in srgb, var(--sv-wave, #2f5bea) 60%, #000); } .ds-btn-wave:active { transform: translateY(2px); box-shadow: 0 1px 0 color-mix(in srgb, var(--sv-wave, #2f5bea) 60%, #000); } .ds-btn-wave:focus-visible { outline: 3px solid var(--sv-wave, #2f5bea); outline-offset: 3px; } .ds-btn-wave:disabled { opacity: .45; box-shadow: none; transform: none; cursor: default; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Back, restart and secondary actions; never competes with the task.",
+      "html": "<button class=\"ds-btn-quiet\">← Артқа</button>",
+      "css": ".ds-btn-quiet { min-height: 52px; padding: 0 1.4rem; border: 2px solid var(--sv-line, #cfd8f4); border-radius: 999px; background: transparent; color: var(--sv-ink, #1b2559); font: 700 1rem/1 var(--sv-font-text, 'Andika', system-ui, sans-serif); cursor: pointer; transition: border-color .15s ease, background-color .15s ease; } .ds-btn-quiet:hover { border-color: var(--sv-wave, #2f5bea); background: var(--sv-surface, #fff); } .ds-btn-quiet:focus-visible { outline: 3px solid var(--sv-wave, #2f5bea); outline-offset: 3px; }"
+    },
+    {
+      "name": "Sound Source",
+      "kind": "custom",
+      "refersTo": "sound-source",
+      "description": "Signature sun disc at the centre of every radial menu; pulses while sound plays.",
+      "html": "<div class=\"ds-field\"><button class=\"ds-source\" aria-busy=\"false\">Тыңдап үйрен</button></div>",
+      "css": ".ds-field { display: grid; place-items: center; width: 320px; aspect-ratio: 1; border-radius: 50%; background-image: radial-gradient(circle closest-side, transparent 72%, var(--sv-paper, #f3f6ff) 100%), repeating-radial-gradient(circle closest-side, transparent 0 46px, rgba(61,107,255,.16) 46px 48px); background-color: var(--sv-paper, #f3f6ff); } .ds-source { width: 140px; height: 140px; border: 0; border-radius: 50%; background: var(--sv-sun, #ffc233); color: #1b2559; font: 700 1.2rem/1.1 var(--sv-font-text, 'Andika', system-ui, sans-serif); box-shadow: 0 6px 0 var(--sv-sun-deep, #e9a400), 0 0 0 12px var(--sv-wave-soft, #dbe4ff); cursor: pointer; transition: box-shadow .18s cubic-bezier(.2,.8,.2,1); } .ds-source:hover { box-shadow: 0 7px 0 var(--sv-sun-deep, #e9a400), 0 0 0 18px var(--sv-wave-soft, #dbe4ff); } .ds-source:active { box-shadow: 0 2px 0 var(--sv-sun-deep, #e9a400), 0 0 0 12px var(--sv-wave-soft, #dbe4ff); } .ds-source:focus-visible { outline: 3px solid var(--sv-wave, #2f5bea); outline-offset: 16px; } .ds-source[aria-busy=\"true\"] { animation: ds-pulse 1.4s cubic-bezier(.2,.8,.2,1) infinite; } @keyframes ds-pulse { 0%,100% { box-shadow: 0 6px 0 #e9a400, 0 0 0 10px var(--sv-wave-soft, #dbe4ff); } 50% { box-shadow: 0 6px 0 #e9a400, 0 0 0 26px transparent; } } @media (prefers-reduced-motion: reduce) { .ds-source[aria-busy=\"true\"] { animation: none; } }"
+    },
+    {
+      "name": "Orbit Caption",
+      "kind": "chip",
+      "refersTo": "orbit-caption",
+      "description": "White pill caption under each radial menu item or picture answer.",
+      "html": "<button class=\"ds-orbit\"><span class=\"ds-orbit-icon\" aria-hidden=\"true\">🎵</span><span class=\"ds-orbit-caption\">Дыбыс биіктігі</span></button>",
+      "css": ".ds-orbit { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer; } .ds-orbit-icon { font-size: 40px; line-height: 1; } .ds-orbit-caption { padding: 6px 12px; border: 1px solid var(--sv-line, #cfd8f4); border-radius: 999px; background: var(--sv-surface, #fff); color: var(--sv-ink, #1b2559); font: 700 .875rem/1.2 var(--sv-font-text, 'Andika', system-ui, sans-serif); box-shadow: 0 2px 0 rgba(27,37,89,.06); } .ds-orbit:hover .ds-orbit-caption { border-color: var(--sv-wave, #2f5bea); color: var(--sv-wave, #2f5bea); } .ds-orbit:focus-visible { outline: 3px solid var(--sv-wave, #2f5bea); outline-offset: 3px; border-radius: 12px; } .ds-orbit:disabled { opacity: .55; cursor: default; }"
+    },
+    {
+      "name": "Answer Tile",
+      "kind": "card",
+      "refersTo": "answer-tile",
+      "description": "Answer choice; turns mint when the chosen answer is correct.",
+      "html": "<div class=\"ds-tiles\"><button class=\"ds-tile\">2</button><button class=\"ds-tile\" aria-pressed=\"true\">3</button></div>",
+      "css": ".ds-tiles { display: flex; gap: 12px; } .ds-tile { min-width: 72px; min-height: 72px; border: 2px solid var(--sv-line, #cfd8f4); border-radius: 18px; background: var(--sv-surface, #fff); color: var(--sv-ink, #1b2559); font: 700 1.5rem/1 var(--sv-font-text, 'Andika', system-ui, sans-serif); cursor: pointer; transition: border-color .15s ease; } .ds-tile:hover:not(:disabled) { border-color: var(--sv-wave, #2f5bea); } .ds-tile[aria-pressed=\"true\"] { background: var(--sv-mint-fill, #d5f5e8); border-color: var(--sv-mint, #12805d); color: var(--sv-mint, #12805d); } .ds-tile:focus-visible { outline: 3px solid var(--sv-wave, #2f5bea); outline-offset: 3px; }"
+    },
+    {
+      "name": "Paper Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Solid paper panel for task boxes, cards and modals; never frosted.",
+      "html": "<section class=\"ds-panel\"><h3>Неше рет естідің?</h3><p>Жауапты таңдаңыз.</p></section>",
+      "css": ".ds-panel { max-width: 360px; padding: 24px; border: 1px solid var(--sv-line, #cfd8f4); border-radius: 22px; background: var(--sv-surface, #fff); color: var(--sv-ink, #1b2559); box-shadow: 0 1px 0 rgba(27,37,89,.06), 0 10px 30px -12px rgba(27,37,89,.22); font-family: var(--sv-font-text, 'Andika', system-ui, sans-serif); } .ds-panel h3 { margin: 0 0 8px; font-weight: 700; font-size: 1.4rem; } .ds-panel p { margin: 0; color: var(--sv-ink-soft, #4a5486); }"
+    },
+    {
+      "name": "Language Toggle",
+      "kind": "nav",
+      "refersTo": "lang-toggle-active",
+      "description": "ҚАЗ / РУС pill switch; active pill is solid ink.",
+      "html": "<div class=\"ds-lang\" role=\"group\"><button aria-pressed=\"true\">ҚАЗ</button><button aria-pressed=\"false\">РУС</button></div>",
+      "css": ".ds-lang { display: inline-flex; padding: 3px; border: 2px solid var(--sv-line, #cfd8f4); border-radius: 999px; } .ds-lang button { min-width: 46px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--sv-ink-soft, #4a5486); font: 700 .8125rem/1 var(--sv-font-text, 'Andika', system-ui, sans-serif); cursor: pointer; } .ds-lang button[aria-pressed=\"true\"] { background: var(--sv-ink, #1b2559); color: var(--sv-paper, #f3f6ff); } .ds-lang button:focus-visible { outline: 3px solid var(--sv-wave, #2f5bea); outline-offset: 2px; }"
+    },
+    {
+      "name": "Site Nav Link",
+      "kind": "nav",
+      "refersTo": null,
+      "description": "Header link; current page gets a sun underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Бағдарлама</a><a href=\"#\">Әдістеме</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 2px; } .ds-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; border-radius: 12px; color: var(--sv-ink-soft, #4a5486); font: 700 .875rem/1.2 var(--sv-font-text, 'Andika', system-ui, sans-serif); text-decoration: none; } .ds-nav a:hover { color: var(--sv-ink, #1b2559); background: var(--sv-surface-2, #e8eeff); } .ds-nav a[aria-current=\"page\"] { color: var(--sv-ink, #1b2559); box-shadow: inset 0 -3px 0 var(--sv-sun, #ffc233); border-radius: 0; } .ds-nav a:focus-visible { outline: 3px solid var(--sv-wave, #2f5bea); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Visible Sound",
+    "overview": "A child who hears poorly has to see sound. The whole system grows from one image: concentric rings spreading out from a single source. On every screen that source is a sun-yellow disc, the one thing the child should press now. Everything around it is calm: an even, cool \"paper\" ground, deep blue-navy ink, and thin rings carrying the menu items, answers or site sections like stations on a ripple. When a recording plays, the source pulses, so the sound becomes visible motion.\n\nThe same world covers the landing site (Rubik headlines, the sound field with stations around the \"Начать\" source) and the practice app (radial menus, answer orbits, exercise panels). The practice theme changes only appearance, never geometry: element positions are test contracts. Controls feel like pressable toys. They are chunky pills and discs with a hard bottom shadow that sinks when tapped, and they stay physical without getting loud. The dark theme is a deep evening blue, not black, so panels still read as paper.\n\nThe system replaced an earlier glassmorphism look (photo background, frosted panels, candy gradients, glows, sun rays), and that look is a confirmed anti-reference.",
+    "keyCharacteristics": [
+      "One sun-yellow \"press now\" source per screen, with rings spreading from it.",
+      "Flat paper panels with a soft lift. Solid, never frosted.",
+      "Pill and disc controls with a hard, sinking press shadow.",
+      "Two faces: chunky Rubik for display and numbers, Andika (built for early readers) for everything a child reads.",
+      "Colour carries meaning: sun = act now, wave = listen or interact, mint = correct, berry = try again.",
+      "Motion only when it means something: one ripple on load, a pulse while sound plays."
+    ],
+    "rules": [
+      { "name": "The One Sun Rule", "body": "Each screen has exactly one sun-yellow thing: the action the child should take now. When a second one appears, one of them is wrong.", "section": "colors" },
+      { "name": "The Meaning-Not-Mood Rule", "body": "Wave, mint and berry each mean one thing (listen/interact, correct, try again). Never use them as decoration.", "section": "colors" },
+      { "name": "The Readers-Read-Andika Rule", "body": "Anything inside an exercise (headings, centre-disc labels, answers, letters) is set in Andika. A display face set in exercises wraps long Kazakh words and pushes the task below the fold on phones.", "section": "typography" },
+      { "name": "The Whole-Word Rule", "body": "Centre-disc and caption labels never break inside a word (overflow-wrap: normal; word-break: normal). Shrink the size with cqw instead.", "section": "typography" },
+      { "name": "The Press-Means-Depth Rule", "body": "A hard bottom shadow promises a press. On hover it grows by 1px (lift); on press the element sinks (shadow shrinks to 1–2px, translateY 2–3px). Disabled controls lose the shadow completely.", "section": "elevation" },
+      { "name": "The No-Frost Rule", "body": "No backdrop-filter on content panels. The sticky site header is the only translucent surface.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do give each screen exactly one sun-yellow element: the action the child should take now (The One Sun Rule).",
+      "Do always put ink text (#1b2559) on sun, in both themes.",
+      "Do style new app UI through var(--sv-*) tokens. If an old ID selector wins over the theme, add the rule to sound-theme.css under html body:not(#sv-a):not(#sv-b) rather than raising specificity some other way.",
+      "Do show audio state visually: pulse the source while a recording plays, and dim answers to 0.55 until it finishes.",
+      "Do set everything a child reads in Andika, and keep Rubik for headings, numerals and the brand.",
+      "Do keep the vowel-red / consonant-blue coding exactly as it is.",
+      "Do respect prefers-reduced-motion. The token file already collapses animations and transitions.",
+      "Do keep the app's line-height at 1.33 and change only appearance in the practice theme. Never change geometry that e2e tests measure."
+    ],
+    "donts": [
+      "Don't bring back the old glassmorphism look: no photo backgrounds, no frosted panels, no candy or neon gradients, no glows, no sun rays around menu items.",
+      "Don't use all-caps labels, neon glows or white text on light backgrounds.",
+      "Don't use pure black for the dark theme. It is evening blue (#111a3d).",
+      "Don't use berry as an alarm. A wrong answer is just another colour plus a free retry.",
+      "Don't animate for decoration. Allowed motion is one ring ripple when the landing page loads, the source pulse while sound plays, and button press feedback. Nothing orbits.",
+      "Don't load fonts from Google Fonts or any CDN. Everything ships bundled for offline use.",
+      "Don't break a Kazakh word across lines inside a disc or caption."
+    ]
+  }
+}

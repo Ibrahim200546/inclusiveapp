@@ -1,0 +1,97 @@
+/*
+ * Edu CoreX — «Видимый звук» / «Көзге көрінетін дыбыс».
+ * Shared «Видимый звук» design tokens for the platform.
+ *
+ * The idea: children who hear poorly need to SEE sound. Concentric rings
+ * spreading from a source are the one recurring motif. Everything else
+ * stays quiet: flat surfaces, clear ink, one warm colour for "do this now".
+ *
+ * Fonts are bundled (no Google Fonts) so Android/iOS/Electron work offline.
+ * Both families cover Kazakh Cyrillic (Ә Ғ Қ Ң Ө Ұ Ү Һ І). Unbounded was dropped
+ * because it has none of these letters (they fell back to Segoe UI).
+ *   Rubik     — display: headings, big centre buttons, numbers.
+ *   Andika    — text and letters; SIL designed it for early readers
+ *               (single-storey а, clear б/д, no ambiguous shapes).
+ */
+@import '@fontsource-variable/rubik/wght.css';
+@import '@fontsource/andika/400.css';
+@import '@fontsource/andika/700.css';
+
+:root {
+  /* palette */
+  --sv-ink: #1b2559;          /* text, outlines */
+  --sv-ink-soft: #4a5486;     /* secondary text (7.2:1 on paper) */
+  --sv-paper: #f3f6ff;        /* page */
+  --sv-surface: #ffffff;      /* panels */
+  --sv-surface-2: #e8eeff;    /* quiet fills, hover */
+  --sv-line: #cfd8f4;         /* borders, rings */
+  --sv-line-strong: #93a5e2;  /* borders of things you can press or drag */
+  --sv-sun: #ffc233;          /* the one "press me" colour; ink text on it */
+  --sv-sun-deep: #e9a400;
+  --sv-wave: #2f5bea;         /* listening / interactive (5:1 on white) */
+  --sv-wave-soft: #dbe4ff;
+  --sv-mint: #12805d;         /* correct (text-safe) */
+  --sv-mint-fill: #d5f5e8;
+  --sv-berry: #c42f55;        /* try again (text-safe) */
+  --sv-berry-fill: #ffe0e8;
+  --sv-ring: rgba(61, 107, 255, .16);
+
+  /* type */
+  --sv-font-display: 'Rubik Variable', 'Rubik', 'Segoe UI', system-ui, sans-serif;
+  --sv-font-text: 'Andika', 'Segoe UI', system-ui, sans-serif;
+  /* scale ~1.25 (major third) */
+  --sv-step--1: .8rem;
+  --sv-step-0: 1rem;
+  --sv-step-1: 1.25rem;
+  --sv-step-2: 1.563rem;
+  --sv-step-3: 1.953rem;
+  --sv-step-4: 2.441rem;
+  --sv-step-5: clamp(2.4rem, 5.2vw, 3.815rem);
+
+  /* shape: round things are sound (buttons, rings); panels are calm rectangles */
+  --sv-radius-panel: 22px;
+  --sv-radius-control: 999px;
+  --sv-radius-tile: 18px;
+  --sv-shadow: 0 1px 0 rgba(27, 37, 89, .06), 0 10px 30px -12px rgba(27, 37, 89, .22);
+  --sv-press: 0 4px 0 var(--sv-sun-deep);
+  --sv-focus: 0 0 0 3px var(--sv-paper), 0 0 0 6px var(--sv-wave);
+  --sv-ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Dark: a deep evening blue rather than black, so panels still read as paper. */
+.theme-dark,
+body.theme-dark,
+html.sv-dark,
+[data-theme="dark"] {
+  --sv-ink: #eef2ff;
+  --sv-ink-soft: #b4bde6;
+  --sv-paper: #111a3d;
+  --sv-surface: #1b2552;
+  --sv-surface-2: #253066;
+  --sv-line: #34408a;
+  --sv-line-strong: #6273c9;
+  --sv-wave: #8aa8ff;
+  --sv-wave-soft: #26357a;
+  --sv-mint: #6fe0b4;
+  --sv-mint-fill: #11463a;
+  --sv-berry: #ff9bb3;
+  --sv-berry-fill: #4a1d33;
+  --sv-ring: rgba(138, 168, 255, .16);
+  --sv-shadow: 0 1px 0 rgba(0, 0, 0, .2), 0 14px 34px -14px rgba(0, 0, 0, .6);
+}
+
+/* Concentric "sound" rings: put .sv-rings on any positioned element. */
+.sv-rings {
+  background-image: repeating-radial-gradient(circle at var(--sv-rings-x, 50%) var(--sv-rings-y, 50%),
+      transparent 0 calc(var(--sv-rings-gap, 64px) - 2px),
+      var(--sv-ring) calc(var(--sv-rings-gap, 64px) - 2px) var(--sv-rings-gap, 64px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -38,7 +38,7 @@
 Жобаны өз компьютеріңізде іске қосу үшін төмендегі қадамдарды орындаңыз:
 
 ### 1. Жүйелік Талаптар
-- **Node.js** (20.19+ немесе 22.12+; ұсынылатын нұсқа: 22 LTS) орнатылған болуы керек.
+- **Node.js** (v16 немесе одан жоғары) орнатылған болуы керек.
 
 ### 2. Жобаны Көшіріп Алу
 Терминалды ашып, келесі пәрмендерді енгізіңіз:
@@ -48,7 +48,7 @@
 git clone https://github.com/Ibrahim200546/inclusiveapp.git
 
 # Жоба папкасына кіру
-cd inclusiveapp
+cd inclusive-react
 ```
 
 ### 3. Кітапханаларды Орнату
@@ -91,7 +91,3 @@ npm run dev
 ---
 **Автор**: Ибраһим, Тілек, Мәди, Данияр, Дамир, Қайсар, Қайсар, Досжан
 **Жыл**: 2026
-
-### SVG emoji artwork
-
-The practice interface uses a local subset of [Twemoji v17.0.2](https://github.com/jdecked/twemoji/tree/v17.0.2), graphics by Twitter, Inc. and contributors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The subset is distributed as SVG sprites with namespaced internal IDs. See [NOTICE](public/original/assets/emoji/NOTICE.txt).

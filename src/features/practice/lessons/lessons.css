@@ -1,0 +1,85 @@
+/* Parts of the small lessons that the exercise frame (exercise/exercise.css) does not have. */
+html body:not(#sv-a):not(#sv-b) {
+  & .exercise.lesson .lesson-stats { margin: 0; color: var(--sv-ink-soft); font: 700 1rem/1.4 var(--sv-font-display); }
+  & .exercise.lesson .lesson-done { margin: 0; color: var(--sv-ink); font-size: 1.5rem; font-weight: 700; }
+  & .exercise.lesson .lesson-actions { display: flex; justify-content: center; gap: 12px; }
+
+  /* ---------- stressed letters ---------- */
+  & .stress-word { display: inline-block; font-family: var(--sv-font-text); font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+  & .stress-letter { display: inline-block; padding: 0 .12em; border-radius: .25em; background: var(--sv-sun); color: #1b2559; }
+  & .stress-hidden .stress-letter { padding: 0; background: none; color: inherit; }
+  & .exercise.lesson button.stress-card { container-type: inline-size; }
+  & .stress-card .stress-word { font-size: min(1.625rem, calc(125cqw / var(--letters))); }
+  & .stress-dialog { width: min(640px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 1px solid var(--sv-line); border-radius: 24px; background: var(--sv-surface); color: var(--sv-ink); }
+  & .stress-dialog::backdrop { background: rgba(22, 20, 42, .6); }
+  & .stress-dialog-content { container-type: inline-size; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px; }
+  & .stress-picture { font-size: min(38cqw, 34dvh, 200px); line-height: 1.1; }
+  & .stress-dialog .stress-word { font-size: min(110px, 20dvh, calc(118cqw / var(--letters))); }
+  & .stress-dialog .lesson-actions button { min-width: 72px; font-size: 1.75rem; line-height: 1; }
+  & .stress-dialog .stress-close { align-self: flex-end; width: 48px; height: 48px; border: 1px solid var(--sv-line-strong); border-radius: 14px; background: var(--sv-surface); color: var(--sv-ink); font-size: 1.25rem; }
+
+  /* ---------- maths ---------- */
+  & .exercise.lesson .math-equation { flex-flow: row wrap; gap: 8px 20px; margin: 0; padding: clamp(12px, 5cqh, 40px) 16px; color: var(--sv-ink); font: 700 clamp(2.25rem, 11cqh, 4.5rem)/1.2 var(--sv-font-text); }
+  & .math-slot { display: inline-grid; place-items: center; min-width: 1.8em; height: 1.35em; box-sizing: border-box; border: 3px dashed var(--sv-wave); border-radius: 20px; background: var(--sv-wave-soft); }
+  & .math-slot.is-over { border-style: solid; }
+  & .math-slot.is-correct { border: 3px solid var(--sv-mint); background: var(--sv-mint-fill); color: var(--sv-mint); }
+  & .exercise.lesson button.math-card { cursor: grab; user-select: none; touch-action: none; }
+  & .exercise.lesson button.math-card.is-taken { opacity: .3; }
+  & .math-ghost { position: fixed; z-index: 60; display: grid; place-items: center; box-sizing: border-box; border: 2px solid var(--sv-wave); border-radius: 24px; background: var(--sv-surface); color: var(--sv-ink); font: 700 2.25rem/1 var(--sv-font-text); pointer-events: none; transform: rotate(-4deg) scale(1.04); box-shadow: var(--sv-shadow); }
+
+  /* ---------- close sounds ---------- */
+  & .sound-pairs-current { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; }
+  & .sound-pairs-current strong { min-width: 4.2em; color: var(--sv-ink); font-size: 1.75rem; line-height: 1.2; }
+  & .exercise.lesson .sound-pairs-current > .btn { min-width: 48px; padding: 0; font-size: 1.5rem; }
+  & .sound-pairs-stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  & .sound-pairs-samples > p { margin: 0; color: var(--sv-ink-soft); font: 700 1rem/1.4 var(--sv-font-display); }
+  & .exercise.lesson button.sound-pairs-card { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 8px 16px; border: 1px solid var(--sv-line-strong); border-radius: 18px; background: var(--sv-surface); color: var(--sv-ink); font: 400 1.0625rem/1.3 var(--sv-font-text); text-align: left; }
+  & .exercise.lesson button.sound-pairs-card:hover:not(:disabled) { border-color: var(--sv-wave); background: var(--sv-wave-soft); }
+  & .exercise.lesson button.sound-pairs-card:disabled { color: var(--sv-ink-soft); }
+  & .sound-pairs-card b { min-width: 1.1em; font-size: 2rem; line-height: 1; }
+  & .sound-pairs-card span { flex: 1; }
+  & .sound-pairs-card svg { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--sv-wave); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  & .exercise.lesson .sound-pairs-menu { justify-content: flex-start; margin: 6px 0 14px; }
+  & .exercise.lesson .exercise-sheet h3 { margin: 0; font: 700 1rem/1.4 var(--sv-font-display); }
+
+  /* ---------- punctuation ---------- */
+  & .exercise.lesson .lesson-sentence { flex-flow: row wrap; gap: 4px 10px; margin: 0; padding: clamp(14px, 6cqh, 44px) 20px; color: var(--sv-ink); font: 700 clamp(1.375rem, 7cqh, 2.5rem)/1.3 var(--sv-font-text); }
+  & .lesson-gap { width: 1.1em; height: 1.3em; border: 3px dashed var(--sv-wave); border-radius: 12px; background: var(--sv-wave-soft); box-sizing: border-box; }
+  & .punctuation-sentence:focus-visible { outline: 0 !important; }
+  & .exercise.lesson .lesson-symbol { font-weight: 700; }
+
+  /* ---------- growing sentences ---------- */
+  & .speech-pyramids-status { min-height: 1.4em; margin: 0; color: var(--sv-ink-soft); font-size: 1.0625rem; }
+  & .exercise.lesson .speech-pyramids-rows { flex-flow: column nowrap; list-style: none; margin: 0; }
+  & .exercise.lesson .speech-pyramids-rows button { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; min-height: 48px; padding: 8px 18px; border: 1px solid var(--sv-line-strong); border-radius: 16px; background: var(--sv-surface); color: var(--sv-ink); font: 700 1.25rem/1.35 var(--sv-font-text); }
+  & .exercise.lesson .speech-pyramids-rows button.is-speaking { border-color: var(--sv-wave); background: var(--sv-wave-soft); }
+  & .speech-pyramids-rows mark { padding: 0 5px; border-radius: 7px; background: var(--sv-sun); color: #1b2559; }
+
+  @media (max-width: 760px) {
+    & .sound-pairs-stage { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    & .exercise.lesson .sound-pairs-stage > .exercise-card:first-child { flex-direction: row; padding: 4px 12px; }
+    & .exercise.lesson .sound-pairs-stage button.exercise-source { --size: 64px; --ring: 7px; }
+    & .exercise.lesson .sound-pairs-samples { flex-flow: row wrap; }
+    & .sound-pairs-samples > p { width: 100%; }
+    & .exercise.lesson button.sound-pairs-card { flex: 1 1 0; width: auto; gap: 8px; padding: 6px 10px; }
+    & .sound-pairs-card span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    & .sound-pairs-card { justify-content: center; }
+    & .exercise.lesson .speech-pyramids-rows button { font-size: 1.125rem; padding: 6px 12px; }
+  }
+  @media (max-height: 560px) and (min-width: 560px) {
+    & .exercise.lesson .punctuation-choice .exercise-caption { font-size: .9375rem; }
+    & .exercise.lesson .stress-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); --height: 96px; }
+    & .exercise.lesson .stress-grid > :last-child:nth-child(odd) { grid-column: auto; }
+    & .exercise.lesson.stress-letters .exercise-choices { flex-grow: 1.4; }
+    & .sound-pairs-current { flex-wrap: nowrap; }
+    & .sound-pairs-current strong { min-width: 3.6em; font-size: 1.375rem; }
+    & .exercise.lesson .sound-pairs-current summary { white-space: nowrap; }
+    & .exercise.lesson .sound-pairs-stage button.exercise-source { margin: 2px 8px; }
+    & .sound-pairs-stage { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    & .exercise.lesson .sound-pairs-stage > .exercise-card:first-child { flex-direction: row; }
+    & .exercise.lesson .sound-pairs-stage button.exercise-source { --size: 48px; --ring: 6px; }
+    & .exercise.lesson .sound-pairs-samples { flex-direction: row; }
+    & .sound-pairs-samples > p, & .sound-pairs-card span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    & .exercise.lesson button.sound-pairs-card { justify-content: center; min-height: 48px; }
+  }
+}
