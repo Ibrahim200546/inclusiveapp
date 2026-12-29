@@ -9,12 +9,13 @@ import { Punctuation } from '../lessons/Punctuation';
 import { SoundPairs } from '../lessons/SoundPairs';
 import { SpeechPyramids } from '../lessons/SpeechPyramids';
 import { StressLetters } from '../lessons/StressLetters';
+import { FolkSongs } from '../soundQuiz/FolkSongs';
 import { InstrumentQuiz } from '../soundQuiz/InstrumentQuiz';
 import { SingerVoices } from '../soundQuiz/SingerVoices';
 
 const lessons: Record<string, ComponentType<{ locale: Locale }>> = {
   g0SentenceEkpin: StressLetters, g2MathMisaldary: MathExamples, g0TaskDybysAzhyratu: SoundPairs,
-  g2Punctuation: Punctuation, speechPyramids: SpeechPyramids, g3SingerVoices: SingerVoices,
+  g2Punctuation: Punctuation, speechPyramids: SpeechPyramids, g3SingerVoices: SingerVoices, g3FolkSongs: FolkSongs,
 };
 
 /** These lessons live only while their screen is open: leaving unmounts them and releases everything they hold. */

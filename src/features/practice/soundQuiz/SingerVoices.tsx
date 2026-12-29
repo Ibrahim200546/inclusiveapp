@@ -7,13 +7,18 @@ import { SoundQuiz, type QuizClip, type QuizTexts } from './SoundQuiz';
 import { ExerciseBar } from '../exercise/ExerciseFrame';
 
 // The links are listening references, not recordings licensed for redistribution.
-const singers: { id: string; labels: [string, string]; sample: string; song: string; url: string }[] = [
+const singers: { id: string; labels: [string, string]; sample: string; song?: string; url?: string }[] = [
   { id: 'kairat-nurtas', labels: ['Қайрат Нұртас', 'Кайрат Нуртас'], sample: 'take-a', song: 'Ауырмайды жүрек', url: 'https://www.youtube.com/watch?v=OKYZAambb88' },
   { id: 'dimash', labels: ['Димаш Құдайберген', 'Димаш Кудайберген'], sample: 'take-b', song: 'Дайдидау', url: 'https://www.youtube.com/watch?v=BTXIxXPee3U' },
   { id: 'roza-rymbaeva', labels: ['Роза Рымбаева', 'Роза Рымбаева'], sample: 'take-c', song: 'Әлия', url: 'https://qazaqstan.tv/ru/videos/220833' },
+  { id: 'bayansulu', labels: ['Баянсұлу', 'Баянсулу'], sample: 'take-d' },
+  { id: 'erke-esmakhan', labels: ['Ерке Есмахан', 'Ерке Есмахан'], sample: 'take-e' },
+  { id: 'sadraddin', labels: ['Садраддин', 'Садраддин'], sample: 'take-f' },
 ];
 const readyClips: QuizClip[] = singers.map(({ id, labels, sample }) => ({ id, answer: id, labels, fallback: labels[0][0],
   src: `sounds/singer-voices/${sample}.mp3`, image: `images/singers/${id}.webp` }));
+/** Three cards per question fit every screen; the wrong answers are drawn from the other singers. */
+const choiceCount = 3;
 const texts: QuizTexts = {
   title: ['Әншілердің дауысы', 'Голоса певцов'], icon: '🎵', group: ['Әншілер', 'Исполнители'],
   hint: ['Берілген дауысты тыңдап, кім ән айтатынын анықтаңыз', 'Прослушайте голос и определите, кто поёт'],
@@ -70,7 +75,7 @@ export function SingerVoices({ locale }: { locale: Locale }) {
       </div>)}
       <details><summary>{text(['Ұсынылған орындаушылар', 'Рекомендованные исполнители'])}</summary>
         <p>{text(['Сілтемелер тек танысуға арналған. Ойынға пайдалануға рұқсат етілген аудиофайлдарды таңдаңыз.', 'Ссылки даны для ознакомления. Для игры выберите аудиофайлы, на использование которых у вас есть разрешение.'])}</p>
-        <ul>{singers.map(singer => <li key={singer.id}><a href={singer.url} target="_blank" rel="noopener noreferrer">{text(singer.labels)} · «{singer.song}»</a></li>)}</ul>
+        <ul>{singers.filter(singer => singer.url).map(singer => <li key={singer.id}><a href={singer.url} target="_blank" rel="noopener noreferrer">{text(singer.labels)} · «{singer.song}»</a></li>)}</ul>
         <button type="button" className="btn btn-secondary" onClick={() => setNames(names.map((name, index) => name.trim() || files[index] ? name : text(singers[index].labels)))}>{text(['Осы есімдерді енгізу', 'Подставить эти имена'])}</button>
       </details>
       <label><input type="checkbox" checked={approved} onChange={event => setApproved(event.target.checked)} /> {text(['Жазбаларды сабақта пайдалануға рұқсат бар, есімдер дұрыс.', 'Записи можно использовать на занятии, имена указаны правильно.'])}</label>
@@ -79,7 +84,7 @@ export function SingerVoices({ locale }: { locale: Locale }) {
     <p role="status">{message && text(messages[message])}</p>
   </div>;
   const current = ownPack ? clips : readyClips;
-  if (current) return <SoundQuiz key={ownPack ? 'own' : 'ready'} clips={current} texts={texts} locale={locale} back="grade3Menu">{teacher}</SoundQuiz>;
+  if (current) return <SoundQuiz key={ownPack ? 'own' : 'ready'} clips={current} texts={texts} locale={locale} back="grade3Menu" choices={choiceCount}>{teacher}</SoundQuiz>;
   return <div className="exercise" data-react-owned="true" data-i18n-managed="true">
     <ExerciseBar back={text(['Артқа', 'Назад'])} onBack={() => navigator.navigate('grade3Menu')} />
     <main className="exercise-main sound-quiz"><h2>{text(texts.title)}</h2>

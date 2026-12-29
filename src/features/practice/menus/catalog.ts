@@ -40,7 +40,7 @@ const activityModules: [RegExp, ModuleKey][] = [
   [/^one-breath$/, 'breathing'],
   [/^(articulation|g0ArticulationLessons|g0QSoundAdventure|g0TaskSyllables|g2Task3)$/, 'phonetics'],
   [/^(g0AutumnStory|g2Task6|g4Task[123])$/, 'comprehension'],
-  [/^(rhythm|tempo|pitch|repeat-rhythm|voicePresenceScreen|g3Task1|g4Task5|g3SingerVoices|g0Task1|g0Task5)$/, 'listening'],
+  [/^(rhythm|tempo|pitch|repeat-rhythm|voicePresenceScreen|g3Task1|g4Task5|g3SingerVoices|g3FolkSongs|g0Task1|g0Task5)$/, 'listening'],
 ];
 function activityModule(id: string, category?: string): ModuleKey {
   return category ? 'listening' : activityModules.find(([pattern]) => pattern.test(id))?.[1] ?? 'speech';
@@ -118,7 +118,7 @@ function topicOf({ id, module, labels }: CatalogItem): TopicName | null {
   const title = labels[0].split(' · ')[0];
   switch (module) {
     case 'listening':
-      if (/^(g0Task3|g0Task5|g3Task1|g4Task5|g3SingerVoices|rhythm|tempo|pitch|repeat-rhythm)$/.test(id)) return ['music', 'Музыка', 'Музыка'];
+      if (/^(g0Task3|g0Task5|g3Task1|g4Task5|g3SingerVoices|g3FolkSongs|rhythm|tempo|pitch|repeat-rhythm)$/.test(id)) return ['music', 'Музыка', 'Музыка'];
       if (/^(g0Task4|g0Task6|g0TaskWild)$/.test(id)) return ['nature', 'Табиғат', 'Природа'];
       return ['everyday', 'Күнделікті дыбыстар', 'Звуки вокруг'];
     case 'phonetics':

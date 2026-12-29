@@ -79,6 +79,8 @@ export function PracticeShell({ navigator }: { navigator?: ScreenNavigator }) {
 </section>
 <section id="g3SingerVoices" className={"screen curriculum-screen" + (active === "g3SingerVoices" ? " active" : "")} data-i18n-managed="true">
 </section>
+<section id="g3FolkSongs" className={"screen curriculum-screen" + (active === "g3FolkSongs" ? " active" : "")} data-i18n-managed="true">
+</section>
 <div id="sentenceBuilderScreen" className={"screen" + (active === "sentenceBuilderScreen" ? " active" : "")} data-card-screen="sentence" data-react-owned="true" data-i18n-managed="true">
 </div>
 <div id="grade0SpatialMatrixScreen" className={"screen" + (active === "grade0SpatialMatrixScreen" ? " active" : "")} data-card-screen="spatial" data-react-owned="true" data-i18n-managed="true">

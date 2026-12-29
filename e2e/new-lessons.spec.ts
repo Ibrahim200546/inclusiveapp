@@ -125,10 +125,22 @@ test('grade 3 recognises singers from local recordings', async ({ page }) => {
   const screen = page.locator('#g3SingerVoices');
   await expect(screen.locator('.sound-quiz-card')).toHaveCount(3); await expect(screen.locator('.sound-quiz-card').first()).toBeDisabled();
   let mistakes = 0;
-  for (let question = 0; question < 3; question++) mistakes += await solve(page, '#g3SingerVoices');
-  await expect(screen.locator('.sound-quiz-done')).toContainText(`Попыток: ${3 + mistakes}`);
+  for (let question = 0; question < 6; question++) mistakes += await solve(page, '#g3SingerVoices');
+  await expect(screen.locator('.sound-quiz-done')).toContainText(`Попыток: ${6 + mistakes}`);
   const origin = new URL(page.url()).origin;
   expect(requests.filter(url => /^https?:/.test(url) && new URL(url).origin !== origin)).toEqual([]);
+});
+
+test('grade 3 recognises folk songs from local recordings', async ({ page }) => {
+  test.setTimeout(120_000);
+  await openLink(page, '3'); await openEntry(page, 'g3FolkSongs', 'listening');
+  const screen = page.locator('#g3FolkSongs'), pictures = screen.locator('.sound-quiz-picture img');
+  await expect(screen.locator('.sound-quiz-card')).toHaveCount(3); await expect(screen.locator('.sound-quiz-card').first()).toBeDisabled();
+  await expect(pictures).toHaveCount(3);
+  await expect.poll(() => pictures.evaluateAll(nodes => nodes.every(node => (node as HTMLImageElement).naturalWidth > 0))).toBe(true);
+  let mistakes = 0;
+  for (let question = 0; question < 3; question++) mistakes += await solve(page, '#g3FolkSongs');
+  await expect(screen.locator('.sound-quiz-done')).toContainText(`Попыток: ${3 + mistakes}`);
 });
 
 test('grade 3 instruments ask for an explicit answer and save the result', async ({ page }) => {

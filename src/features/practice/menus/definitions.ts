@@ -79,7 +79,7 @@ export function createGradeMenus(sounds: SoundLibrary): GradeMenuDefinition[] {
   add('grade3Menu', [
     screen('g3Task1', '🎼', 'Ырғақ', 'Ритм'), screen('g3Task2', '😊', 'Интонация', 'Интонация'),
     screen('g3Task3', '📝', 'Екпін', 'Ударение'), screen('g3Task5', '🗣️', 'Сөздер', 'Слова'),
-    screen('g3SingerVoices', '🎙️', 'Әншілердің дауысы', 'Голоса певцов'),
+    screen('g3SingerVoices', '🎙️', 'Әншілердің дауысы', 'Голоса певцов'), screen('g3FolkSongs', '🎶', 'Халық әндері', 'Народные песни'),
     screen('g3Task6', '🎤', 'Әндер', 'Песни'), articulation(), soundsEntry(),
   ], 3);
   add('grade4Menu', [
